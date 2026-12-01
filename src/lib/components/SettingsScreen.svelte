@@ -1,0 +1,126 @@
+<script lang="ts">
+  import Header from './Header.svelte';
+  import Panel from './Panel.svelte';
+  import PxButton from './PxButton.svelte';
+  import { config } from '#lib/config';
+  import { session } from '#lib/game/session.svelte.ts';
+  import { loadPrefs, savePrefs } from '#lib/prefs';
+  import { syncAudio } from '#lib/audio';
+  import { listWorlds, asset } from '#lib/worlds';
+  import { classic } from '#lib/worlds/classic';
+
+  let prefs = $state(loadPrefs());
+  let confirm = $state(false);
+  let word = $state('');
+  let note = $state('');
+  const worlds = listWorlds();
+
+  function toggle(key: 'music' | 'sfx') {
+    prefs = savePrefs({ [key]: !prefs[key] });
+    syncAudio();
+  }
+
+  function cycleWorld() {
+    const i = worlds.findIndex((w) => w.id === prefs.defaultWorld);
+    const next = worlds[(i + 1) % worlds.length];
+    prefs = savePrefs({ defaultWorld: next.id });
+  }
+
+  async function wipe() {
+    if (word.trim().toUpperCase() !== 'RESET') {
+      note = 'TYPE RESET';
+      return;
+    }
+    const res = await fetch('/api/leaderboard/reset', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ confirm: 'RESET' })
+    });
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      note = body.error || 'reset failed';
+      return;
+    }
+    note = 'LEADERBOARD CLEARED';
+    confirm = false;
+    word = '';
+  }
+
+  function close() {
+    session.screen = session.back === 'settings' ? 'world' : session.back;
+  }
+
+  const worldLabel = $derived(worlds.find((w) => w.id === prefs.defaultWorld)?.label ?? 'CLASSIC');
+</script>
+
+<Header title="SETTINGS / ABOUT" right="v0.1" />
+<div class="pad">
+  <div class="kv"><span>VERSION</span><span class="mid as-typed">v{session.version} · {session.commit}</span></div>
+  <div class="row">
+    <img src={asset(classic.id, prefs.music ? classic.art.musicOn : classic.art.musicOff)} alt="" width="32" height="32" />
+    <span>MUSIC</span>
+    <PxButton label={prefs.music ? 'ON' : 'OFF'} kind={prefs.music ? 'on' : 'n'} width={112} onclick={() => toggle('music')} />
+  </div>
+  <div class="row">
+    <img src={asset(classic.id, prefs.sfx ? classic.art.sfxOn : classic.art.sfxOff)} alt="" width="32" height="32" />
+    <span>SFX</span>
+    <PxButton label={prefs.sfx ? 'ON' : 'OFF'} kind={prefs.sfx ? 'on' : 'n'} width={112} onclick={() => toggle('sfx')} />
+  </div>
+  <div class="row">
+    <span class="sp"></span><span>DEFAULT WORLD</span>
+    <PxButton label={worldLabel} width={112} onclick={cycleWorld} />
+  </div>
+  <div class="row">
+    <span class="sp"></span><span>LOGIN</span>
+    <PxButton label="OFF" kind="dis" width={112} />
+  </div>
+  <div class="row">
+    <span class="sp"></span><span class="bad">LEADERBOARD</span>
+    <PxButton label="RESET..." kind="danger" width={112} onclick={() => (confirm = !confirm)} />
+  </div>
+  <p class="mid wipe">WIPES ALL SCORES. CAN'T BE UNDONE.</p>
+  {#if confirm}
+    <div class="confirm">
+      <span>TYPE RESET</span>
+      <input class="field" bind:value={word} maxlength="8" aria-label="Type RESET to confirm" />
+      <PxButton label="WIPE" kind="danger" onclick={wipe} />
+    </div>
+    {#if note}<p class="warn">{note}</p>{/if}
+  {/if}
+  <Panel label="DONATE">
+    <p>LIKE THE GAME? IT'S FREE FOR ALL; DONATING UNLOCKS NOTHING BUT MY <span class="hi">OVERWHELMING APPRECIATION.</span></p>
+    <a class="link" href={config.coffeeUrl} target="_blank" rel="noreferrer">
+      <PxButton label="BUY ME A COFFEE" icon={asset(classic.id, classic.art.coffee)} />
+    </a>
+    <a class="link" href={config.lunchUrl} target="_blank" rel="noreferrer">
+      <PxButton label="BUY ME LUNCH" icon={asset(classic.id, classic.art.burger)} />
+    </a>
+  </Panel>
+  <Panel label="LICENSES">
+    <div class="kv"><span class="mid">CODE</span><span>MIT (C) 2026 {config.author.toUpperCase()}</span></div>
+    <div class="kv"><span class="mid">ART/MAPS</span><span>CC BY 4.0 {config.author.toUpperCase()}</span></div>
+    <div class="kv"><span class="mid">FONTS</span><span>PRESS START 2P, VT323: OFL</span></div>
+    <div class="kv"><span class="mid">MUSIC/SFX</span><span>ORIGINAL · JSFXR CC0</span></div>
+    <p class="mid fine">NOT AFFILIATED WITH DOPE WARS OR ANY FRANCHISE. FICTIONAL, MATURE THEMES.</p>
+  </Panel>
+  <p class="hi credit">GAME & ART BY {config.author.toUpperCase()}</p>
+  <div class="go">
+    <PxButton label="BACK" kind="on" width={160} onclick={close} />
+    <a class="more" href="/licenses">ALL LICENSES</a>
+  </div>
+</div>
+
+<style>
+  .row { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+  .row img { width: 32px; height: 32px; }
+  .row span { flex: 1; }
+  .sp { width: 32px; flex: none !important; }
+  .wipe { margin: 4px 0 8px 40px; }
+  .confirm { display: flex; gap: 6px; align-items: center; }
+  .link { display: block; margin-top: 6px; text-decoration: none; }
+  .link :global(.px) { width: 100%; }
+  .fine { margin: 6px 0 0; }
+  .credit { text-align: center; margin: 6px 0; }
+  .go { display: flex; align-items: center; justify-content: center; gap: 12px; }
+  .more { color: var(--mid); }
+</style>

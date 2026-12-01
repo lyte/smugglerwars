@@ -1,0 +1,13 @@
+node_modules
+.svelte-kit
+build
+data
+.git
+.github
+shots
+playwright-report
+test-results
+*.md
+!README.md
+.env
+.env.*

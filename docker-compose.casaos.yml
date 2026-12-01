@@ -1,0 +1,48 @@
+name: smugglerwars
+services:
+  smugglerwars:
+    image: ghcr.io/lyte/smugglerwars:latest
+    container_name: smugglerwars
+    restart: unless-stopped
+    network_mode: bridge
+    ports:
+      - target: 3000
+        published: "7747"
+        protocol: tcp
+    environment:
+      TZ: America/Edmonton
+    volumes:
+      - type: bind
+        source: /DATA/AppData/smugglerwars
+        target: /data
+    x-casaos:
+      envs:
+        - container: TZ
+          description:
+            en_us: Time zone
+      ports:
+        - container: "3000"
+          description:
+            en_us: Web UI port
+      volumes:
+        - container: /data
+          description:
+            en_us: Leaderboard database and settings
+x-casaos:
+  architectures:
+    - amd64
+    - arm64
+  main: smugglerwars
+  author: futuristicvlad
+  developer: futuristicvlad
+  category: Games
+  title:
+    en_us: SmugglerWars
+  tagline:
+    en_us: 8-bit buy low, sell high trading game
+  description:
+    en_us: Self-hosted, multi-world pixel-art trading game. 30 days, 4-character names, one global leaderboard.
+  icon: https://raw.githubusercontent.com/lyte/smugglerwars/main/static/icons/icon-512.png
+  index: /
+  port_map: "7747"
+  scheme: http

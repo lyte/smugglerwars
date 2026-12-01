@@ -1,0 +1,120 @@
+{
+ "world": "gta6",
+ "label": "Vice City",
+ "city": "Vice City, Leonida",
+ "currency_symbol": "$",
+ "items": [
+  {
+   "tier": 1,
+   "id": "bars",
+   "name": "Bars",
+   "icon": "icons/items/item-bars.png"
+  },
+  {
+   "tier": 2,
+   "id": "weed",
+   "name": "Weed",
+   "icon": "icons/items/item-weed.png"
+  },
+  {
+   "tier": 3,
+   "id": "ket",
+   "name": "Ket",
+   "icon": "icons/items/item-ket.png"
+  },
+  {
+   "tier": 4,
+   "id": "molly",
+   "name": "Molly",
+   "icon": "icons/items/item-molly.png"
+  },
+  {
+   "tier": 5,
+   "id": "lean",
+   "name": "Lean",
+   "icon": "icons/items/item-lean.png"
+  },
+  {
+   "tier": 6,
+   "id": "coke",
+   "name": "Coke",
+   "icon": "icons/items/item-coke.png"
+  }
+ ],
+ "gear": [
+  {
+   "slot": 0,
+   "id": "ebike",
+   "name": "E-bike",
+   "icon": "icons/gear/gear-ebike.png"
+  },
+  {
+   "slot": 1,
+   "id": "smokebomb",
+   "name": "Smoke bomb",
+   "icon": "icons/gear/gear-smokebomb.png"
+  },
+  {
+   "slot": 2,
+   "id": "pistol",
+   "name": "Pistol",
+   "icon": "icons/gear/gear-pistol.png"
+  },
+  {
+   "slot": 3,
+   "id": "mgun",
+   "name": "Machine gun",
+   "icon": "icons/gear/gear-mgun.png"
+  }
+ ],
+ "packs": [
+  {
+   "tier": 0,
+   "id": "pockets",
+   "name": "Fanny pack",
+   "capacity": 100,
+   "icon": "icons/packs/pack-pockets.png"
+  },
+  {
+   "tier": 1,
+   "id": "backpack",
+   "name": "Backpack",
+   "capacity": 150,
+   "icon": "icons/packs/pack-backpack.png"
+  },
+  {
+   "tier": 2,
+   "id": "duffel",
+   "name": "Gym duffel",
+   "capacity": 220,
+   "icon": "icons/packs/pack-duffel.png"
+  },
+  {
+   "tier": 3,
+   "id": "cooler",
+   "name": "Rolling cooler",
+   "capacity": 300,
+   "icon": "icons/packs/pack-cooler.png"
+  }
+ ],
+ "hero": {
+  "name": "Miguel Caminos",
+  "idle": "sprites/miguel/miguel-idle-32.png",
+  "hurt": "sprites/miguel/miguel-hurt-32.png",
+  "portrait": "sprites/miguel/miguel-portrait-48.png"
+ },
+ "enemy": {
+  "name": "VCPD patrols",
+  "idle": "sprites/enemy/vcpd-idle-32.png",
+  "attack": "sprites/enemy/vcpd-attack-32.png",
+  "extra": [
+   "sprites/enemy/vcpd-partner-idle-32.png"
+  ]
+ },
+ "map": {
+  "image": "map/vice-map-160x146.png",
+  "nolabels": "map/vice-map-nolabels-160x146.png",
+  "areas": "map/areas.json"
+ },
+ "title_card": "title/title-card-gta6-128x32.png"
+}

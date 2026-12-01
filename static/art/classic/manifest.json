@@ -1,0 +1,120 @@
+{
+ "world": "classic",
+ "label": "Classic",
+ "city": "New York",
+ "currency_symbol": "$",
+ "items": [
+  {
+   "tier": 1,
+   "id": "ludes",
+   "name": "Ludes",
+   "icon": "icons/items/item-ludes.png"
+  },
+  {
+   "tier": 2,
+   "id": "speed",
+   "name": "Speed",
+   "icon": "icons/items/item-speed.png"
+  },
+  {
+   "tier": 3,
+   "id": "weed",
+   "name": "Weed",
+   "icon": "icons/items/item-weed.png"
+  },
+  {
+   "tier": 4,
+   "id": "acid",
+   "name": "Acid",
+   "icon": "icons/items/item-acid.png"
+  },
+  {
+   "tier": 5,
+   "id": "heroin",
+   "name": "Heroin",
+   "icon": "icons/items/item-heroin.png"
+  },
+  {
+   "tier": 6,
+   "id": "cocaine",
+   "name": "Cocaine",
+   "icon": "icons/items/item-cocaine.png"
+  }
+ ],
+ "gear": [
+  {
+   "slot": 0,
+   "id": "sneakers",
+   "name": "Sneakers",
+   "icon": "icons/gear/gear-sneakers.png"
+  },
+  {
+   "slot": 1,
+   "id": "skateboard",
+   "name": "Skateboard",
+   "icon": "icons/gear/gear-skateboard.png"
+  },
+  {
+   "slot": 2,
+   "id": "pistol",
+   "name": "6-shooter",
+   "icon": "icons/gear/gear-pistol.png"
+  },
+  {
+   "slot": 3,
+   "id": "mgun",
+   "name": "Machine gun",
+   "icon": "icons/gear/gear-mgun.png"
+  }
+ ],
+ "packs": [
+  {
+   "tier": 0,
+   "id": "pockets",
+   "name": "Coat pockets",
+   "capacity": 100,
+   "icon": "icons/packs/pack-pockets.png"
+  },
+  {
+   "tier": 1,
+   "id": "backpack",
+   "name": "Backpack",
+   "capacity": 150,
+   "icon": "icons/packs/pack-backpack.png"
+  },
+  {
+   "tier": 2,
+   "id": "duffel",
+   "name": "Duffel bag",
+   "capacity": 220,
+   "icon": "icons/packs/pack-duffel.png"
+  },
+  {
+   "tier": 3,
+   "id": "cart",
+   "name": "Shopping cart",
+   "capacity": 300,
+   "icon": "icons/packs/pack-cart.png"
+  }
+ ],
+ "hero": {
+  "name": "Dez Mercer",
+  "idle": "sprites/dez/dez-idle-32.png",
+  "hurt": "sprites/dez/dez-hurt-32.png",
+  "portrait": "sprites/dez/dez-portrait-48.png"
+ },
+ "enemy": {
+  "name": "Detective Kowalski",
+  "idle": "sprites/enemy/kowalski-idle-32.png",
+  "attack": "sprites/enemy/kowalski-attack-32.png",
+  "extra": [
+   "sprites/enemy/deputy-idle-32.png"
+  ]
+ },
+ "map": {
+  "image": "map/nyc-map-160x146.png",
+  "nolabels": "map/nyc-map-nolabels-160x146.png",
+  "areas": "map/areas.json"
+ },
+ "title_card": "title/title-card-classic-128x32.png"
+}
