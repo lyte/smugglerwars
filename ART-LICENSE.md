@@ -1,0 +1,13 @@
+# Art license
+
+Pixel art, maps, icons, sprites, UI frames, wordmarks and mockups under `static/art/` are original and licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+
+Credit: futuristicvlad.
+
+https://creativecommons.org/licenses/by/4.0/
+
+The game code is MIT. See `LICENSE`.
+
+Press Start 2P and VT323 are bundled under the SIL Open Font License 1.1. The license texts are `static/fonts/OFL-PressStart2P.txt` and `static/fonts/OFL-VT323.txt`.
+
+SmugglerWars is not affiliated with or endorsed by the makers of Drug Wars or Dope Wars, Lucasfilm/Disney, Paramount, or Rockstar Games/Take-Two. All trademarks belong to their owners. This is a fictional game with mature themes.

@@ -1,0 +1,123 @@
+{
+ "size": [
+  160,
+  146
+ ],
+ "areas": [
+  {
+   "id": "havana",
+   "name": "Little Havana",
+   "label": "L. HAVANA",
+   "bbox": [
+    2,
+    6,
+    47,
+    74
+   ],
+   "label_xy": [
+    8,
+    38
+   ],
+   "marker_xy": [
+    32,
+    22
+   ],
+   "home": true,
+   "shop": false,
+   "mask": "masks/mask-havana.png",
+   "highlight": "highlight/highlight-havana.png"
+  },
+  {
+   "id": "downtown",
+   "name": "Downtown",
+   "label": "DOWNTOWN",
+   "bbox": [
+    50,
+    6,
+    93,
+    72
+   ],
+   "label_xy": [
+    53,
+    52
+   ],
+   "marker_xy": [
+    78,
+    38
+   ],
+   "home": false,
+   "shop": false,
+   "mask": "masks/mask-downtown.png",
+   "highlight": "highlight/highlight-downtown.png"
+  },
+  {
+   "id": "starfish",
+   "name": "Starfish Island",
+   "label": "ISLAND",
+   "bbox": [
+    99,
+    40,
+    118,
+    65
+   ],
+   "label_xy": [
+    97,
+    66
+   ],
+   "marker_xy": [
+    105,
+    43
+   ],
+   "home": false,
+   "shop": true,
+   "mask": "masks/mask-starfish.png",
+   "highlight": "highlight/highlight-starfish.png"
+  },
+  {
+   "id": "port",
+   "name": "Vice Port",
+   "label": "VICE PORT",
+   "bbox": [
+    3,
+    81,
+    95,
+    141
+   ],
+   "label_xy": [
+    8,
+    104
+   ],
+   "marker_xy": [
+    72,
+    92
+   ],
+   "home": false,
+   "shop": false,
+   "mask": "masks/mask-port.png",
+   "highlight": "highlight/highlight-port.png"
+  },
+  {
+   "id": "beach",
+   "name": "Vice Beach",
+   "label": "BEACH",
+   "bbox": [
+    121,
+    3,
+    150,
+    142
+   ],
+   "label_xy": [
+    126,
+    70
+   ],
+   "marker_xy": [
+    128,
+    24
+   ],
+   "home": false,
+   "shop": false,
+   "mask": "masks/mask-beach.png",
+   "highlight": "highlight/highlight-beach.png"
+  }
+ ]
+}

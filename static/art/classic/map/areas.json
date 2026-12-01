@@ -1,0 +1,146 @@
+{
+ "size": [
+  160,
+  146
+ ],
+ "areas": [
+  {
+   "id": "bronx",
+   "name": "The Bronx",
+   "label": "BRONX",
+   "bbox": [
+    88,
+    4,
+    158,
+    39
+   ],
+   "label_xy": [
+    108,
+    21
+   ],
+   "marker_xy": [
+    94,
+    18
+   ],
+   "home": true,
+   "shop": false,
+   "mask": "masks/mask-bronx.png",
+   "highlight": "highlight/highlight-bronx.png"
+  },
+  {
+   "id": "harlem",
+   "name": "Harlem",
+   "label": "HARLEM",
+   "bbox": [
+    50,
+    6,
+    86,
+    41
+   ],
+   "label_xy": [
+    55,
+    31
+   ],
+   "marker_xy": [
+    74,
+    17
+   ],
+   "home": false,
+   "shop": false,
+   "mask": "masks/mask-harlem.png",
+   "highlight": "highlight/highlight-harlem.png"
+  },
+  {
+   "id": "manhattan",
+   "name": "Manhattan",
+   "label": "MANHTN",
+   "bbox": [
+    49,
+    44,
+    83,
+    109
+   ],
+   "label_xy": [
+    52,
+    64
+   ],
+   "marker_xy": [
+    62,
+    74
+   ],
+   "home": false,
+   "shop": false,
+   "mask": "masks/mask-manhattan.png",
+   "highlight": "highlight/highlight-manhattan.png"
+  },
+  {
+   "id": "queens",
+   "name": "Queens",
+   "label": "QUEENS",
+   "bbox": [
+    85,
+    42,
+    158,
+    89
+   ],
+   "label_xy": [
+    96,
+    58
+   ],
+   "marker_xy": [
+    90,
+    48
+   ],
+   "home": false,
+   "shop": true,
+   "mask": "masks/mask-queens.png",
+   "highlight": "highlight/highlight-queens.png"
+  },
+  {
+   "id": "brooklyn",
+   "name": "Brooklyn",
+   "label": "BROOKLYN",
+   "bbox": [
+    83,
+    91,
+    148,
+    140
+   ],
+   "label_xy": [
+    92,
+    100
+   ],
+   "marker_xy": [
+    130,
+    99
+   ],
+   "home": false,
+   "shop": false,
+   "mask": "masks/mask-brooklyn.png",
+   "highlight": "highlight/highlight-brooklyn.png"
+  },
+  {
+   "id": "staten",
+   "name": "Staten Island",
+   "label": "STATEN IS",
+   "bbox": [
+    5,
+    96,
+    48,
+    141
+   ],
+   "label_xy": [
+    8,
+    118
+   ],
+   "marker_xy": [
+    30,
+    104
+   ],
+   "home": false,
+   "shop": false,
+   "mask": "masks/mask-staten.png",
+   "highlight": "highlight/highlight-staten.png"
+  }
+ ]
+}

@@ -1,2 +1,95 @@
-# smugglerwars
-Remake of the classic DopeWars game but with world themes. Pick your favourite sci-fi or video game world to practice your smugglers craft and top the leaderboard.
+# SmugglerWars
+
+A self-hosted, mobile-first trading game in the spirit of the old 30-day buy-low sell-high classics. You get a name of four letters or digits, a city, and a month. Classic New York is playable. Star Wars, Star Trek and Vice City are in the art set and show up as coming soon.
+
+Author: futuristicvlad.
+
+The game listens on port **7747** when you use the compose file (container port 3000).
+
+## Play
+
+1. Enter a 4-character name (`A–Z` and `0–9`). The last name stays on this device.
+2. Start Classic. You begin in the Bronx with $2,000 cash, $5,500 debt and a 100-slot coat.
+3. Tap a borough on the map. Prices for that borough show underneath. An orange up-arrow means the buy price is in the top 20% of that item's range.
+4. Travel (or wait) to spend a day. Debt grows 10% a night. Money in the bank grows 3%. Muggings never touch the bank.
+5. Buy and sell where you are standing. The Queens shop sells bags (100 / 150 / 220 / 300) and gear. The Bronx has Big Sal and the bank.
+6. Cops can stop you. Run, fight (you need a gun) or pay 15% of the cash in your pocket.
+7. On day 30, FINISH cashes you out where you stand. Traveling on the last day still plays out the night, then sells whatever is left. A score of 0 health still posts, marked as a death.
+8. The server replays your whole game from the secret seed. A score that does not match the replay is rejected. One board for every world.
+
+## Docker
+
+You need Docker 24 or newer (Docker Compose v2 is included).
+
+```bash
+mkdir smugglerwars && cd smugglerwars
+curl -O https://raw.githubusercontent.com/lyte/smugglerwars/main/docker-compose.yml
+docker compose up -d
+```
+
+Open `http://<this-computer>:7747`.
+
+If the GitHub image is private, log in once on the server:
+
+```bash
+docker login ghcr.io
+```
+
+Use a GitHub token that can read packages. Then `docker compose up -d` again.
+
+Set `ORIGIN` in `docker-compose.yml` to the address you actually open, for example `http://192.168.1.20:7747`.
+
+Update later:
+
+```bash
+docker compose pull && docker compose up -d
+```
+
+The leaderboard lives in `./data` and survives updates.
+
+### Synology and Raspberry Pi
+
+The image is built for both `linux/amd64` and `linux/arm64`, so a Raspberry Pi 4/5 and most Synology models can pull the same tag.
+
+On a Synology NAS, install Container Manager, create a folder such as `docker/smugglerwars`, put `docker-compose.yml` in it, and start the project from the Container Manager project screen. Map port 7747 if the UI asks. The `./data` folder next to the compose file holds `game.db`.
+
+On a Pi, the same commands as the Docker section work. A 64-bit Raspberry Pi OS is the one that matches `arm64`.
+
+### CasaOS
+
+1. Open the App Store.
+2. Choose Custom Install, then Import.
+3. Paste the contents of `docker-compose.casaos.yml` and install.
+
+Data is stored at `/DATA/AppData/smugglerwars`. The Web UI is port 7747.
+
+## Develop
+
+Node.js 22 or newer.
+
+```bash
+npm install
+npm test
+npm run dev
+```
+
+`npm test` checks prices, interest, encounters and the server-style score replay. `npm run dev` is the Vite dev server (not port 7747). The compose file is what binds 7747.
+
+A production build:
+
+```bash
+npm run build
+PORT=3000 DATA_DIR=./data node build/index.js
+```
+
+## Donate
+
+The Settings screen links to Buy me a Coffee and Buy me Lunch. The URLs are placeholders in `src/lib/config.ts`. Change them before you publish.
+
+## License
+
+- Code: MIT, © 2026 futuristicvlad. See `LICENSE`.
+- Art: CC BY 4.0, credit futuristicvlad. See `ART-LICENSE.md`.
+- Fonts: Press Start 2P and VT323, SIL OFL 1.1.
+
+Not affiliated with or endorsed by the makers of Drug Wars or Dope Wars, Lucasfilm/Disney, Paramount or Rockstar Games/Take-Two. All trademarks belong to their owners. Fictional game, mature themes.

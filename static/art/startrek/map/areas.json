@@ -1,0 +1,148 @@
+{
+ "world": "startrek",
+ "city": "Vel'Shara",
+ "size": [
+  160,
+  146
+ ],
+ "areas": [
+  {
+   "id": "jade-bazaar",
+   "name": "Jade Bazaar",
+   "label": "JADE BAZAAR",
+   "bbox": [
+    2,
+    2,
+    54,
+    64
+   ],
+   "label_xy": [
+    8,
+    14
+   ],
+   "marker_xy": [
+    40,
+    46
+   ],
+   "home": false,
+   "shop": true,
+   "mask": "masks/mask-jade-bazaar.png",
+   "highlight": "highlight/highlight-jade-bazaar.png"
+  },
+  {
+   "id": "syndicate-spire",
+   "name": "Syndicate Spire",
+   "label": "SPIRE",
+   "bbox": [
+    56,
+    2,
+    104,
+    64
+   ],
+   "label_xy": [
+    62,
+    8
+   ],
+   "marker_xy": [
+    88,
+    48
+   ],
+   "home": false,
+   "shop": false,
+   "mask": "masks/mask-syndicate-spire.png",
+   "highlight": "highlight/highlight-syndicate-spire.png"
+  },
+  {
+   "id": "spice-docks",
+   "name": "Spice Docks",
+   "label": "SPICE DOCKS",
+   "bbox": [
+    104,
+    2,
+    148,
+    64
+   ],
+   "label_xy": [
+    110,
+    12
+   ],
+   "marker_xy": [
+    126,
+    46
+   ],
+   "home": false,
+   "shop": false,
+   "mask": "masks/mask-spice-docks.png",
+   "highlight": "highlight/highlight-spice-docks.png"
+  },
+  {
+   "id": "undergrove",
+   "name": "Undergrove",
+   "label": "UNDER GROVE",
+   "bbox": [
+    2,
+    66,
+    54,
+    143
+   ],
+   "label_xy": [
+    8,
+    76
+   ],
+   "marker_xy": [
+    40,
+    124
+   ],
+   "home": false,
+   "shop": false,
+   "mask": "masks/mask-undergrove.png",
+   "highlight": "highlight/highlight-undergrove.png"
+  },
+  {
+   "id": "old-quarter",
+   "name": "Old Quarter",
+   "label": "OLD QTR",
+   "bbox": [
+    56,
+    66,
+    104,
+    143
+   ],
+   "label_xy": [
+    62,
+    74
+   ],
+   "marker_xy": [
+    88,
+    124
+   ],
+   "home": true,
+   "shop": false,
+   "mask": "masks/mask-old-quarter.png",
+   "highlight": "highlight/highlight-old-quarter.png"
+  },
+  {
+   "id": "emerald-baths",
+   "name": "Emerald Baths",
+   "label": "EMERALD BATHS",
+   "bbox": [
+    104,
+    66,
+    150,
+    143
+   ],
+   "label_xy": [
+    110,
+    76
+   ],
+   "marker_xy": [
+    126,
+    124
+   ],
+   "home": false,
+   "shop": false,
+   "mask": "masks/mask-emerald-baths.png",
+   "highlight": "highlight/highlight-emerald-baths.png"
+  }
+ ]
+}

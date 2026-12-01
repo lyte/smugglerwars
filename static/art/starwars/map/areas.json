@@ -1,0 +1,146 @@
+{
+ "size": [
+  160,
+  146
+ ],
+ "areas": [
+  {
+   "id": "spires",
+   "name": "Upper Spires",
+   "label": "UPPER SPIRES",
+   "bbox": [
+    8,
+    2,
+    152,
+    23
+   ],
+   "label_xy": [
+    12,
+    16
+   ],
+   "marker_xy": [
+    138,
+    6
+   ],
+   "home": false,
+   "shop": false,
+   "mask": "masks/mask-spires.png",
+   "highlight": "highlight/highlight-spires.png"
+  },
+  {
+   "id": "senate",
+   "name": "Senate District",
+   "label": "SENATE DISTRICT",
+   "bbox": [
+    4,
+    26,
+    156,
+    47
+   ],
+   "label_xy": [
+    8,
+    40
+   ],
+   "marker_xy": [
+    140,
+    30
+   ],
+   "home": false,
+   "shop": false,
+   "mask": "masks/mask-senate.png",
+   "highlight": "highlight/highlight-senate.png"
+  },
+  {
+   "id": "uscru",
+   "name": "Uscru Entertainment",
+   "label": "USCRU ENTERTAINMENT",
+   "bbox": [
+    4,
+    50,
+    156,
+    71
+   ],
+   "label_xy": [
+    8,
+    64
+   ],
+   "marker_xy": [
+    140,
+    54
+   ],
+   "home": false,
+   "shop": false,
+   "mask": "masks/mask-uscru.png",
+   "highlight": "highlight/highlight-uscru.png"
+  },
+  {
+   "id": "works",
+   "name": "The Works",
+   "label": "THE WORKS",
+   "bbox": [
+    4,
+    74,
+    156,
+    95
+   ],
+   "label_xy": [
+    8,
+    88
+   ],
+   "marker_xy": [
+    140,
+    78
+   ],
+   "home": false,
+   "shop": true,
+   "mask": "masks/mask-works.png",
+   "highlight": "highlight/highlight-works.png"
+  },
+  {
+   "id": "southern",
+   "name": "Southern Underground",
+   "label": "SOUTHERN UNDERGROUND",
+   "bbox": [
+    4,
+    98,
+    156,
+    119
+   ],
+   "label_xy": [
+    8,
+    112
+   ],
+   "marker_xy": [
+    140,
+    102
+   ],
+   "home": true,
+   "shop": false,
+   "mask": "masks/mask-southern.png",
+   "highlight": "highlight/highlight-southern.png"
+  },
+  {
+   "id": "l1313",
+   "name": "Level 1313",
+   "label": "LEVEL 1313",
+   "bbox": [
+    8,
+    122,
+    152,
+    144
+   ],
+   "label_xy": [
+    12,
+    137
+   ],
+   "marker_xy": [
+    136,
+    126
+   ],
+   "home": false,
+   "shop": false,
+   "mask": "masks/mask-l1313.png",
+   "highlight": "highlight/highlight-l1313.png"
+  }
+ ]
+}

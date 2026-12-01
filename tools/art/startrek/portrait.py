@@ -1,0 +1,69 @@
+"""Jorin Kesh 48x48 portrait.
+
+Started from concepts/jorin-portrait-concept.jpg (box-downsampled, then fully
+hand-painted). Uses every shade of the world palette for form: peach highlights,
+orange midtones, salmon form-shadow and stubble, lilac cool midtones and rim
+light, periwinkle collar, violet hair and deep shadow, black sockets and
+background. No anti-aliasing; opaque (alpha 255) throughout.
+"""
+from common import *
+
+# k black  d violet  m periwinkle  g orange  h peach  l lilac  s salmon
+ROWS = '''
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkkkkdddddkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkssssdddddddddddkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkksssddddddddddddddkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkggsdddddddddddddddddkkkkkkkkkkkkkkk
+kkkkkkkkkkkkgggdddddddddddddddddddkkkkkkkkkkkkkk
+kkkkkkkkkkkkdddddddddgggsssddddddddkkkkkkkkkkkkk
+kkkkkkkkkkkgddhhhhhhhhgggsdddddddddkkkkkkkkkkkkk
+kkkkkkkkkkkgdhhhhhhhhhgggsddddddddddkkkkkkkkkkkk
+kkkkkkkkkksshhhhhhhhhhggggssddddddddkkkkkkkkkkkk
+kkkkkkkkkkgshhhhhhhhhhgggssdldddddddkkkkkkkkkkkk
+kkkkkkkkkkgshhhhhhhhhggggssdldddddddkkkkkkkkkkkk
+kkkkkkkkkkhshhhhhhhhhghggsddldddddddkkkkkkkkkkkk
+kkkkkkkkkkgsshhhhhhhhggdssslldddddddkkkkkkkkkkkk
+kkkkkkkkkkssshddddddsgddddsslldkddddkkkkkkkkkkkk
+kkkkkkkkkkssshhkkhhhhgkkdllldddkddddkkkkkkkkkkkk
+kkkkkkkkkkssshgghhhhgsggddllddddkddddkkkkkkkkkkk
+kkkkkkkkkksshssggghhhsgsgglllddddddddkkkkkkkkkkk
+kkkkkkkkkkhhhhggghhhhsgggllllddddddddkkkkkkkkkkk
+kkkkkkkkkkhhhhhhhhhhsgghhslllddmdddddkkkkkkkkkkk
+kkkkkkkkkkhhhhhhhhhhsghhsslllddmdddddkkkkkkkkkkk
+kkkkkkkkkkkkhhhhhggsdsghsssldddddddddkkkkkkkkkkk
+kkkkkkkkkkkkhhhhhgsdddghssslddddddddkkkkkkkkkkkk
+kkkkkkkkkkkkhhhhhhgsssghgssldddddddkkkkkkkkkkkkk
+kkkkkkkkkkkkhhhhgggggsggsslddddddkkkkkkkkkkkkkkk
+kkkkkkkkkkkkhhhgsddddddssslddddddkkkkkkkkkkkkkkk
+kkkkkkkkkkkkhhhggssssssssldddddddkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkhhghgsssssslddddddddkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkggghgsgggssldddddldkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkggggggggssldddddldkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkggggggsssdddddmdmdkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkgsgssssdddddddddmdkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkssdddddddddddmmmmdkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkshdddddddddddmmmmmkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkkshggdddddddddmmmlmlkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkhhhggdddddddddmmmmmkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkhggggggsddddddddmmmmkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkhmmggggsddmmmddddmmmllkkkkkkkkkkkk
+kkkkkkkkkkkkkkhmmmggssmmmmmddddmmddllkkkkkkkkkkk
+kkkkkkkkkkkkkkhmmmdggsmmmmmdddddkkdddllkkkkkkkkk
+kkkkkkkkkkkkkhhmmmddggmmmmmddddkkkkkkddllkkkkkkk
+kkkkkkkkkkkggggmmmmdssmmddddmmkkkkkkkkddlllkkkkk
+kkkkkkkkkhgggdmmmmmklmmkhhldmkkkkkkkkkkddllllkkk
+kkkkkkkkghhddddkmmmklmmkhhldmkkkkkkkkkkkkdlldllk
+kkkkkkggggdddddkkmmlmmmklldmmkkkkkkkkdkkkddkkkdd
+kkkkhggssdddddddkmmmmmmmdddmkkkdkkkddddkdddkkkkk
+kkhddddsddddddddddmmmmmmmmmdddddddddddddddddkkkk
+hsddddddddddddddddmmmmmmmmmddddddddddddddddddkkk
+'''.strip().split()
+assert len(ROWS)==48 and all(len(r)==48 for r in ROWS), (len(ROWS), [len(r) for r in ROWS])
+
+im=grid(ROWS,48,48)
+if __name__=='__main__':
+    save(im,'sprites/jorin/jorin-portrait-48.png')
+    preview(im,'/tmp/st_portrait.png',10)
+    from collections import Counter
+    print(Counter(ch for r in ROWS for ch in r))

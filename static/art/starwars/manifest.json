@@ -1,0 +1,120 @@
+{
+ "world": "starwars",
+ "label": "Star Wars",
+ "city": "Coruscant",
+ "currency_symbol": "₡",
+ "items": [
+  {
+   "tier": 1,
+   "id": "stimshots",
+   "name": "Stimshots",
+   "icon": "icons/items/item-stimshots.png"
+  },
+  {
+   "tier": 2,
+   "id": "bacta",
+   "name": "Bacta Patches",
+   "icon": "icons/items/item-bacta.png"
+  },
+  {
+   "tier": 3,
+   "id": "deathsticks",
+   "name": "Death Sticks",
+   "icon": "icons/items/item-deathsticks.png"
+  },
+  {
+   "tier": 4,
+   "id": "ryll",
+   "name": "Ryll",
+   "icon": "icons/items/item-ryll.png"
+  },
+  {
+   "tier": 5,
+   "id": "medchips",
+   "name": "Med-Droid Chips",
+   "icon": "icons/items/item-medchips.png"
+  },
+  {
+   "tier": 6,
+   "id": "glitterstim",
+   "name": "Glitterstim",
+   "icon": "icons/items/item-glitterstim.png"
+  }
+ ],
+ "gear": [
+  {
+   "slot": 0,
+   "id": "boots",
+   "name": "Anti-gravity boots",
+   "icon": "icons/gear/gear-boots.png"
+  },
+  {
+   "slot": 1,
+   "id": "speeder",
+   "name": "Hovering speeder bike",
+   "icon": "icons/gear/gear-speeder.png"
+  },
+  {
+   "slot": 2,
+   "id": "droid",
+   "name": "Battle droid bodyguard",
+   "icon": "icons/gear/gear-droid.png"
+  },
+  {
+   "slot": 3,
+   "id": "blaster",
+   "name": "Laser gun",
+   "icon": "icons/gear/gear-blaster.png"
+  }
+ ],
+ "packs": [
+  {
+   "tier": 0,
+   "id": "belt-pouch",
+   "name": "Belt pouch",
+   "capacity": 100,
+   "icon": "icons/packs/pack-belt-pouch.png"
+  },
+  {
+   "tier": 1,
+   "id": "cargo-pack",
+   "name": "Cargo pack",
+   "capacity": 150,
+   "icon": "icons/packs/pack-cargo-pack.png"
+  },
+  {
+   "tier": 2,
+   "id": "satchel",
+   "name": "Smuggler satchel",
+   "capacity": 220,
+   "icon": "icons/packs/pack-satchel.png"
+  },
+  {
+   "tier": 3,
+   "id": "repulsor-crate",
+   "name": "Repulsor crate",
+   "capacity": 300,
+   "icon": "icons/packs/pack-repulsor-crate.png"
+  }
+ ],
+ "hero": {
+  "name": "Kade Voss",
+  "idle": "sprites/kade/kade-idle-32.png",
+  "hurt": "sprites/kade/kade-hurt-32.png",
+  "portrait": "sprites/kade/kade-portrait-48.png"
+ },
+ "enemy": {
+  "name": "Patrol troopers",
+  "idle": "sprites/enemy/trooper-idle-32.png",
+  "attack": "sprites/enemy/trooper-attack-32.png",
+  "extra": [
+   "sprites/enemy/trooper-squad-idle-32.png"
+  ]
+ },
+ "map": {
+  "image": "map/coruscant-map-160x146.png",
+  "nolabels": "map/coruscant-map-nolabels-160x146.png",
+  "areas": "map/areas.json"
+ },
+ "title_card": "title/title-card-starwars-128x32.png"
+}

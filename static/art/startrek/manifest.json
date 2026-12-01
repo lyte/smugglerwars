@@ -1,0 +1,120 @@
+{
+ "world": "startrek",
+ "label": "Orion",
+ "city": "Vel'Shara",
+ "currency_symbol": "◆ (gold-pressed latinum; drawn as a 5x5 diamond glyph in the mockups because VT323 has no ◆)",
+ "items": [
+  {
+   "tier": 1,
+   "id": "neural-stims",
+   "name": "Neural Stims",
+   "icon": "icons/items/item-neural-stims.png"
+  },
+  {
+   "tier": 2,
+   "id": "hyposprays",
+   "name": "Hyposprays",
+   "icon": "icons/items/item-hyposprays.png"
+  },
+  {
+   "tier": 3,
+   "id": "romulan-ale",
+   "name": "Romulan Ale",
+   "icon": "icons/items/item-romulan-ale.png"
+  },
+  {
+   "tier": 4,
+   "id": "dermal-regenerators",
+   "name": "Dermal Regenerators",
+   "icon": "icons/items/item-dermal-regenerators.png"
+  },
+  {
+   "tier": 5,
+   "id": "cordrazine",
+   "name": "Cordrazine",
+   "icon": "icons/items/item-cordrazine.png"
+  },
+  {
+   "tier": 6,
+   "id": "ketracel-white",
+   "name": "Ketracel-White",
+   "icon": "icons/items/item-ketracel-white.png"
+  }
+ ],
+ "gear": [
+  {
+   "slot": 0,
+   "id": "uniform",
+   "name": "Starfleet uniform (original fleet-style tunic)",
+   "icon": "icons/gear/gear-uniform.png"
+  },
+  {
+   "slot": 1,
+   "id": "force-field",
+   "name": "Personal force-field",
+   "icon": "icons/gear/gear-force-field.png"
+  },
+  {
+   "slot": 2,
+   "id": "transport",
+   "name": "Emergency transport",
+   "icon": "icons/gear/gear-transport.png"
+  },
+  {
+   "slot": 3,
+   "id": "phaser",
+   "name": "Phaser",
+   "icon": "icons/gear/gear-phaser.png"
+  }
+ ],
+ "packs": [
+  {
+   "tier": 0,
+   "id": "pockets",
+   "name": "Uniform pockets",
+   "capacity": 100,
+   "icon": "icons/packs/pack-pockets.png"
+  },
+  {
+   "tier": 1,
+   "id": "away-pack",
+   "name": "Away-team pack",
+   "capacity": 150,
+   "icon": "icons/packs/pack-away-pack.png"
+  },
+  {
+   "tier": 2,
+   "id": "satchel",
+   "name": "Pattern-buffer satchel",
+   "capacity": 220,
+   "icon": "icons/packs/pack-satchel.png"
+  },
+  {
+   "tier": 3,
+   "id": "subspace-pouch",
+   "name": "Subspace pouch",
+   "capacity": 300,
+   "icon": "icons/packs/pack-subspace-pouch.png"
+  }
+ ],
+ "hero": {
+  "name": "Jorin Kesh",
+  "idle": "sprites/jorin/jorin-idle-32.png",
+  "hurt": "sprites/jorin/jorin-hurt-32.png",
+  "portrait": "sprites/jorin/jorin-portrait-48.png"
+ },
+ "enemy": {
+  "name": "Orion Syndicate enforcers",
+  "idle": "sprites/enemy/enforcer-idle-32.png",
+  "attack": "sprites/enemy/enforcer-attack-32.png",
+  "extra": [
+   "sprites/enemy/enforcer2-idle-32.png"
+  ]
+ },
+ "map": {
+  "image": "map/velshara-map-160x146.png",
+  "nolabels": "map/velshara-map-nolabels-160x146.png",
+  "areas": "map/areas.json"
+ },
+ "title_card": "title/title-card-startrek-128x32.png"
+}
