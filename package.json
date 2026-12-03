@@ -14,7 +14,7 @@
   "scripts": {
     "dev": "vite dev",
     "build": "node scripts/licenses.mjs && vite build",
-    "preview": "vite preview --host 0.0.0.0 --port 3000",
+    "preview": "vite preview --host 0.0.0.0 --port 7757",
     "start": "node build",
     "test": "svelte-kit sync && vitest run",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",

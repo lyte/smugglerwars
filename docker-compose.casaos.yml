@@ -6,7 +6,7 @@ services:
     restart: unless-stopped
     network_mode: bridge
     ports:
-      - target: 3002
+      - target: 7757
         published: "7747"
         protocol: tcp
     environment:
@@ -21,7 +21,7 @@ services:
           description:
             en_us: Time zone
       ports:
-        - container: "3002"
+        - container: "7757"
           description:
             en_us: Web UI port
       volumes:

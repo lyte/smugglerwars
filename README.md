@@ -105,7 +105,7 @@ A production build:
 
 ```bash
 npm run build
-PORT=3000 DATA_DIR=./data node build/index.js
+PORT=7757 DATA_DIR=./data node build/index.js
 ```
 
 ## Donate
