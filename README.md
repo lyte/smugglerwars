@@ -1,6 +1,36 @@
+![SmugglerWars](docs/images/banner-classic.png)
+
 # SmugglerWars
 
 A self-hosted, mobile-first trading game in the spirit of the old 30-day buy-low sell-high (DopeWars) classics. Enter your name pick a theme - Classic New York, Star Wars, Star Trek and Vice City - and hustle!
+
+### Themes
+
+Each world is the same month-long trade in its own city. Classic is playable; the others are coming soon.
+
+#### Classic (New York City, green terminal)
+
+![Classic title card, New York City](docs/images/title-card-classic.png)
+
+Monochrome green on black. You work the Bronx, Harlem, Manhattan, Queens, Brooklyn and Staten Island, trading ludes, speed, weed, acid, heroin and cocaine.
+
+#### Star Wars (Coruscant, white on blue), coming soon
+
+![Star Wars title card, Coruscant](docs/images/title-card-starwars.png)
+
+White on blue, a cross-section of the city-planet. You trade stimshots, bacta, death sticks, ryll, med-droid chips and glitterstim between the Upper Spires and Level 1313.
+
+#### Star Trek (Orion, LCARS), coming soon
+
+![Star Trek title card, Orion](docs/images/title-card-startrek.png)
+
+Orange LCARS frames on black, over the canals of Vel'Shara. The goods are neural stims, hyposprays, Romulan ale, dermal regenerators, cordrazine and ketracel-white.
+
+#### GTA6 (Vice City, teal and pink), coming soon
+
+![GTA6 title card, Vice City](docs/images/title-card-gta6.png)
+
+Teal frames and a little sunrise pink on a night-purple coast. Little Havana, Downtown, Starfish Island, Vice Port and Vice Beach trade bars, weed, ket, molly, lean and coke.
 
 ## Play
 
