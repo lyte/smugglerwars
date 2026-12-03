@@ -4,7 +4,7 @@ services:
     container_name: smugglerwars
     restart: unless-stopped
     ports:
-      - "7747:3000"        # host:container. Change 7747 if it clashes.
+      - "7747:7757"        # host:container. Change 7747 if it clashes.
     environment:
       - TZ=America/Edmonton
       - ORIGIN=http://localhost:7747   # the address you open the game at

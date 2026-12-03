@@ -1,4 +1,4 @@
-const CACHE = 'smugglerwars-v1';
+const CACHE = 'smugglerwars-v2';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(['/', '/manifest.webmanifest'])));

@@ -26,12 +26,12 @@ COPY --from=build --chown=node:node /app/package.json ./
 COPY --from=build --chown=node:node /app/node_modules ./node_modules
 USER node
 ENV NODE_ENV=production \
-    PORT=3000 \
+    PORT=7757 \
     HOST=0.0.0.0 \
     DATA_DIR=/data \
     PUBLIC_VERSION=$APP_VERSION \
     PUBLIC_COMMIT=$APP_COMMIT \
     PUBLIC_BUILD_DATE=$APP_DATE
-EXPOSE 3000
+EXPOSE 7757
 VOLUME ["/data"]
 CMD ["node", "build/index.js"]

@@ -12,3 +12,5 @@ python3 mockups.py >/dev/null
 python3 preview.py >/dev/null
 python3 readme.py
 python3 validate.py
+# README banner and theme title cards, from the title art in static/art/.
+python3 docs_images.py
