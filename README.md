@@ -1,10 +1,6 @@
 # SmugglerWars
 
-A self-hosted, mobile-first trading game in the spirit of the old 30-day buy-low sell-high classics. You get a name of four letters or digits, a city, and a month. Classic New York is playable. Star Wars, Star Trek and Vice City are in the art set and show up as coming soon.
-
-Author: futuristicvlad.
-
-The game listens on port **7747** when you use the compose file (container port 3000).
+A self-hosted, mobile-first trading game in the spirit of the old 30-day buy-low sell-high (DopeWars) classics. Enter your name pick a theme - Classic New York, Star Wars, Star Trek and Vice City - and hustle!
 
 ## Play
 
