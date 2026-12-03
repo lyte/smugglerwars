@@ -34,12 +34,19 @@ CREATE TABLE IF NOT EXISTS settings (
 `;
 
 function dataDir(): string {
-  const preferred = process.env.DATA_DIR || '/data';
+  const fromEnv = process.env.DATA_DIR;
+  const preferred = fromEnv || '/data';
   try {
     mkdirSync(preferred, { recursive: true });
     accessSync(preferred, constants.W_OK);
     return preferred;
-  } catch {
+  } catch (err) {
+    // Docker sets DATA_DIR. A root-owned mount must fail here, not silently
+    // write the leaderboard somewhere that disappears with the container.
+    if (fromEnv) {
+      const detail = err instanceof Error ? err.message : String(err);
+      throw new Error(`Cannot write to DATA_DIR (${preferred}). ${detail}`);
+    }
     const fallback = path.resolve('data');
     mkdirSync(fallback, { recursive: true });
     return fallback;

@@ -7,6 +7,7 @@ services:
       - "7747:7757"        # host:container. Change 7747 if it clashes.
     environment:
       - TZ=America/Edmonton
-      - ORIGIN=http://localhost:7747   # the address you open the game at
+      # ORIGIN is optional. Leave it unset so any address you open works.
+      # Set it only to lock one public URL, for example ORIGIN=https://games.example.com
     volumes:
       - ./data:/data       # SQLite leaderboard + settings live here

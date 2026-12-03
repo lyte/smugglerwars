@@ -53,7 +53,7 @@ curl -O https://raw.githubusercontent.com/lyte/smugglerwars/main/docker-compose.
 docker compose up -d
 ```
 
-Open `http://<this-computer>:7747`.
+Open `http://<this-computer>:7747` on this computer or any other device on the network.
 
 If the GitHub image is private, log in once on the server:
 
@@ -63,15 +63,15 @@ docker login ghcr.io
 
 Use a GitHub token that can read packages. Then `docker compose up -d` again.
 
-Set `ORIGIN` in `docker-compose.yml` to the address you actually open, for example `http://192.168.1.20:7747`.
-
 Update later:
 
 ```bash
 docker compose pull && docker compose up -d
 ```
 
-The leaderboard lives in `./data` and survives updates.
+The leaderboard lives in `./data` and survives updates. A root-owned data folder is fine. The container gives that folder to the app on startup.
+
+Leave `ORIGIN` unset. The game uses the address you opened, so other devices on the network work. Set `ORIGIN` only to lock one public URL, for example `https://games.example.com`. For HTTPS, the proxy should send `X-Forwarded-Proto: https` and the original `Host`.
 
 ### Synology and Raspberry Pi
 
@@ -87,9 +87,7 @@ On a Pi, the same commands as the Docker section work. A 64-bit Raspberry Pi OS 
 2. Choose Custom Install, then Import.
 3. Paste the contents of `docker-compose.casaos.yml` and install.
 
-Data is stored at `/DATA/AppData/smugglerwars`. The Web UI is port 7747.
-
-The icon line points at the icon the game serves, `http://<this-computer>:7747/icons/icon-512.png`. CasaOS does not fill in `<this-computer>`, and a private GitHub file will not load. Before you paste, put in the address you open. The icon shows once the app is running.
+Data is stored at `/DATA/AppData/smugglerwars`. The Web UI is port 7747. Paste the file as it is. The icon is loaded from the public repo.
 
 ## Develop
 
