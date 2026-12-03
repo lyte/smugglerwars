@@ -89,6 +89,8 @@ On a Pi, the same commands as the Docker section work. A 64-bit Raspberry Pi OS 
 
 Data is stored at `/DATA/AppData/smugglerwars`. The Web UI is port 7747.
 
+The icon line points at the icon the game serves, `http://<this-computer>:7747/icons/icon-512.png`. CasaOS does not fill in `<this-computer>`, and a private GitHub file will not load. Before you paste, put in the address you open. The icon shows once the app is running.
+
 ## Develop
 
 Node.js 22 or newer.

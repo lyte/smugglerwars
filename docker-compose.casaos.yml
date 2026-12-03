@@ -42,7 +42,9 @@ x-casaos:
     en_us: 8-bit buy low, sell high trading game
   description:
     en_us: Self-hosted, multi-world pixel-art trading game. 30 days, 4-character names, one global leaderboard.
-  icon: https://raw.githubusercontent.com/lyte/smugglerwars/main/static/icons/icon-512.png
+  # CasaOS does not fill in the host. Replace <this-computer> with the address you open.
+  # The game serves this file. A private GitHub link will not load.
+  icon: "http://<this-computer>:7747/icons/icon-512.png"
   index: /
   port_map: "7747"
   scheme: http
