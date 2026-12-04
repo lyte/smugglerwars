@@ -170,7 +170,7 @@ img { image-rendering: pixelated; }
 
 .panel {
   position: relative;
-  padding: 8px 10px 8px;
+  padding: 17px;
   background: var(--bg);
 }
 .panel::before { border-image-source: var(--panel); }

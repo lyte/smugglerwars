@@ -2,35 +2,13 @@
   import { session } from '#lib/game/session.svelte.ts';
 </script>
 
-<button class="px gear" type="button" aria-label="Settings" onclick={() => session.go('settings')}>
-  <svg width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
-    <g class="ink">
-      <rect x="6" y="1" width="4" height="1" />
-      <rect x="4" y="2" width="2" height="1" /><rect x="7" y="2" width="2" height="1" /><rect x="10" y="2" width="2" height="1" />
-      <rect x="3" y="3" width="1" height="1" /><rect x="5" y="3" width="6" height="1" /><rect x="12" y="3" width="1" height="1" />
-      <rect x="2" y="4" width="3" height="1" /><rect x="11" y="4" width="3" height="1" />
-      <rect x="1" y="5" width="1" height="1" /><rect x="3" y="5" width="1" height="1" /><rect x="7" y="5" width="2" height="1" /><rect x="12" y="5" width="1" height="1" /><rect x="14" y="5" width="1" height="1" />
-      <rect x="0" y="6" width="4" height="1" /><rect x="6" y="6" width="1" height="1" /><rect x="9" y="6" width="1" height="1" /><rect x="12" y="6" width="4" height="1" />
-      <rect x="0" y="7" width="2" height="1" /><rect x="3" y="7" width="1" height="1" /><rect x="12" y="7" width="1" height="1" /><rect x="14" y="7" width="2" height="1" />
-      <rect x="0" y="8" width="2" height="1" /><rect x="3" y="8" width="1" height="1" /><rect x="12" y="8" width="1" height="1" /><rect x="14" y="8" width="2" height="1" />
-      <rect x="1" y="9" width="1" height="1" /><rect x="3" y="9" width="1" height="1" /><rect x="7" y="9" width="2" height="1" /><rect x="12" y="9" width="1" height="1" /><rect x="14" y="9" width="1" height="1" />
-      <rect x="2" y="10" width="3" height="1" /><rect x="11" y="10" width="3" height="1" />
-      <rect x="3" y="11" width="1" height="1" /><rect x="5" y="11" width="6" height="1" /><rect x="12" y="11" width="1" height="1" />
-      <rect x="4" y="12" width="2" height="1" /><rect x="7" y="12" width="2" height="1" /><rect x="10" y="12" width="2" height="1" />
-      <rect x="6" y="13" width="4" height="1" />
-    </g>
-    <g class="mid">
-      <rect x="6" y="2" width="1" height="1" /><rect x="9" y="2" width="1" height="1" />
-      <rect x="4" y="3" width="1" height="1" /><rect x="11" y="3" width="1" height="1" />
-      <rect x="7" y="4" width="2" height="1" />
-      <rect x="2" y="5" width="1" height="1" /><rect x="6" y="5" width="1" height="1" /><rect x="9" y="5" width="1" height="1" /><rect x="13" y="5" width="1" height="1" />
-      <rect x="5" y="6" width="1" height="1" /><rect x="10" y="6" width="1" height="1" />
-      <rect x="2" y="7" width="1" height="1" /><rect x="5" y="7" width="1" height="1" /><rect x="10" y="7" width="1" height="1" /><rect x="13" y="7" width="1" height="1" />
-      <rect x="2" y="8" width="1" height="1" /><rect x="5" y="8" width="1" height="1" /><rect x="10" y="8" width="1" height="1" /><rect x="13" y="8" width="1" height="1" />
-      <rect x="2" y="9" width="1" height="1" /><rect x="6" y="9" width="1" height="1" /><rect x="9" y="9" width="1" height="1" /><rect x="13" y="9" width="1" height="1" />
-      <rect x="7" y="10" width="2" height="1" />
-      <rect x="4" y="11" width="1" height="1" /><rect x="11" y="11" width="1" height="1" />
-      <rect x="6" y="12" width="1" height="1" /><rect x="9" y="12" width="1" height="1" />
+<button class="gear" type="button" aria-label="Settings" onclick={() => session.go('settings')}>
+  <svg viewBox="48 31 416 449" aria-hidden="true" shape-rendering="geometricPrecision">
+    <g transform="translate(0,512) scale(0.1,-0.1)">
+      <path
+        fill="currentColor"
+        d="M2510 4793 c-30 -12 -1936 -1127 -1969 -1151 -64 -48 -61 7 -61 -1082 0 -1089 -3 -1034 61 -1082 19 -14 468 -279 999 -588 956 -558 966 -564 1020 -564 55 0 60 3 1030 569 536 312 986 578 999 589 53 47 51 10 51 1076 0 1053 1 1030 -47 1072 -10 10 -460 275 -999 589 -1017 594 -1024 597 -1084 572z m281 -1302 c808 -212 989 -1268 296 -1729 -170 -113 -314 -156 -527 -156 -278 0 -503 94 -691 291 -182 190 -263 395 -263 668 -1 281 91 496 297 692 233 221 585 314 888 234z"
+      />
     </g>
   </svg>
 </button>
@@ -41,13 +19,23 @@
     height: 44px;
     padding: 0;
     flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    appearance: none;
+  }
+  button.gear:focus-visible {
+    outline: 1px solid var(--hi);
+    outline-offset: 2px;
   }
   svg {
-    position: relative;
-    z-index: 1;
-    width: 22px;
-    height: 22px;
+    width: 26px;
+    height: 26px;
+    display: block;
+    overflow: visible;
   }
-  .ink { fill: currentColor; }
-  .mid { fill: currentColor; opacity: 0.55; }
 </style>
