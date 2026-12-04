@@ -6,6 +6,7 @@
   import { session } from '#lib/game/session.svelte.ts';
   import { loadPrefs } from '#lib/prefs';
   import PxButton from './PxButton.svelte';
+  import GearButton from './GearButton.svelte';
 
   const keys = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'.split('');
   function blank(name: string): string[] {
@@ -69,6 +70,7 @@
   });
 </script>
 
+<div class="name">
 <img class="mark" src={asset(classic.id, classic.art.wordmark)} alt="SmugglerWars" width="348" height="36" />
 <div class="ps mid label">// ENTER YOUR NAME _</div>
 <div class="slots">
@@ -89,8 +91,7 @@
   <PxButton label="OK >" kind="on" width={165} onclick={ok} />
 </div>
 <p class="foot {error ? 'bad' : 'mid'}">{error || 'LAST NAME REMEMBERED ON THIS DEVICE'}</p>
-<div class="set">
-  <PxButton label="SET" width={88} onclick={() => session.go('settings')} />
+<div class="corner"><GearButton /></div>
 </div>
 
 <style>
@@ -106,5 +107,6 @@
   }
   .pair { display: flex; justify-content: center; gap: 12px; margin-top: 10px; }
   .foot { text-align: center; margin: 12px 8px 0; }
-  .set { text-align: center; margin-top: 8px; }
+  .name { min-height: 100%; display: flex; flex-direction: column; }
+  .corner { margin-top: auto; display: flex; justify-content: flex-end; padding: 8px; }
 </style>

@@ -8,6 +8,7 @@ export const runs = sqliteTable('runs', {
   createdAt: integer('created_at').notNull(),
   expiresAt: integer('expires_at').notNull(),
   finishedAt: integer('finished_at'),
+  abandonedAt: integer('abandoned_at'),
   ip: text('ip').notNull()
 });
 

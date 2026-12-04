@@ -2,6 +2,7 @@
   import { onMount } from 'svelte';
   import Header from './Header.svelte';
   import PxButton from './PxButton.svelte';
+  import GearButton from './GearButton.svelte';
   import Panel from './Panel.svelte';
   import { listWorlds } from '#lib/worlds';
   import { session } from '#lib/game/session.svelte.ts';
@@ -32,6 +33,7 @@
   }
 </script>
 
+<div class="world">
 <Header title="CHOOSE YOUR WORLD" right="//" />
 <div class="top">
   <span class="hi">PLAYER: {session.name || '----'}</span>
@@ -67,7 +69,8 @@
   {#if session.hasSave}
     <PxButton label="RESUME" width={200} onclick={() => session.resume()} />
   {/if}
-  <PxButton label="SET" width={88} onclick={() => session.go('settings')} />
+</div>
+<div class="corner"><GearButton /></div>
 </div>
 
 <style>
@@ -79,4 +82,6 @@
   .rows { display: flex; flex-direction: column; gap: 6px; padding: 8px; }
   .go { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 8px; }
   .soon { margin-right: 8px; }
+  .world { min-height: 100%; display: flex; flex-direction: column; }
+  .corner { margin-top: auto; display: flex; justify-content: flex-end; padding: 8px; }
 </style>

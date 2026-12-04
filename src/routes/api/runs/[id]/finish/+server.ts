@@ -1,4 +1,4 @@
-import { and, asc, eq, gt, lt, or } from 'drizzle-orm';
+import { and, asc, eq, gt, isNull, lt, or } from 'drizzle-orm';
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { scoreGame } from '#lib/game/engine';
@@ -16,6 +16,7 @@ export const POST: RequestHandler = async ({ params, request }) => {
   const existing = db.select().from(scores).where(eq(scores.runId, run.id)).get();
   if (existing) return json(payload(db, existing));
 
+  if (run.abandonedAt) return json({ error: 'run abandoned' }, { status: 409 });
   if (run.expiresAt < Date.now()) return json({ error: 'that run expired' }, { status: 410 });
 
   const scored = scoreGame(run.name, run.worldId, run.seed, body?.actions);
@@ -25,19 +26,39 @@ export const POST: RequestHandler = async ({ params, request }) => {
 
   const over = scored.state.over;
   const now = Date.now();
-  db.insert(scores)
-    .values({
-      runId: run.id,
-      name: run.name,
-      worldId: run.worldId,
-      worldShort: worldShort(run.worldId),
-      score: over.net,
-      died: over.died ? 1 : 0,
-      createdAt: now,
-      detail: JSON.stringify(over)
-    })
-    .run();
-  db.update(runs).set({ finishedAt: now }).where(eq(runs.id, run.id)).run();
+  let rejected: string | null = null;
+  db.transaction((tx) => {
+    const fresh = tx.select().from(runs).where(eq(runs.id, run.id)).get();
+    if (!fresh) {
+      rejected = 'unknown run';
+      return;
+    }
+    if (fresh.abandonedAt) {
+      rejected = 'run abandoned';
+      return;
+    }
+    const already = tx.select().from(scores).where(eq(scores.runId, run.id)).get();
+    if (already) return;
+    tx.insert(scores)
+      .values({
+        runId: run.id,
+        name: run.name,
+        worldId: run.worldId,
+        worldShort: worldShort(run.worldId),
+        score: over.net,
+        died: over.died ? 1 : 0,
+        createdAt: now,
+        detail: JSON.stringify(over)
+      })
+      .run();
+    tx.update(runs)
+      .set({ finishedAt: now })
+      .where(and(eq(runs.id, run.id), isNull(runs.abandonedAt)))
+      .run();
+  });
+
+  if (rejected === 'run abandoned') return json({ error: rejected }, { status: 409 });
+  if (rejected) return json({ error: rejected }, { status: 404 });
 
   const row = db.select().from(scores).where(eq(scores.runId, run.id)).get();
   if (!row) return json({ error: 'could not store score' }, { status: 500 });

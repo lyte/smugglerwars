@@ -167,6 +167,34 @@ class Session {
     if (this.state.phase === 'over' && !this.score) void this.submit();
   }
 
+  async abandon() {
+    if (this.busy) return;
+    this.busy = true;
+    try {
+      if (this.runId) {
+        const res = await fetch(`/api/runs/${this.runId}/abandon`, { method: 'POST' });
+        if (!res.ok && res.status !== 404) {
+          const body = await res.json().catch(() => ({}));
+          this.flash(body.error || 'could not restart');
+          return;
+        }
+      }
+      this.runId = null;
+      this.state = null;
+      this.actions = [];
+      this.score = null;
+      this.submitError = '';
+      this.hasSave = false;
+      if (typeof localStorage !== 'undefined') localStorage.removeItem(SAVE);
+      this.screen = this.name ? 'world' : 'name';
+      sfx('blip');
+    } catch {
+      this.flash('could not reach the server');
+    } finally {
+      this.busy = false;
+    }
+  }
+
   async submit() {
     if (!this.runId || !this.state || this.state.phase !== 'over') return;
     this.busy = true;

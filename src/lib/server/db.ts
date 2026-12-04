@@ -13,6 +13,7 @@ CREATE TABLE IF NOT EXISTS runs (
   created_at INTEGER NOT NULL,
   expires_at INTEGER NOT NULL,
   finished_at INTEGER,
+  abandoned_at INTEGER,
   ip TEXT NOT NULL
 );
 CREATE TABLE IF NOT EXISTS scores (
@@ -60,6 +61,10 @@ export function getDb() {
   const sqlite = new Database(path.join(dataDir(), 'game.db'));
   sqlite.pragma('journal_mode = WAL');
   sqlite.exec(DDL);
+  const cols = sqlite.pragma('table_info(runs)') as { name: string }[];
+  if (!cols.some((col) => col.name === 'abandoned_at')) {
+    sqlite.exec('ALTER TABLE runs ADD COLUMN abandoned_at INTEGER');
+  }
   cached = drizzle(sqlite, { schema });
   return cached;
 }
