@@ -89,11 +89,13 @@
   {/if}
   <Panel label="DONATE">
     <p>LIKE THE GAME? IT'S FREE FOR ALL; DONATING UNLOCKS NOTHING BUT MY <span class="hi">OVERWHELMING APPRECIATION.</span></p>
-    <a class="link" href={config.coffeeUrl} target="_blank" rel="noreferrer">
-      <PxButton label="BUY ME A COFFEE" icon={asset(classic.id, classic.art.coffee)} />
+    <a class="px link" href={config.coffeeUrl} target="_blank" rel="noopener noreferrer">
+      <img src={asset(classic.id, classic.art.coffee)} alt="" />
+      <span>BUY ME A COFFEE</span>
     </a>
-    <a class="link" href={config.lunchUrl} target="_blank" rel="noreferrer">
-      <PxButton label="BUY ME LUNCH" icon={asset(classic.id, classic.art.burger)} />
+    <a class="px link" href={config.lunchUrl} target="_blank" rel="noopener noreferrer">
+      <img src={asset(classic.id, classic.art.burger)} alt="" />
+      <span>BUY ME LUNCH</span>
     </a>
   </Panel>
   <Panel label="LICENSES">
@@ -117,8 +119,13 @@
   .sp { width: 32px; flex: none !important; }
   .wipe { margin: 4px 0 8px 40px; }
   .confirm { display: flex; gap: 6px; align-items: center; }
-  .link { display: block; margin-top: 6px; text-decoration: none; }
-  .link :global(.px) { width: 100%; }
+  a.link {
+    display: inline-flex;
+    width: 100%;
+    margin-top: 6px;
+    text-decoration: none;
+    box-sizing: border-box;
+  }
   .fine { margin: 6px 0 0; }
   .credit { text-align: center; margin: 6px 0; }
   .go { display: flex; align-items: center; justify-content: center; gap: 12px; }

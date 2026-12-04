@@ -110,12 +110,16 @@ PORT=7757 DATA_DIR=./data node build/index.js
 
 ## Donate
 
-The Settings screen links to Buy me a Coffee and Buy me Lunch. The URLs are placeholders in `src/lib/config.ts`. Change them before you publish.
+The Settings screen links to Buy me a Coffee and Buy me Lunch. Both open in a new tab. The URLs live in `src/lib/config.ts`.
+
+- Buy me a coffee: https://www.paypal.com/paypalme/vladhernandez/5
+- Buy me lunch: https://www.paypal.com/paypalme/vladhernandez/20
 
 ## License
 
 - Code: MIT, © 2026 futuristicvlad. See `LICENSE`.
 - Art: CC BY 4.0, credit futuristicvlad. See `ART-LICENSE.md`.
 - Fonts: Press Start 2P and VT323, SIL OFL 1.1.
+- Settings icon: Settings by Idwar from the Noun Project, CC BY. https://thenounproject.com/icon/settings-6383213/
 
 Not affiliated with or endorsed by the makers of Drug Wars or Dope Wars, Lucasfilm/Disney, Paramount or Rockstar Games/Take-Two. All trademarks belong to their owners. Fictional game, mature themes.
