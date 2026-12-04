@@ -35,7 +35,6 @@
     {/each}
   </Panel>
   <div class="go">
-    <PxButton label="SETTINGS" onclick={() => session.go('settings')} />
     <PxButton label="BACK" kind="on" onclick={() => (session.screen = 'map')} />
   </div>
 </div>
@@ -43,6 +42,5 @@
 <style>
   .line span { display: flex; align-items: center; gap: 8px; }
   .line img { width: 32px; height: 32px; }
-  .go { display: flex; gap: 8px; margin-top: 12px; }
-  .go :global(.px) { flex: 1; }
+  .go { display: flex; justify-content: flex-end; margin-top: 12px; }
 </style>

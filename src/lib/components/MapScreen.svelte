@@ -3,6 +3,7 @@
   import PxButton from './PxButton.svelte';
   import Panel from './Panel.svelte';
   import CityMap from './CityMap.svelte';
+  import GearButton from './GearButton.svelte';
   import { session } from '#lib/game/session.svelte.ts';
   import { carried, capacityOf } from '#lib/game/engine';
   import { DAYS, isHighPrice, money, sellOf } from '#lib/game/rules';
@@ -14,6 +15,7 @@
   const here = $derived(state.area === state.viewed);
   const ai = $derived(classic.areas.findIndex((a) => a.id === state.viewed));
   const day = $derived(String(state.day).padStart(2, '0'));
+  let ask = $state(false);
 
   function open(i: number) {
     if (!here) {
@@ -29,8 +31,10 @@
   }
 </script>
 
+<div class="map-page">
+<div class="scroller">
 <Header title="CLASSIC // NEW YORK" right="D{day}" />
-<div class="pad">
+<div class="pad fill">
   <Panel label="STATUS">
     <div class="kv"><span class="hi">DAY {day}/{DAYS}</span><span class="hi">CASH {money(state.cash)}</span></div>
     <div class="kv">
@@ -69,32 +73,75 @@
     {/if}
     <PxButton label="BAG" onclick={() => session.go('bag')} />
   </div>
-  <div class="cols ps">
-    <span></span><span>ITEM</span><span></span><span>BUY</span><span>SELL</span>
+  <div class="market">
+    <div class="cols">
+      <span></span>
+      <span class="ps">ITEM</span>
+      <span></span>
+      <span class="ps buy">BUY</span>
+      <span class="ps sell">SELL</span>
+    </div>
+    <div class="solid"></div>
+    {#each classic.items as item, i}
+      {@const price = state.prices[ai][i]}
+      {@const hot = isHighPrice(i, price)}
+      <button class="price" type="button" onclick={() => open(i)}>
+        <span class="row">
+          <img src={asset(classic.id, item.icon)} alt="" />
+          <span class={price == null ? 'dim' : ''}>{item.name}</span>
+          <span class="hot">
+            {#if hot}
+              <svg width="10" height="6" viewBox="0 0 5 3" shape-rendering="crispEdges" role="img" aria-label="high price">
+                <rect x="2" y="0" width="1" height="1" fill="currentColor" />
+                <rect x="1" y="1" width="3" height="1" fill="currentColor" />
+                <rect x="0" y="2" width="5" height="1" fill="currentColor" />
+              </svg>
+            {/if}
+          </span>
+          <span class="buy {hot ? 'warn' : price == null ? 'dim' : ''}">{price == null ? '--' : money(price)}</span>
+          <span class="sell {hot ? 'warn' : price == null ? 'dim' : 'hi'}">{price == null ? '--' : money(sellOf(price))}</span>
+        </span>
+      </button>
+      {#if i < classic.items.length - 1}<div class="rule"></div>{/if}
+    {/each}
+    <div class="dock">
+      <span class="spacer" aria-hidden="true"></span>
+      <div class="restart"><PxButton label="RESTART" onclick={() => (ask = true)} /></div>
+      <GearButton />
+    </div>
   </div>
-  <div class="solid"></div>
-  {#each classic.items as item, i}
-    {@const price = state.prices[ai][i]}
-    {@const hot = isHighPrice(i, price)}
-    <button class="price" onclick={() => open(i)}>
-      <img src={asset(classic.id, item.icon)} alt="" />
-      <span class={price == null ? 'dim' : ''}>{item.name}</span>
-      {#if hot}
-        <svg width="10" height="6" viewBox="0 0 5 3" shape-rendering="crispEdges" aria-label="high price">
-          <rect x="2" y="0" width="1" height="1" fill="#E8963A" />
-          <rect x="1" y="1" width="3" height="1" fill="#E8963A" />
-          <rect x="0" y="2" width="5" height="1" fill="#E8963A" />
-        </svg>
-      {:else}<span></span>{/if}
-      <span class="buy {hot ? 'warn' : price == null ? 'dim' : ''}">{price == null ? '--' : money(price)}</span>
-      <span class="sell {hot ? 'warn' : price == null ? 'dim' : 'hi'}">{price == null ? '--' : money(sellOf(price))}</span>
-    </button>
-    {#if i < classic.items.length - 1}<div class="rule"></div>{/if}
-  {/each}
+</div>
+</div>
+{#if ask}
+  <div class="shade" onclick={() => (ask = false)} role="presentation"></div>
+  <div class="dialog" role="dialog" aria-modal="true" aria-label="Restart this run">
+    <Panel label="RESTART">
+      <p>ABANDON THIS RUN? NO SCORE IS POSTED.</p>
+      <div class="confirm">
+        <PxButton label="CANCEL" onclick={() => (ask = false)} />
+        <PxButton label="RESTART" kind="danger" disabled={session.busy} onclick={() => session.abandon()} />
+      </div>
+    </Panel>
+  </div>
+{/if}
 </div>
 
 <style>
+  .map-page { height: 100%; position: relative; }
+  .scroller { height: 100%; overflow-y: auto; }
+  .fill { min-height: calc(100% - 24px); display: flex; flex-direction: column; }
   .where { display: flex; align-items: center; gap: 6px; margin: 2px 4px; }
   .actions { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 4px; }
   .actions :global(.px) { flex: 1; min-width: 72px; }
+  .market { display: flex; flex-direction: column; flex: 1; }
+  .dock {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    align-items: center;
+    margin-top: auto;
+    padding: 10px 0 8px;
+  }
+  .restart { display: flex; justify-content: center; }
+  .confirm { display: flex; gap: 8px; margin-top: 8px; }
+  .confirm :global(.px) { flex: 1; }
 </style>

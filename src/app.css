@@ -195,21 +195,54 @@ img { image-rendering: pixelated; }
 }
 .solid { height: 1px; background: var(--dim); }
 
-.price {
+.market {
+  --market-cols: 36px minmax(0, 1fr) 16px 11ch 11ch;
+  font-family: 'VT323', monospace;
+  font-size: 20px;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+.cols,
+.row {
   display: grid;
-  grid-template-columns: 36px 1fr 14px 86px 78px;
+  grid-template-columns: var(--market-cols);
   align-items: center;
-  height: 30px;
+  width: 100%;
+}
+.cols { color: var(--mid); }
+.cols > *,
+.row > * { min-width: 0; }
+.buy,
+.sell {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+.price {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-transform: inherit;
   cursor: pointer;
+  appearance: none;
 }
-.price img { width: 32px; height: 32px; }
-.price .buy, .price .sell { text-align: right; }
-.cols {
-  display: grid;
-  grid-template-columns: 36px 1fr 14px 86px 78px;
-  color: var(--mid);
+.row { min-height: 32px; }
+.row img { width: 32px; height: 32px; }
+.hot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--orange);
 }
-.cols span:nth-child(n + 3) { text-align: right; }
+.price:focus-visible { outline: 1px solid var(--hi); outline-offset: -1px; }
 
 .map {
   position: relative;
