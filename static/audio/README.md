@@ -12,4 +12,12 @@ To add a track, drop `music.mp3` in that world's folder and add its id in `src/l
 - Generated with ElevenLabs
 - License: CC BY 4.0, the same license as the art
 
+## Sunrise City
+
+`gta6/music.mp3` is the Sunrise City loop (the world id in the repo is `gta6`). About 89 seconds, seamless, mastered at about -20 LUFS to match Classic. Do not re-encode it.
+
+- Credit: futuristicvlad
+- Generated with ElevenLabs
+- License: CC BY 4.0, the same license as the art
+
 https://creativecommons.org/licenses/by/4.0/

@@ -124,7 +124,7 @@
     <div class="kv"><span class="mid">MUSIC</span><span>CC BY 4.0 {config.author.toUpperCase()}</span></div>
     <div class="kv"><span class="mid">SFX</span><span>ORIGINAL</span></div>
     <div class="kv"><span class="mid">FONTS</span><span>PRESS START 2P, VT323: OFL</span></div>
-    <p class="mid fine">CLASSIC LOOP BY {config.author.toUpperCase()}, GENERATED WITH ELEVENLABS. OTHER WORLDS USE THE SYNTH.</p>
+    <p class="mid fine">CLASSIC AND SUNRISE CITY LOOPS BY {config.author.toUpperCase()}, GENERATED WITH ELEVENLABS. GALAXY AND FRONTIER FLEET USE THE SYNTH.</p>
     <p class="mid fine">NOT AFFILIATED WITH DOPE WARS OR ANY FRANCHISE. FICTIONAL, MATURE THEMES.</p>
   </Panel>
   <p class="hi credit">GAME, ART & MUSIC BY {config.author.toUpperCase()}</p>
