@@ -5,9 +5,11 @@
   import { session } from '#lib/game/session.svelte.ts';
   import { money, DEBT_CAP } from '#lib/game/rules';
   import { asset } from '#lib/worlds';
-  import { classic } from '#lib/worlds/classic';
+  import { liveWorld } from '#lib/worlds/live.svelte.ts';
 
   const state = $derived(session.state!);
+  const world = $derived(liveWorld());
+  const cash = (n: number) => money(n, world.currency);
   let sharkAmt = $state(500);
   let bankAmt = $state(500);
 
@@ -19,18 +21,18 @@
 
 <Header title="BANK & LOAN" right="HOME" />
 <div class="top">
-  <span class="hi">{classic.homeBlurb}</span>
-  <span class="hi">CASH {money(state.cash)}</span>
+  <span class="hi">{world.homeBlurb}</span>
+  <span class="hi">CASH {cash(state.cash)}</span>
 </div>
 <div class="pad">
-  <Panel label={classic.sharkName}>
-    <div class="kv"><span>YOU OWE</span><span class="warn">{money(state.debt)}</span></div>
+  <Panel label={world.sharkName} tone={world.art.panelAlt ? 'alt' : 'n'}>
+    <div class="kv"><span>YOU OWE</span><span class="warn">{cash(state.debt)}</span></div>
     <div class="kv"><span>INTEREST</span><span class="warn">10% / DAY</span></div>
-    <div class="kv"><span>LIMIT</span><span class="mid">{money(DEBT_CAP)}</span></div>
-    <p class="mid quote">{classic.sharkQuote}</p>
+    <div class="kv"><span>LIMIT</span><span class="mid">{cash(DEBT_CAP)}</span></div>
+    <p class="mid quote">{world.sharkQuote}</p>
     <div class="warn hint">
-      <img src={asset(classic.id, classic.art.warning)} alt="" width="16" height="16" />
-      <span>OVER $20,000 AFTER DAY 10: SAL SENDS ENFORCERS.</span>
+      <img src={asset(world.id, world.art.warning)} alt="" width="16" height="16" />
+      <span>{world.lines.sharkWarn}</span>
     </div>
     <div class="go">
       <PxButton label="REPAY" kind="on" onclick={() => session.act({ t: 'repay', amount: Math.min(sharkAmt, state.cash, state.debt) })} />
@@ -39,12 +41,12 @@
     </div>
     <div class="amt">
       <PxButton label="-" width={40} onclick={() => bump('s', -1)} />
-      <span>AMOUNT <span class="hi">{money(sharkAmt)}</span></span>
+      <span>AMOUNT <span class="hi">{cash(sharkAmt)}</span></span>
       <PxButton label="+" width={40} onclick={() => bump('s', 1)} />
     </div>
   </Panel>
-  <Panel label={classic.bankName}>
-    <div class="kv"><span>BALANCE</span><span class="hi">{money(state.bank)}</span></div>
+  <Panel label={world.bankName}>
+    <div class="kv"><span>BALANCE</span><span class="hi">{cash(state.bank)}</span></div>
     <div class="kv"><span>INTEREST</span><span>3% / DAY</span></div>
     <div class="go">
       <PxButton label="DEPOSIT" kind="on" onclick={() => session.act({ t: 'deposit', amount: Math.min(bankAmt, state.cash) })} />
@@ -52,7 +54,7 @@
     </div>
     <div class="amt">
       <PxButton label="-" width={40} onclick={() => bump('b', -1)} />
-      <span>AMOUNT <span class="hi">{money(bankAmt)}</span></span>
+      <span>AMOUNT <span class="hi">{cash(bankAmt)}</span></span>
       <PxButton label="+" width={40} onclick={() => bump('b', 1)} />
     </div>
   </Panel>

@@ -174,6 +174,7 @@ img { image-rendering: pixelated; }
   background: var(--bg);
 }
 .panel::before { border-image-source: var(--panel); }
+.panel.alt::before { border-image-source: var(--panel-alt, var(--panel)); }
 .panel > * { position: relative; z-index: 1; }
 .panel .tag {
   position: absolute;
@@ -236,6 +237,11 @@ img { image-rendering: pixelated; }
 }
 .row { min-height: 32px; }
 .row img { width: 32px; height: 32px; }
+.iname {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .hot {
   display: flex;
   align-items: center;
@@ -265,7 +271,31 @@ img { image-rendering: pixelated; }
   width: 16px;
   height: 16px;
   pointer-events: none;
+  z-index: 2;
 }
+.maplabel {
+  position: absolute;
+  z-index: 3;
+  color: var(--hi);
+  pointer-events: none;
+  text-shadow:
+    1px 0 0 var(--bg),
+    -1px 0 0 var(--bg),
+    0 1px 0 var(--bg),
+    0 -1px 0 var(--bg);
+}
+.live-title {
+  min-height: 64px;
+  margin: 8px auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+}
+.live-title .main { color: var(--hi); font-size: 10px; line-height: 14px; }
+.live-title .sub { color: var(--ink); }
 
 .rowbtn {
   display: flex;

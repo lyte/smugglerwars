@@ -24,6 +24,7 @@ export const GET: RequestHandler = ({ url }) => {
     rows: rows.map((r, i) => ({
       rank: i + 1,
       name: r.name,
+      worldId: r.worldId,
       world: r.worldShort,
       score: r.score,
       died: r.died === 1

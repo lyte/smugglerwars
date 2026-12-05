@@ -3,8 +3,10 @@
   import Header from './Header.svelte';
   import PxButton from './PxButton.svelte';
   import { session } from '#lib/game/session.svelte.ts';
+  import { worldShort } from '#lib/worlds';
+  import { liveWorld } from '#lib/worlds/live.svelte.ts';
 
-  interface Row { rank: number; name: string; world: string; score: number; died: boolean }
+  interface Row { rank: number; name: string; world: string; worldId?: string; score: number; died: boolean }
   let rows = $state<Row[]>([]);
 
   async function load() {
@@ -15,6 +17,11 @@
   }
   onMount(load);
 
+  const world = $derived(liveWorld());
+  const shown = (row: Row) => {
+    void session.originalNames;
+    return row.worldId ? worldShort(row.worldId) : row.world;
+  };
 </script>
 
 <Header title="GLOBAL HIGH SCORES" right="TOP" />
@@ -29,12 +36,12 @@
     <div class="board" class:me={row.name === session.name}>
       <span>{row.rank}</span>
       <span>{row.name}</span>
-      <span class="mid">{row.world}</span>
-      <span class="bad">{#if row.died}<img src="/art/classic/icons/alerts/icon-danger.png" alt="died" width="16" height="16" />{/if}</span>
+      <span class="mid">{shown(row)}</span>
+      <span class="bad">{#if row.died}<img src={`/art/${world.id}/${world.art.danger}`} alt="died" width="16" height="16" />{/if}</span>
       <span class="r">{row.score.toLocaleString('en-US')}</span>
     </div>
   {/each}
-  <p class="mid foot"><img src="/art/classic/icons/alerts/icon-danger.png" alt="" width="16" height="16" /> = DIED · TIES: EARLIER RUN WINS</p>
+  <p class="mid foot"><img src={`/art/${world.id}/${world.art.danger}`} alt="" width="16" height="16" /> = DIED · TIES: EARLIER RUN WINS</p>
   <div class="go">
     <PxButton label="PLAY AGAIN" kind="on" onclick={() => (session.screen = 'world')} />
     <PxButton label="SETTINGS" onclick={() => session.go('settings')} />

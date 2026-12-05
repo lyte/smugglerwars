@@ -5,12 +5,14 @@
   import { carried, capacityOf } from '#lib/game/engine';
   import { money } from '#lib/game/rules';
   import { asset } from '#lib/worlds';
-  import { classic } from '#lib/worlds/classic';
+  import { liveWorld } from '#lib/worlds/live.svelte.ts';
 
   let qty = $state(1);
   const state = $derived(session.state!);
-  const item = $derived(classic.items[session.tradeItem]);
-  const ai = $derived(classic.areas.findIndex((a) => a.id === state.area));
+  const world = $derived(liveWorld());
+  const cash = (n: number) => money(n, world.currency);
+  const item = $derived(world.items[session.tradeItem]);
+  const ai = $derived(world.areas.findIndex((a) => a.id === state.area));
   const price = $derived(state.prices[ai][session.tradeItem] ?? 0);
 
   $effect(() => {
@@ -48,10 +50,10 @@
 <div class="dialog">
   <Panel label="{session.tradeMode} {item.name}">
     <div class="head">
-      <img src={asset(classic.id, item.icon)} alt="" width="64" height="64" />
+      <img src={asset(world.id, item.icon)} alt="" width="64" height="64" />
       <div>
         <div class="ps hi">{item.name}</div>
-        <div>PRICE {money(price)} EA</div>
+        <div>PRICE {cash(price)} EA</div>
         <div class="mid">YOU HAVE {state.inv[session.tradeItem]} · SPACE {room}</div>
       </div>
     </div>
@@ -72,10 +74,10 @@
       <PxButton label="+10" width={56} onclick={() => setQty(qty + 10)} />
     </div>
     <div class="solid"></div>
-    <div class="kv"><span>TOTAL</span><span class="hi">{money(total)}</span></div>
+    <div class="kv"><span>TOTAL</span><span class="hi">{cash(total)}</span></div>
     <div class="kv">
       <span>CASH AFTER</span>
-      <span class="hi">{money(session.tradeMode === 'buy' ? state.cash - total : state.cash + total)}</span>
+      <span class="hi">{cash(session.tradeMode === 'buy' ? state.cash - total : state.cash + total)}</span>
     </div>
     <div class="kv">
       <span>BAG AFTER</span>

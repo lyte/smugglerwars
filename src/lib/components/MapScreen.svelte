@@ -8,12 +8,14 @@
   import { carried, capacityOf } from '#lib/game/engine';
   import { DAYS, isHighPrice, money, sellOf } from '#lib/game/rules';
   import { asset } from '#lib/worlds';
-  import { classic } from '#lib/worlds/classic';
+  import { liveWorld } from '#lib/worlds/live.svelte.ts';
 
   const state = $derived(session.state!);
-  const area = $derived(classic.areas.find((a) => a.id === state.viewed) ?? classic.areas[0]);
+  const world = $derived(liveWorld());
+  const cash = (n: number) => money(n, world.currency);
+  const area = $derived(world.areas.find((a) => a.id === state.viewed) ?? world.areas[0]);
   const here = $derived(state.area === state.viewed);
-  const ai = $derived(classic.areas.findIndex((a) => a.id === state.viewed));
+  const ai = $derived(world.areas.findIndex((a) => a.id === state.viewed));
   const day = $derived(String(state.day).padStart(2, '0'));
   let ask = $state(false);
 
@@ -33,12 +35,12 @@
 
 <div class="map-page">
 <div class="scroller">
-<Header title="CLASSIC // NEW YORK" right="D{day}" />
+<Header title="{world.label} // {world.city}" right="D{day}" />
 <div class="pad fill">
   <Panel label="STATUS">
-    <div class="kv"><span class="hi">DAY {day}/{DAYS}</span><span class="hi">CASH {money(state.cash)}</span></div>
+    <div class="kv"><span class="hi">DAY {day}/{DAYS}</span><span class="hi">CASH {cash(state.cash)}</span></div>
     <div class="kv">
-      <span>DEBT <span class="warn">{money(state.debt)}</span></span>
+      <span>DEBT <span class="warn">{cash(state.debt)}</span></span>
       <span>BAG {carried(state)}/{capacityOf(state)} <span class={state.hp <= 40 ? 'bad' : ''}>HP {state.hp}</span></span>
     </div>
   </Panel>
@@ -82,13 +84,13 @@
       <span class="ps sell">SELL</span>
     </div>
     <div class="solid"></div>
-    {#each classic.items as item, i}
+    {#each world.items as item, i}
       {@const price = state.prices[ai][i]}
       {@const hot = isHighPrice(i, price)}
       <button class="price" type="button" onclick={() => open(i)}>
         <span class="row">
-          <img src={asset(classic.id, item.icon)} alt="" />
-          <span class={price == null ? 'dim' : ''}>{item.name}</span>
+          <img src={asset(world.id, item.icon)} alt="" />
+          <span class="iname {price == null ? 'dim' : ''}">{item.name}</span>
           <span class="hot">
             {#if hot}
               <svg width="10" height="6" viewBox="0 0 5 3" shape-rendering="crispEdges" role="img" aria-label="high price">
@@ -98,11 +100,11 @@
               </svg>
             {/if}
           </span>
-          <span class="buy {hot ? 'warn' : price == null ? 'dim' : ''}">{price == null ? '--' : money(price)}</span>
-          <span class="sell {hot ? 'warn' : price == null ? 'dim' : 'hi'}">{price == null ? '--' : money(sellOf(price))}</span>
+          <span class="buy {hot ? 'warn' : price == null ? 'dim' : ''}">{price == null ? '--' : cash(price)}</span>
+          <span class="sell {hot ? 'warn' : price == null ? 'dim' : 'hi'}">{price == null ? '--' : cash(sellOf(price))}</span>
         </span>
       </button>
-      {#if i < classic.items.length - 1}<div class="rule"></div>{/if}
+      {#if i < world.items.length - 1}<div class="rule"></div>{/if}
     {/each}
     <div class="dock">
       <span class="spacer" aria-hidden="true"></span>

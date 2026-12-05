@@ -2,11 +2,11 @@
 
 # SmugglerWars
 
-A self-hosted, mobile-first trading game in the spirit of the old 30-day buy-low sell-high (DopeWars) classics. Enter your name pick a theme - Classic New York, Star Wars, Star Trek and Vice City - and hustle!
+A self-hosted, mobile-first trading game in the spirit of the old 30-day buy-low sell-high (DopeWars) classics. Enter your name, pick a theme — Classic New York, Galaxy, Frontier Fleet or Sunrise City — and hustle.
 
 ### Themes
 
-Each world is the same month-long trade in its own city. Classic is playable; the others are coming soon.
+Each world is the same month-long trade in its own city. All four are playable. Settings can switch Galaxy, Frontier Fleet and Sunrise City to their original theme names. That switch is off unless you set `ORIGINAL_NAMES=1`.
 
 #### Classic — New York City
 
@@ -14,23 +14,17 @@ Each world is the same month-long trade in its own city. Classic is playable; th
 
 Monochrome green on black. You work the Bronx, Harlem, Manhattan, Queens, Brooklyn and Staten Island, trading ludes, speed, weed, acid, heroin and cocaine.
 
-#### Star Wars — Coruscant, coming soon
+#### Galaxy — Corvanis Prime
 
-![Star Wars title card, Coruscant](docs/images/title-card-starwars.png)
+White on blue, a cross-section of the city-planet. You trade stims, heal-gel, dream sticks, ryth, medchips and glimmer between the Upper Spires and Tier 1919.
 
-White on blue, a cross-section of the city-planet. You trade stimshots, bacta, death sticks, ryll, med-droid chips and glitterstim between the Upper Spires and Level 1313.
+#### Frontier Fleet — Vel'Shara
 
-#### Star Trek — Orion, coming soon
+Rounded orange panel bars on black, over the canals of Vel'Shara on Veyra. The goods are neural stims, med spray, nebula ale, dermal regen, cordexin and vita-white.
 
-![Star Trek title card, Orion](docs/images/title-card-startrek.png)
+#### Sunrise City — Sol City
 
-Orange LCARS frames on black, over the canals of Vel'Shara. The goods are neural stims, hyposprays, Romulan ale, dermal regenerators, cordrazine and ketracel-white.
-
-#### GTA6 — Vice City, coming soon
-
-![GTA6 title card, Vice City](docs/images/title-card-gta6.png)
-
-Teal frames and a little sunrise pink on a night-purple coast. Little Havana, Downtown, Starfish Island, Vice Port and Vice Beach trade bars, weed, ket, molly, lean and coke.
+Teal frames and a little sunrise pink on a night-purple coast. Little Havana, Downtown, Pelican Island, Sol Port and Sol Beach trade bars, weed, ket, molly, lean and coke.
 
 ## Play
 
@@ -72,6 +66,8 @@ docker compose pull && docker compose up -d
 The leaderboard lives in `./data` and survives updates. A root-owned data folder is fine. The container gives that folder to the app on startup.
 
 Leave `ORIGIN` unset. The game uses the address you opened, so other devices on the network work. Set `ORIGIN` only to lock one public URL, for example `https://games.example.com`. For HTTPS, the proxy should send `X-Forwarded-Proto: https` and the original `Host`.
+
+`ORIGINAL_NAMES` defaults the three themed worlds to their original names. Leave it unset for the public names (Galaxy, Frontier Fleet, Sunrise City). Set `ORIGINAL_NAMES=1` on a private install. A player can still flip the same switch in Settings.
 
 ### Synology and Raspberry Pi
 

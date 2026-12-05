@@ -1,17 +1,16 @@
+import { applyCopy, type WorldBase } from './copy';
+import { classicNames } from './classic.names';
 import type { WorldDef } from './types';
 
 /**
- * Classic / New York. All proper names for this world live in this file
- * so a later public-safe rename is a data change.
+ * Classic / New York mechanics. Names are in classic.names.ts.
+ * `classic` is the public wording, which matches the original set.
  */
-export const classic: WorldDef = {
+export const classicBase: WorldBase = {
   id: 'classic',
-  label: 'CLASSIC',
-  cityLine: 'NEW YORK',
-  city: 'NEW YORK',
-  short: 'NYC',
   playable: true,
   currency: '$',
+  headerMark: '$',
   palette: {
     bg: '#000000',
     dim: '#0A3A0A',
@@ -23,94 +22,32 @@ export const classic: WorldDef = {
     dkred: '#4A1610',
     on: '#000000'
   },
-  heroName: 'DEZ MERCER',
-  bio: [
-    '24. FOUR YEARS UPSTATE.',
-    'EVERY APPLICATION DIES',
-    'AT THE RECORD BOX.',
-    'OWES BIG SAL $5,500.',
-    '30 DAYS TO MAKE IT RIGHT.'
-  ],
-  sharkName: 'BIG SAL · LOAN SHARK',
-  sharkQuote: '"PAY ME BACK, KID. OR ELSE."',
-  bankName: 'FIRST BRONX SAVINGS',
-  homeBlurb: 'THE BRONX',
-  chase: (n) =>
-    n <= 1
-      ? 'DET. KOWALSKI IS ON YOUR TAIL!'
-      : `DET. KOWALSKI + ${n - 1} DEPUT${n - 1 === 1 ? 'Y' : 'IES'} ARE ON YOUR TAIL!`,
-  sharkChase: (n) => `BIG SAL SENDS ${n} ENFORCER${n === 1 ? '' : 'S'} FOR THE CASH.`,
   areas: [
-    {
-      id: 'bronx',
-      name: 'The Bronx',
-      label: 'THE BRONX',
-      home: true,
-      encounterMod: 0,
-      stockMin: 4,
-      stockMax: 6,
-      priceBias: 0
-    },
+    { id: 'bronx', home: true, encounterMod: 0, stockMin: 4, stockMax: 6, priceBias: 0 },
     {
       id: 'harlem',
-      name: 'Harlem',
-      label: 'HARLEM',
       encounterMod: 0.04,
       stockMin: 4,
       stockMax: 6,
       priceBias: -0.05,
       itemBias: { heroin: -0.35 }
     },
-    {
-      id: 'manhattan',
-      name: 'Manhattan',
-      label: 'MANHATTAN',
-      encounterMod: 0.08,
-      stockMin: 4,
-      stockMax: 6,
-      priceBias: 0.25
-    },
-    {
-      id: 'queens',
-      name: 'Queens',
-      label: 'QUEENS',
-      shop: true,
-      encounterMod: 0,
-      stockMin: 4,
-      stockMax: 6,
-      priceBias: 0
-    },
-    {
-      id: 'brooklyn',
-      name: 'Brooklyn',
-      label: 'BROOKLYN',
-      encounterMod: 0.02,
-      stockMin: 5,
-      stockMax: 6,
-      priceBias: 0
-    },
-    {
-      id: 'staten',
-      name: 'Staten Island',
-      label: 'STATEN ISLAND',
-      encounterMod: -0.07,
-      stockMin: 4,
-      stockMax: 4,
-      priceBias: -0.1
-    }
+    { id: 'manhattan', encounterMod: 0.08, stockMin: 4, stockMax: 6, priceBias: 0.25 },
+    { id: 'queens', shop: true, encounterMod: 0, stockMin: 4, stockMax: 6, priceBias: 0 },
+    { id: 'brooklyn', encounterMod: 0.02, stockMin: 5, stockMax: 6, priceBias: 0 },
+    { id: 'staten', encounterMod: -0.07, stockMin: 4, stockMax: 4, priceBias: -0.1 }
   ],
   items: [
-    { id: 'ludes', name: 'LUDES', icon: 'icons/items/item-ludes.png' },
-    { id: 'speed', name: 'SPEED', icon: 'icons/items/item-speed.png' },
-    { id: 'weed', name: 'WEED', icon: 'icons/items/item-weed.png' },
-    { id: 'acid', name: 'ACID', icon: 'icons/items/item-acid.png' },
-    { id: 'heroin', name: 'HEROIN', icon: 'icons/items/item-heroin.png' },
-    { id: 'cocaine', name: 'COCAINE', icon: 'icons/items/item-cocaine.png' }
+    { id: 'ludes', icon: 'icons/items/item-ludes.png' },
+    { id: 'speed', icon: 'icons/items/item-speed.png' },
+    { id: 'weed', icon: 'icons/items/item-weed.png' },
+    { id: 'acid', icon: 'icons/items/item-acid.png' },
+    { id: 'heroin', icon: 'icons/items/item-heroin.png' },
+    { id: 'cocaine', icon: 'icons/items/item-cocaine.png' }
   ],
   gear: [
     {
       id: 'sneakers',
-      name: 'SNEAKERS',
       price: 400,
       icon: 'icons/gear/gear-sneakers.png',
       blurb: 'RUN +15%',
@@ -121,7 +58,6 @@ export const classic: WorldDef = {
     },
     {
       id: 'skateboard',
-      name: 'SKATEBOARD',
       price: 1500,
       icon: 'icons/gear/gear-skateboard.png',
       blurb: 'RUN +30%  ENC -10%',
@@ -132,7 +68,6 @@ export const classic: WorldDef = {
     },
     {
       id: 'pistol',
-      name: '6-SHOOTER',
       price: 2500,
       icon: 'icons/gear/gear-pistol.png',
       blurb: 'FIGHT 55% HIT',
@@ -143,7 +78,6 @@ export const classic: WorldDef = {
     },
     {
       id: 'mgun',
-      name: 'MACHINE GUN',
       price: 9000,
       icon: 'icons/gear/gear-mgun.png',
       blurb: 'FIGHT 80%  2 SHOTS',
@@ -154,10 +88,10 @@ export const classic: WorldDef = {
     }
   ],
   packs: [
-    { id: 'pockets', name: 'COAT POCKETS', capacity: 100, cost: 0, icon: 'icons/packs/pack-pockets.png' },
-    { id: 'backpack', name: 'BACKPACK', capacity: 150, cost: 2000, icon: 'icons/packs/pack-backpack.png' },
-    { id: 'duffel', name: 'DUFFEL BAG', capacity: 220, cost: 6000, icon: 'icons/packs/pack-duffel.png' },
-    { id: 'cart', name: 'SHOPPING CART', capacity: 300, cost: 15000, icon: 'icons/packs/pack-cart.png' }
+    { id: 'pockets', capacity: 100, cost: 0, icon: 'icons/packs/pack-pockets.png' },
+    { id: 'backpack', capacity: 150, cost: 2000, icon: 'icons/packs/pack-backpack.png' },
+    { id: 'duffel', capacity: 220, cost: 6000, icon: 'icons/packs/pack-duffel.png' },
+    { id: 'cart', capacity: 300, cost: 15000, icon: 'icons/packs/pack-cart.png' }
   ],
   art: {
     map: 'map/nyc-map-160x146.png',
@@ -189,6 +123,9 @@ export const classic: WorldDef = {
     musicOn: 'icons/settings/icon-music-on.png',
     musicOff: 'icons/settings/icon-music-off.png',
     sfxOn: 'icons/settings/icon-sfx-on.png',
-    sfxOff: 'icons/settings/icon-sfx-off.png'
+    sfxOff: 'icons/settings/icon-sfx-off.png',
+    labelMode: 'art'
   }
 };
+
+export const classic: WorldDef = applyCopy(classicBase, classicNames.public);

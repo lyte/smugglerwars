@@ -7,17 +7,27 @@
   import { loadPrefs, savePrefs } from '#lib/prefs';
   import { syncAudio } from '#lib/audio';
   import { listWorlds, asset } from '#lib/worlds';
-  import { classic } from '#lib/worlds/classic';
+  import { liveWorld } from '#lib/worlds/live.svelte.ts';
 
   let prefs = $state(loadPrefs());
   let confirm = $state(false);
   let word = $state('');
   let note = $state('');
-  const worlds = listWorlds();
+  const worlds = $derived.by(() => {
+    void session.originalNames;
+    return listWorlds();
+  });
+  const world = $derived(liveWorld());
 
   function toggle(key: 'music' | 'sfx') {
     prefs = savePrefs({ [key]: !prefs[key] });
     syncAudio();
+  }
+
+  function toggleNames() {
+    const on = !session.originalNames;
+    session.setOriginalNames(on);
+    prefs = savePrefs({ originalNames: on });
   }
 
   function cycleWorld() {
@@ -57,18 +67,28 @@
 <div class="pad">
   <div class="kv"><span>VERSION</span><span class="mid as-typed">v{session.version} · {session.commit}</span></div>
   <div class="row">
-    <img src={asset(classic.id, prefs.music ? classic.art.musicOn : classic.art.musicOff)} alt="" width="32" height="32" />
+    <img src={asset(world.id, prefs.music ? world.art.musicOn : world.art.musicOff)} alt="" width="32" height="32" />
     <span>MUSIC</span>
     <PxButton label={prefs.music ? 'ON' : 'OFF'} kind={prefs.music ? 'on' : 'n'} width={112} onclick={() => toggle('music')} />
   </div>
   <div class="row">
-    <img src={asset(classic.id, prefs.sfx ? classic.art.sfxOn : classic.art.sfxOff)} alt="" width="32" height="32" />
+    <img src={asset(world.id, prefs.sfx ? world.art.sfxOn : world.art.sfxOff)} alt="" width="32" height="32" />
     <span>SFX</span>
     <PxButton label={prefs.sfx ? 'ON' : 'OFF'} kind={prefs.sfx ? 'on' : 'n'} width={112} onclick={() => toggle('sfx')} />
   </div>
   <div class="row">
+    <span class="sp"></span><span>ORIGINAL NAMES</span>
+    <PxButton
+      label={session.originalNames ? 'ON' : 'OFF'}
+      kind={session.originalNames ? 'on' : 'n'}
+      width={112}
+      onclick={toggleNames}
+    />
+  </div>
+  <p class="mid wipe">OFF: PUBLIC NAMES. ON: THE ORIGINAL THEME NAMES.</p>
+  <div class="row">
     <span class="sp"></span><span>DEFAULT WORLD</span>
-    <PxButton label={worldLabel} width={112} onclick={cycleWorld} />
+    <PxButton label={worldLabel} width={148} onclick={cycleWorld} />
   </div>
   <div class="row">
     <span class="sp"></span><span>LOGIN</span>
@@ -90,11 +110,11 @@
   <Panel label="DONATE">
     <p>LIKE THE GAME? IT'S FREE FOR ALL; DONATING UNLOCKS NOTHING BUT MY <span class="hi">OVERWHELMING APPRECIATION.</span></p>
     <a class="px link" href={config.coffeeUrl} target="_blank" rel="noopener noreferrer">
-      <img src={asset(classic.id, classic.art.coffee)} alt="" />
+      <img src={asset(world.id, world.art.coffee)} alt="" />
       <span>BUY ME A COFFEE</span>
     </a>
     <a class="px link" href={config.lunchUrl} target="_blank" rel="noopener noreferrer">
-      <img src={asset(classic.id, classic.art.burger)} alt="" />
+      <img src={asset(world.id, world.art.burger)} alt="" />
       <span>BUY ME LUNCH</span>
     </a>
   </Panel>

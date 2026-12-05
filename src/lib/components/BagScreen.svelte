@@ -5,29 +5,30 @@
   import { session } from '#lib/game/session.svelte.ts';
   import { carried, capacityOf } from '#lib/game/engine';
   import { asset } from '#lib/worlds';
-  import { classic } from '#lib/worlds/classic';
+  import { liveWorld } from '#lib/worlds/live.svelte.ts';
 
   const state = $derived(session.state!);
-  const held = $derived(classic.items.map((item, i) => ({ item, qty: state.inv[i] })).filter((row) => row.qty > 0));
+  const world = $derived(liveWorld());
+  const held = $derived(world.items.map((item, i) => ({ item, qty: state.inv[i] })).filter((row) => row.qty > 0));
 </script>
 
 <Header title="BAG" right="{carried(state)}/{capacityOf(state)}" />
 <div class="pad">
-  <Panel label={classic.packs[state.packTier].name}>
+  <Panel label={world.packs[state.packTier].name}>
     {#if held.length === 0}
-      <p class="mid">POCKETS ARE EMPTY.</p>
+      <p class="mid">{world.lines.emptyBag}</p>
     {:else}
       {#each held as row}
         <div class="kv line">
-          <span><img src={asset(classic.id, row.item.icon)} alt="" width="32" height="32" /> {row.item.name}</span>
+          <span><img src={asset(world.id, row.item.icon)} alt="" width="32" height="32" /> {row.item.name}</span>
           <span class="hi">x{row.qty}</span>
         </div>
       {/each}
     {/if}
-    <p class="mid">SELL FROM THE MAP, IN THE BOROUGH YOU'RE STANDING IN.</p>
+    <p class="mid">{world.lines.sellHint}</p>
   </Panel>
   <Panel label="GEAR">
-    {#each classic.gear as gear, i}
+    {#each world.gear as gear, i}
       <div class="kv">
         <span class={state.gear[i] ? '' : 'dim'}>{gear.name}</span>
         <span class={state.gear[i] ? 'hi' : 'dim'}>{state.gear[i] ? 'OWNED' : '—'}</span>
