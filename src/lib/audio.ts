@@ -1,17 +1,77 @@
+import { musicFor } from './music';
 import { loadPrefs } from './prefs';
 
 let ctx: AudioContext | null = null;
+let musicGain: GainNode | null = null;
 let timer: ReturnType<typeof setInterval> | null = null;
+let fileSource: AudioBufferSourceNode | null = null;
 let step = 0;
 let music = true;
 let sfxOn = true;
+let worldId = 'classic';
+let activeWorld: string | null = null;
+let loadingWorld: string | null = null;
+let loadToken = 0;
+let primed = false;
+
+const buffers = new Map<string, AudioBuffer>();
+const decoding = new Map<string, Promise<AudioBuffer>>();
+const bytes = new Map<string, Promise<ArrayBuffer>>();
 
 const BASS = [110, 110, 146.83, 110, 164.81, 110, 130.81, 98];
+
+/**
+ * The Classic file is already mastered to about -20 LUFS (peak about 0.40).
+ * SFX oscillators peak between 0.04 and 0.06, so this bus gain keeps the
+ * loop under them. The file itself is not attenuated or re-encoded.
+ */
+const MUSIC_GAIN = 0.08;
 
 function prefs() {
   const p = loadPrefs();
   music = p.music;
   sfxOn = p.sfx;
+}
+
+function webAudio(): typeof AudioContext | undefined {
+  if (typeof window === 'undefined') return undefined;
+  return window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+}
+
+function ensure(): AudioContext | null {
+  const AC = webAudio();
+  if (!AC) return null;
+  if (!ctx) ctx = new AC();
+  if (!musicGain) {
+    musicGain = ctx.createGain();
+    musicGain.gain.value = MUSIC_GAIN;
+    musicGain.connect(ctx.destination);
+  }
+  return ctx;
+}
+
+function busyWith(id: string): boolean {
+  return activeWorld === id && (fileSource != null || timer != null || loadingWorld === id);
+}
+
+function haltPlayback(): void {
+  if (timer != null) {
+    clearInterval(timer);
+    timer = null;
+  }
+  const src = fileSource;
+  fileSource = null;
+  if (!src) return;
+  try {
+    src.stop();
+  } catch {
+    /* already stopped */
+  }
+  try {
+    src.disconnect();
+  } catch {
+    /* already disconnected */
+  }
 }
 
 export function syncAudio(): void {
@@ -20,24 +80,58 @@ export function syncAudio(): void {
   else if (ctx) startMusic();
 }
 
+/** First tap creates the audio context. Later taps resume it if the OS suspended it. */
 export function unlock(): void {
   prefs();
-  const AC = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-  if (!AC) return;
-  if (!ctx) ctx = new AC();
-  if (ctx.state === 'suspended') void ctx.resume();
+  const audio = ensure();
+  if (!audio) return;
+  if (audio.state === 'suspended') void audio.resume();
+  if (!primed) {
+    primed = true;
+    // A one-sample buffer started in the gesture keeps iOS unlocked while a file decodes.
+    const silence = audio.createBuffer(1, 1, audio.sampleRate);
+    const kick = audio.createBufferSource();
+    kick.buffer = silence;
+    kick.connect(audio.destination);
+    kick.start();
+  }
   if (music) startMusic();
 }
 
+/** Follow the world on screen. Before the first tap this only remembers the id. */
+export function playForWorld(id: string): void {
+  worldId = id || 'classic';
+  if (typeof window === 'undefined') return;
+  prefs();
+  const url = musicFor(worldId);
+  if (music && url) void prefetch(url);
+  if (!ctx || !music || busyWith(worldId)) return;
+  startMusic();
+}
+
 export function stopMusic(): void {
-  if (timer != null) {
-    clearInterval(timer);
-    timer = null;
-  }
+  loadToken += 1;
+  loadingWorld = null;
+  activeWorld = null;
+  haltPlayback();
 }
 
 function startMusic(): void {
-  if (timer != null || !ctx || !music) return;
+  if (!ctx || !music) return;
+  const id = worldId;
+  if (busyWith(id)) return;
+  const url = musicFor(id);
+  if (url) void startFile(id, url);
+  else startSynth(id);
+}
+
+function startSynth(id: string): void {
+  if (activeWorld === id && timer != null && fileSource == null && loadingWorld == null) return;
+  loadToken += 1;
+  loadingWorld = null;
+  haltPlayback();
+  activeWorld = id;
+  if (!ctx) return;
   timer = setInterval(() => {
     if (!music || !ctx) return;
     const f = BASS[step % BASS.length];
@@ -45,6 +139,75 @@ function startMusic(): void {
     if (step % 2 === 0) tone(f, 0.07, 'square', 0.018);
     step += 1;
   }, 333);
+}
+
+function prefetch(url: string): void {
+  void loadBytes(url).catch(() => {});
+}
+
+function loadBytes(url: string): Promise<ArrayBuffer> {
+  const existing = bytes.get(url);
+  if (existing) return existing;
+  const job = fetch(url).then((res) => {
+    if (!res.ok) throw new Error(String(res.status));
+    return res.arrayBuffer();
+  });
+  job.catch(() => {
+    if (bytes.get(url) === job) bytes.delete(url);
+  });
+  bytes.set(url, job);
+  return job;
+}
+
+function loadBuffer(url: string, audio: AudioContext): Promise<AudioBuffer> {
+  const hit = buffers.get(url);
+  if (hit) return Promise.resolve(hit);
+  const existing = decoding.get(url);
+  if (existing) return existing;
+  const job = loadBytes(url)
+    .then((raw) => audio.decodeAudioData(raw.slice(0)))
+    .then((buffer) => {
+      buffers.set(url, buffer);
+      decoding.delete(url);
+      return buffer;
+    })
+    .catch((err: unknown) => {
+      decoding.delete(url);
+      throw err;
+    });
+  decoding.set(url, job);
+  return job;
+}
+
+async function startFile(id: string, url: string): Promise<void> {
+  const token = ++loadToken;
+  haltPlayback();
+  activeWorld = id;
+  loadingWorld = id;
+  const audio = ctx;
+  if (!audio) return;
+  try {
+    const buffer = await loadBuffer(url, audio);
+    if (token !== loadToken || !music || ctx !== audio) return;
+    if (audio.state === 'suspended') await audio.resume();
+    if (token !== loadToken || !music || ctx !== audio) return;
+    if (!musicGain) return;
+    const src = audio.createBufferSource();
+    src.buffer = buffer;
+    src.loop = true;
+    src.connect(musicGain);
+    src.onended = () => {
+      if (fileSource === src) fileSource = null;
+    };
+    src.start();
+    fileSource = src;
+    loadingWorld = null;
+    activeWorld = id;
+  } catch {
+    if (token !== loadToken || !music) return;
+    loadingWorld = null;
+    startSynth(id);
+  }
 }
 
 function tone(freq: number, dur: number, type: OscillatorType, gain: number): void {

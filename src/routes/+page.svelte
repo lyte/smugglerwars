@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { screenStyle } from '#lib/chrome';
-  import { unlock } from '#lib/audio';
+  import { playForWorld, unlock } from '#lib/audio';
   import { session } from '#lib/game/session.svelte.ts';
   import { activeWorldId } from '#lib/worlds/live.svelte.ts';
   import NameEntry from '#lib/components/NameEntry.svelte';
@@ -26,6 +26,10 @@
     session.version = data.version;
     session.commit = data.commit;
     session.applyNameDefault(!!data.originalNames);
+  });
+
+  $effect(() => {
+    playForWorld(activeWorldId());
   });
 
   onMount(() => {

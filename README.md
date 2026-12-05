@@ -115,6 +115,7 @@ The Settings screen links to Buy me a Coffee and Buy me Lunch. Both open in a ne
 
 - Code: MIT, © 2026 futuristicvlad. See `LICENSE`.
 - Art: CC BY 4.0, credit futuristicvlad. See `ART-LICENSE.md`.
+- Classic music: CC BY 4.0, credit futuristicvlad. Generated with ElevenLabs. `static/audio/classic/music.mp3`. Other worlds use the built-in synth loop until a file is added. See `ART-LICENSE.md`.
 - Fonts: Press Start 2P and VT323, SIL OFL 1.1.
 - Settings icon: Settings by Idwar from the Noun Project, CC BY. https://thenounproject.com/icon/settings-6383213/
 

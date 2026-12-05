@@ -13,8 +13,12 @@
   <ul class="mb-6 space-y-1 text-xl">
     <li>Game code: MIT © 2026 {config.author}.</li>
     <li>Pixel art, maps and writing: CC BY 4.0, credit {config.author}.</li>
+    <li>
+      Classic background music: CC BY 4.0, credit {config.author}. Generated with ElevenLabs. Worlds without a
+      music file use the built-in synth loop.
+    </li>
+    <li>Sound effects: original, generated in the browser. No franchise melodies.</li>
     <li>Press Start 2P and VT323: SIL Open Font License 1.1. Copies are in /fonts.</li>
-    <li>Music and SFX: original, generated in the browser. No franchise melodies.</li>
   </ul>
   <p class="mb-6 text-xl text-[#1a8c1a]">{config.disclaimer}</p>
   <h2 class="mb-2 font-['Press_Start_2P',monospace] text-[10px]">PACKAGES</h2>
