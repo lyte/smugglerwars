@@ -64,6 +64,7 @@ export function createGame(opts: { name: string; worldId: string; seed: number }
     packTier: 0,
     inv: world.items.map(() => 0),
     gear: world.gear.map(() => false),
+    escapes: 0,
     area: home.id,
     viewed: home.id,
     prices: rolled.prices,
@@ -83,6 +84,7 @@ export function applyAction(state: GameState, action: Action): ApplyResult {
   const world = getWorld(state.worldId);
   if (!world) return fail('unknown world');
   const s = JSON.parse(JSON.stringify(state)) as GameState;
+  if (s.escapes == null) s.escapes = 0;
   switch (action.t) {
     case 'view':
       return view(s, world, action.area);
@@ -282,7 +284,7 @@ function repay(s: GameState, world: WorldDef, amount: number): ApplyResult {
 function borrow(s: GameState, world: WorldDef, amount: number): ApplyResult {
   if (amount < 1) return fail('set an amount');
   if (!atHome(s, world)) return fail('the shark is in the home area');
-  if (s.debt + amount > DEBT_CAP) return fail('sal will not lend past the cap');
+  if (s.debt + amount > DEBT_CAP) return fail(world.lines.borrowCap);
   s.debt += amount;
   s.cash += amount;
   return ok(s);
@@ -314,6 +316,7 @@ function buyGear(s: GameState, world: WorldDef, slot: number): ApplyResult {
   if (s.cash < g.price) return fail('not enough cash');
   s.cash -= g.price;
   s.gear[slot] = true;
+  if (g.escapes) s.escapes += g.escapes;
   return ok(s);
 }
 
@@ -362,7 +365,7 @@ function advance(s: GameState, world: WorldDef, dest: string): ApplyResult {
   const offer = rollOtherEvent(s, world, news);
   if (news.length === 0) {
     news.push({
-      text: ending ? 'THE MONTH IS OVER.' : 'A QUIET NIGHT. NO NEWS.',
+      text: ending ? world.lines.monthOver : world.lines.quiet,
       tone: 'mid'
     });
   }
@@ -431,25 +434,33 @@ function continueTravel(s: GameState, world: WorldDef): ApplyResult {
 
 function doPay(s: GameState): ApplyResult {
   if (s.phase !== 'encounter' || !s.encounter) return fail('no encounter');
-  const sym = getWorld(s.worldId)?.currency ?? '$';
+  const world = getWorld(s.worldId);
+  const sym = world?.currency ?? '$';
   const amt = Math.round((s.cash * 15) / 100);
   s.cash -= amt;
   s.stats.payoffs += amt;
-  pushLog(s.encounter, `YOU PAY ${money(amt, sym)}. THEY LET YOU GO.`, 'orange');
+  const line = world?.lines.paid ?? 'YOU PAY {amt}. THEY LET YOU GO.';
+  pushLog(s.encounter, say(line, { amt: money(amt, sym) }), 'orange');
   afterEncounter(s);
   return ok(s);
 }
 
 function doRun(s: GameState, world: WorldDef): ApplyResult {
   if (s.phase !== 'encounter' || !s.encounter) return fail('no encounter');
-  const chance = runChance(s);
-  const made = take(s) < chance;
-  if (made) {
-    pushLog(s.encounter, 'YOU LOSE THEM IN THE ALLEY.', 'hi');
+  if (s.escapes > 0) {
+    s.escapes -= 1;
+    pushLog(s.encounter, world.lines.escape, 'hi');
     afterEncounter(s);
     return ok(s);
   }
-  pushLog(s.encounter, 'YOU CANNOT BREAK FREE.', 'red');
+  const chance = runChance(s);
+  const made = take(s) < chance;
+  if (made) {
+    pushLog(s.encounter, world.lines.runMade, 'hi');
+    afterEncounter(s);
+    return ok(s);
+  }
+  pushLog(s.encounter, world.lines.runFail, 'red');
   enemyVolley(s, world);
   if (s.hp <= 0) return ok(s);
   return ok(s);
@@ -458,31 +469,51 @@ function doRun(s: GameState, world: WorldDef): ApplyResult {
 function doFight(s: GameState, world: WorldDef): ApplyResult {
   if (s.phase !== 'encounter' || !s.encounter) return fail('no encounter');
   const weapon = bestWeapon(s);
-  if (!weapon) return fail('you need a gun');
+  if (!weapon) return fail(world.lines.needWeapon);
+  const enc = s.encounter;
   let hits = 0;
   for (let i = 0; i < weapon.shots; i++) {
-    if (s.encounter.enemies <= 0) break;
+    if (enc.enemies <= 0) break;
     if (take(s) < weapon.hitChance) {
-      s.encounter.enemies -= 1;
+      enc.enemies -= 1;
       hits += 1;
     }
   }
-  if (hits === 0) pushLog(s.encounter, 'YOU MISS.', 'mid');
-  else if (hits === 1) pushLog(s.encounter, 'YOU DROP ONE.', 'hi');
-  else pushLog(s.encounter, `YOU DROP ${hits}.`, 'hi');
+  hits += coverFire(s, world, enc);
+  if (hits === 0) pushLog(enc, world.lines.miss, 'mid');
+  else if (hits === 1) pushLog(enc, world.lines.dropOne, 'hi');
+  else pushLog(enc, say(world.lines.dropMany, { n: hits }), 'hi');
 
-  if (s.encounter.enemies <= 0) {
-    let loot = 0;
-    for (let i = 0; i < s.encounter.enemiesStart; i++) loot += 200 + takeInt(s, 801);
-    s.cash += loot;
-    const sym = world.currency;
-    pushLog(s.encounter, `THEY ARE DOWN. LOOT ${money(loot, sym)}.`, 'hi');
+  if (enc.enemies <= 0) {
+    if (weapon.loots === false) {
+      pushLog(enc, world.lines.noLoot, 'hi');
+    } else {
+      let loot = 0;
+      for (let i = 0; i < enc.enemiesStart; i++) loot += 200 + takeInt(s, 801);
+      s.cash += loot;
+      pushLog(enc, say(world.lines.loot, { amt: money(loot, world.currency) }), 'hi');
+    }
     afterEncounter(s);
     return ok(s);
   }
-  pushLog(s.encounter, `${s.encounter.enemies} STILL UP.`, 'mid');
+  pushLog(enc, say(world.lines.stillUp, { n: enc.enemies }), 'mid');
   enemyVolley(s, world);
   return ok(s);
+}
+
+function coverFire(s: GameState, world: WorldDef, enc: Encounter): number {
+  let hits = 0;
+  world.gear.forEach((g, i) => {
+    if (!s.gear[i] || !g.coverHit) return;
+    const n = g.coverShots ?? 1;
+    for (let k = 0; k < n && enc.enemies > 0; k++) {
+      if (take(s) < g.coverHit) {
+        enc.enemies -= 1;
+        hits += 1;
+      }
+    }
+  });
+  return hits;
 }
 
 function enemyVolley(s: GameState, world: WorldDef): void {
@@ -497,11 +528,11 @@ function enemyVolley(s: GameState, world: WorldDef): void {
     }
   }
   if (damage <= 0) {
-    pushLog(enc, 'THEIR SHOTS GO WIDE.', 'mid');
+    pushLog(enc, world.lines.shotsWide, 'mid');
     return;
   }
   s.hp = Math.max(0, s.hp - damage);
-  pushLog(enc, `THEY FIRE. YOU TAKE ${damage} DAMAGE.`, 'red');
+  pushLog(enc, say(world.lines.tookDamage, { n: damage }), 'red');
   if (s.hp <= 0) die(s, world);
 }
 
@@ -604,19 +635,20 @@ function rollPriceEvent(s: GameState, world: WorldDef): NewsLine[] {
   const after = Math.max(1, Math.round(before * mag));
   s.prices[pick.a][item] = after;
   const area = world.areas[pick.a].label;
-  const name = world.items[item].name;
+  const itemName = world.items[item].name;
   const sym = world.currency;
+  const vars = { area, item: itemName };
   if (spike) {
     return [
-      { text: `BUYERS IN ${area} PAY WILD PRICES.`, tone: 'ink' },
-      { text: `${name} PRICES SPIKE!`, tone: 'hi' },
-      { text: `${name}  ${money(before, sym)} > ${money(after, sym)}`, tone: 'orange' }
+      { text: say(world.lines.spikeLead, vars), tone: 'ink' },
+      { text: say(world.lines.spikeBang, vars), tone: 'hi' },
+      { text: `${itemName}  ${money(before, sym)} > ${money(after, sym)}`, tone: 'orange' }
     ];
   }
   return [
-    { text: `COPS RAID A ${area} STASH HOUSE.`, tone: 'ink' },
-    { text: `${name} PRICES CRASH!`, tone: 'hi' },
-    { text: `${name}  ${money(before, sym)} > ${money(after, sym)}`, tone: 'mid' }
+    { text: say(world.lines.crashLead, vars), tone: 'ink' },
+    { text: say(world.lines.crashBang, vars), tone: 'hi' },
+    { text: `${itemName}  ${money(before, sym)} > ${money(after, sym)}`, tone: 'mid' }
   ];
 }
 
@@ -635,9 +667,9 @@ function stash(s: GameState, world: WorldDef, news: NewsLine[]): null {
   const room = capacityOf(s) - carried(s);
   const got = Math.min(n, Math.max(0, room));
   s.inv[item] += got;
-  const name = world.items[item].name;
+  const itemName = world.items[item].name;
   news.push({
-    text: got === n ? `YOU FIND ${n} ${name} UNDER A BENCH.` : `YOU FIND ${n} ${name}. BAG FITS ${got}.`,
+    text: say(got === n ? world.lines.findFull : world.lines.findFit, { n, item: itemName, got }),
     tone: 'hi'
   });
   return null;
@@ -649,7 +681,10 @@ function mugging(s: GameState, world: WorldDef, news: NewsLine[]): null {
   s.cash -= lost;
   s.stats.muggings += lost;
   news.push({
-    text: lost > 0 ? `MUGGED ON THE TRAIN. LOST ${money(lost, world.currency)}.` : 'MUGGED ON THE TRAIN. POCKETS WERE EMPTY.',
+    text:
+      lost > 0
+        ? say(world.lines.mugged, { amt: money(lost, world.currency) })
+        : world.lines.muggedEmpty,
     tone: 'red'
   });
   return null;
@@ -661,7 +696,7 @@ function gearOffer(s: GameState, world: WorldDef, news: NewsLine[]): Offer | nul
     const index = free[takeInt(s, free.length)];
     const g = world.gear[index];
     const price = Math.max(1, Math.round(g.price * (0.7 + take(s) * 0.2)));
-    const text = `A GUY IN AN ALLEY OFFERS A ${g.name} FOR ${money(price, world.currency)}.`;
+    const text = say(world.lines.gearOffer, { name: g.name, amt: money(price, world.currency) });
     news.push({ text, tone: 'orange' });
     return { kind: 'gear', index, price, text };
   }
@@ -669,13 +704,13 @@ function gearOffer(s: GameState, world: WorldDef, news: NewsLine[]): Offer | nul
     const index = s.packTier + 1;
     const pack = world.packs[index];
     const price = Math.max(1, Math.round(pack.cost * (0.7 + take(s) * 0.2)));
-    const text = `SOMEONE OFFERS A ${pack.name} FOR ${money(price, world.currency)}.`;
+    const text = say(world.lines.packOffer, { name: pack.name, amt: money(price, world.currency) });
     news.push({ text, tone: 'orange' });
     return { kind: 'pack', index, price, text };
   }
   const found = 50 + takeInt(s, 151);
   s.cash += found;
-  news.push({ text: `YOU FIND ${money(found, world.currency)} IN A COAT.`, tone: 'hi' });
+  news.push({ text: say(world.lines.foundCash, { amt: money(found, world.currency) }), tone: 'hi' });
   return null;
 }
 
@@ -683,13 +718,13 @@ function clinicOffer(s: GameState, world: WorldDef, news: NewsLine[]): Offer | n
   if (s.hp >= START_HP) {
     const found = 40 + takeInt(s, 80);
     s.cash += found;
-    news.push({ text: `A CLINIC TIPS YOU ${money(found, world.currency)}.`, tone: 'hi' });
+    news.push({ text: say(world.lines.clinicTip, { amt: money(found, world.currency) }), tone: 'hi' });
     return null;
   }
   const missing = START_HP - s.hp;
   const heal = Math.min(missing, 20 + takeInt(s, 31));
   const price = heal * CLINIC_PER_HP;
-  const text = `A FREE CLINIC CAN PATCH ${heal} HP FOR ${money(price, world.currency)}.`;
+  const text = say(world.lines.clinic, { heal, amt: money(price, world.currency) });
   news.push({ text, tone: 'orange' });
   return { kind: 'clinic', index: 0, price, heal, text };
 }
@@ -733,6 +768,10 @@ function takeIntHold(h: { rng: number }, n: number): number {
   const r = rngInt(h.rng, n);
   h.rng = r.state;
   return r.value;
+}
+
+function say(template: string, vars: Record<string, string | number> = {}): string {
+  return template.replace(/\{(\w+)\}/g, (_, key: string) => String(vars[key] ?? ''));
 }
 
 function shuffle(h: { rng: number }, arr: number[]): number[] {

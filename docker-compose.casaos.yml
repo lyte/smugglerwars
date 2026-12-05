@@ -11,6 +11,8 @@ services:
         protocol: tcp
     environment:
       TZ: America/Edmonton
+      # Set to 1 on a private install. Leave empty for the public world names.
+      ORIGINAL_NAMES: ""
     volumes:
       - type: bind
         source: /DATA/AppData/smugglerwars
@@ -20,6 +22,9 @@ services:
         - container: TZ
           description:
             en_us: Time zone
+        - container: ORIGINAL_NAMES
+          description:
+            en_us: Set to 1 to default Galaxy, Frontier Fleet and Sunrise City to their original theme names. Leave empty for the public names.
       ports:
         - container: "7757"
           description:

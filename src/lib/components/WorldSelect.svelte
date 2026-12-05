@@ -4,15 +4,19 @@
   import PxButton from './PxButton.svelte';
   import GearButton from './GearButton.svelte';
   import Panel from './Panel.svelte';
-  import { listWorlds } from '#lib/worlds';
+  import { getWorld, listWorlds } from '#lib/worlds';
   import { session } from '#lib/game/session.svelte.ts';
   import { loadPrefs, savePrefs } from '#lib/prefs';
   import { money } from '#lib/game/rules';
 
-  const worlds = listWorlds();
+  const worlds = $derived.by(() => {
+    void session.originalNames;
+    return listWorlds();
+  });
   let selected = $state(loadPrefs().defaultWorld || 'classic');
   let best = $state<number | null>(null);
   const meta = $derived(worlds.find((w) => w.id === selected) ?? worlds[0]);
+  const symbol = $derived(getWorld(selected)?.currency ?? '$');
 
   async function loadBest() {
     if (!session.name) return;
@@ -23,12 +27,14 @@
   }
 
   onMount(() => {
-    if (!worlds.some((w) => w.id === selected)) selected = 'classic';
+    if (!listWorlds().some((w) => w.id === selected)) selected = 'classic';
+    session.previewId = selected;
     void loadBest();
   });
 
   function pick(id: string) {
     selected = id;
+    session.previewId = id;
     savePrefs({ defaultWorld: id });
   }
 </script>
@@ -37,9 +43,16 @@
 <Header title="CHOOSE YOUR WORLD" right="//" />
 <div class="top">
   <span class="hi">PLAYER: {session.name || '----'}</span>
-  <span>BEST {best == null ? '$0' : money(best)}</span>
+  <span>BEST {best == null ? money(0, symbol) : money(best, symbol)}</span>
 </div>
-<img class="card" src={meta.titleCard} alt={meta.label} width="256" height="64" />
+{#if selected === 'classic'}
+  <img class="card" src={meta.titleCard} alt={meta.label} width="256" height="64" />
+{:else}
+  <div class="live-title">
+    <div class="ps main">{meta.label}</div>
+    <div class="ps sub">{meta.cityLine}</div>
+  </div>
+{/if}
 <Panel label={meta.heroName}>
   <div class="bio">
     <img src={meta.portrait} alt="" width="96" height="96" />
@@ -62,7 +75,7 @@
 </div>
 <div class="go">
   {#if meta.playable}
-    <PxButton label={session.busy ? '...' : 'START >'} kind="on" width={200} onclick={() => session.start()} />
+    <PxButton label={session.busy ? '...' : 'START >'} kind="on" width={200} onclick={() => session.start(selected)} />
   {:else}
     <PxButton label="SOON" kind="dis" width={200} />
   {/if}

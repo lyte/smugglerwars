@@ -23,6 +23,7 @@ export function screenStyle(worldId = 'classic'): string {
     `--btn-danger:${u(w.art.btnDanger)}`,
     `--panel:${u(w.art.panel)}`,
     `--header:${u(w.art.header)}`,
-    `--header-alert:${u(w.art.headerAlert)}`
+    `--header-alert:${u(w.art.headerAlert)}`,
+    `--panel-alt:${u(w.art.panelAlt || w.art.panel)}`
   ].join(';');
 }

@@ -1,61 +1,37 @@
-import { classic } from './classic';
+import { applyCopy, type WorldBase, type WorldNames } from './copy';
+import { classic, classicBase } from './classic';
+import { classicNames } from './classic.names';
+import { gta6Base } from './gta6';
+import { gta6Names } from './gta6.names';
+import { nameMode } from './mode';
+import { startrekBase } from './startrek';
+import { startrekNames } from './startrek.names';
+import { starwarsBase } from './starwars';
+import { starwarsNames } from './starwars.names';
 import type { WorldDef, WorldMeta } from './types';
 
-/**
- * Worlds that are not playable yet still show on the choose screen.
- * Turning one on later means a WorldDef (data) plus the art already in static/art.
- */
-const soon: WorldMeta[] = [
-  {
-    id: 'starwars',
-    label: 'STAR WARS',
-    cityLine: 'CORUSCANT',
-    short: 'CORU',
-    playable: false,
-    titleCard: '/art/starwars/title/title-card-starwars-128x32.png',
-    portrait: '/art/starwars/sprites/kade/kade-portrait-48.png',
-    heroName: 'KADE VOSS',
-    bio: ['COMING SOON.', 'THE LOWER LEVELS ARE', 'STILL BEING WIRED.']
-  },
-  {
-    id: 'startrek',
-    label: 'STAR TREK',
-    cityLine: 'ORION',
-    short: 'ORION',
-    playable: false,
-    titleCard: '/art/startrek/title/title-card-startrek-128x32.png',
-    portrait: '/art/startrek/sprites/jorin/jorin-portrait-48.png',
-    heroName: 'JORIN KESH',
-    bio: ['COMING SOON.', 'THE BAZAAR IS CLOSED', 'UNTIL THE NEXT BUILD.']
-  },
-  {
-    id: 'gta6',
-    label: 'GTA6',
-    cityLine: 'VICE CITY',
-    short: 'VICE',
-    playable: false,
-    titleCard: '/art/gta6/title/title-card-gta6-128x32.png',
-    portrait: '/art/gta6/sprites/miguel/miguel-portrait-48.png',
-    heroName: 'MIGUEL CAMINOS',
-    bio: ['COMING SOON.', 'THE BEACH RUN IS', 'NOT OPEN YET.']
-  }
-];
+const bases: WorldBase[] = [classicBase, starwarsBase, startrekBase, gta6Base];
 
-const playable: WorldDef[] = [classic];
+const names: Record<string, WorldNames> = {
+  classic: classicNames,
+  starwars: starwarsNames,
+  startrek: startrekNames,
+  gta6: gta6Names
+};
 
 export function listWorlds(): WorldMeta[] {
-  return [
-    metaFrom(classic),
-    ...soon
-  ];
+  return bases.map((base) => metaFrom(getWorld(base.id)!));
 }
 
 export function getWorld(id: string): WorldDef | undefined {
-  return playable.find((w) => w.id === id);
+  const base = bases.find((w) => w.id === id);
+  const pack = names[id];
+  if (!base || !pack) return undefined;
+  return applyCopy(base, nameMode() === 'original' ? pack.original : pack.public);
 }
 
 export function worldShort(id: string): string {
-  return listWorlds().find((w) => w.id === id)?.short ?? id.toUpperCase();
+  return getWorld(id)?.short ?? id.toUpperCase();
 }
 
 export function asset(worldId: string, rel: string): string {
@@ -76,4 +52,5 @@ function metaFrom(w: WorldDef): WorldMeta {
   };
 }
 
+export { classic };
 export type { WorldDef, WorldMeta, Palette, GearDef } from './types';

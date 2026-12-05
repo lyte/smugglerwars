@@ -1,5 +1,6 @@
 import { sfx } from '../audio';
 import { loadPrefs, savePrefs } from '../prefs';
+import { setNameMode } from '../worlds/mode';
 import { applyAction, createGame } from './engine';
 import type { Action, GameState, OverInfo } from './types';
 
@@ -60,12 +61,29 @@ class Session {
   commit = $state('dev');
   back = $state<Screen>('world');
   hasSave = $state(false);
+  /** World highlighted on the choose screen, and the skin used there. */
+  previewId = $state('classic');
+  /** Franchise names for Galaxy, Frontier Fleet and Sunrise City. Off by default. */
+  originalNames = $state(false);
   private toastTimer = 0;
 
   constructor() {
     const prefs = loadPrefs();
     this.name = prefs.lastName;
+    this.previewId = prefs.defaultWorld || 'classic';
+    if (prefs.originalNames !== null) this.setOriginalNames(prefs.originalNames);
     this.restore();
+  }
+
+  /** Use the server default only when this device has not chosen yet. */
+  applyNameDefault(envOn: boolean) {
+    const stored = loadPrefs().originalNames;
+    this.setOriginalNames(stored === null ? envOn : stored);
+  }
+
+  setOriginalNames(on: boolean) {
+    this.originalNames = on;
+    setNameMode(on ? 'original' : 'public');
   }
 
   flash(msg: string) {
@@ -132,8 +150,9 @@ class Session {
     this.persist();
   }
 
-  async start() {
+  async start(worldId?: string) {
     if (this.busy || !this.name) return;
+    const id = worldId || this.previewId || 'classic';
     this.busy = true;
     this.submitError = '';
     this.score = null;
@@ -141,7 +160,7 @@ class Session {
       const res = await fetch('/api/runs', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ name: this.name, worldId: 'classic' })
+        body: JSON.stringify({ name: this.name, worldId: id })
       });
       const body = await res.json().catch(() => ({}));
       if (!res.ok) {
@@ -150,7 +169,7 @@ class Session {
       }
       this.runId = body.runId;
       this.actions = [];
-      this.state = createGame({ name: this.name, worldId: 'classic', seed: body.seed });
+      this.state = createGame({ name: this.name, worldId: id, seed: body.seed });
       this.screen = 'map';
       this.persist();
       sfx('blip');
@@ -241,6 +260,7 @@ class Session {
       if (!save?.state || !save.runId) return;
       this.runId = save.runId;
       this.name = save.name || this.name;
+      if (save.state.escapes == null) save.state.escapes = 0;
       this.state = save.state;
       this.actions = save.actions || [];
       this.score = save.score;

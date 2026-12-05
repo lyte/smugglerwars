@@ -1,13 +1,14 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { asset } from '#lib/worlds';
-  import { classic } from '#lib/worlds/classic';
+  import { liveWorld } from '#lib/worlds/live.svelte.ts';
   import { session } from '#lib/game/session.svelte.ts';
 
   let { plain = false }: { plain?: boolean } = $props();
 
   interface AreaMeta {
     id: string;
+    label_xy?: [number, number];
     marker_xy: [number, number];
     bbox: [number, number, number, number];
     home: boolean;
@@ -20,15 +21,18 @@
   let masks: { id: string; data: Uint8ClampedArray }[] = [];
   let root: HTMLDivElement | undefined = $state();
 
-  const here = $derived(session.state?.area ?? 'bronx');
+  const world = $derived(liveWorld());
+  const here = $derived(session.state?.area ?? world.areas.find((a) => a.home)?.id ?? world.areas[0].id);
   const viewed = $derived(session.state?.viewed ?? here);
+  const liveLabels = $derived(world.art.labelMode === 'live');
 
   onMount(async () => {
-    const meta = await fetch(asset(classic.id, classic.art.areas)).then((r) => r.json());
+    const current = liveWorld();
+    const meta = await fetch(asset(current.id, current.art.areas)).then((r) => r.json());
     areas = meta.areas;
     for (const area of meta.areas as AreaMeta[]) {
       const img = new Image();
-      img.src = asset(classic.id, `map/${area.mask}`);
+      img.src = asset(current.id, `map/${area.mask}`);
       try {
         await img.decode();
         const canvas = document.createElement('canvas');
@@ -65,19 +69,24 @@
   }
 </script>
 
-<div class="map" bind:this={root} onpointerdown={tap} role="img" aria-label="New York map. Tap a borough.">
-  <img class="base" alt="" src={asset(classic.id, plain ? classic.art.mapPlain : classic.art.map)} />
+<div class="map" bind:this={root} onpointerdown={tap} role="img" aria-label="{world.city} map. Tap an area.">
+  <img class="base" alt="" src={asset(world.id, plain || liveLabels ? world.art.mapPlain : world.art.map)} />
   {#if areas.length}
-    <img class="over" alt="" src={asset(classic.id, `map/highlight/highlight-${viewed}.png`)} />
+    <img class="over" alt="" src={asset(world.id, `map/highlight/highlight-${viewed}.png`)} />
     {#each areas as area}
+      {#if !plain && liveLabels && area.label_xy}
+        <span class="maplabel ps" style="left:{area.label_xy[0] * 2}px;top:{area.label_xy[1] * 2}px">
+          {world.areas.find((a) => a.id === area.id)?.mapLabel ?? ''}
+        </span>
+      {/if}
       {#if area.home}
-        <img class="marker" alt="" src={asset(classic.id, classic.art.homeMarker)} style="left:{area.marker_xy[0] * 2}px;top:{area.marker_xy[1] * 2}px" />
+        <img class="marker" alt="" src={asset(world.id, world.art.homeMarker)} style="left:{area.marker_xy[0] * 2}px;top:{area.marker_xy[1] * 2}px" />
       {/if}
       {#if area.shop}
-        <img class="marker" alt="" src={asset(classic.id, classic.art.shopMarker)} style="left:{area.marker_xy[0] * 2}px;top:{area.marker_xy[1] * 2}px" />
+        <img class="marker" alt="" src={asset(world.id, world.art.shopMarker)} style="left:{area.marker_xy[0] * 2}px;top:{area.marker_xy[1] * 2}px" />
       {/if}
       {#if area.id === here}
-        <img class="marker" alt="" src={asset(classic.id, classic.art.youMarker)} style="left:{area.marker_xy[0] * 2}px;top:{area.marker_xy[1] * 2}px" />
+        <img class="marker" alt="" src={asset(world.id, world.art.youMarker)} style="left:{area.marker_xy[0] * 2}px;top:{area.marker_xy[1] * 2}px" />
       {/if}
     {/each}
   {/if}

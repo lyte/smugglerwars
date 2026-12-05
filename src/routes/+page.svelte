@@ -3,6 +3,7 @@
   import { screenStyle } from '#lib/chrome';
   import { unlock } from '#lib/audio';
   import { session } from '#lib/game/session.svelte.ts';
+  import { activeWorldId } from '#lib/worlds/live.svelte.ts';
   import NameEntry from '#lib/components/NameEntry.svelte';
   import WorldSelect from '#lib/components/WorldSelect.svelte';
   import MapScreen from '#lib/components/MapScreen.svelte';
@@ -19,9 +20,12 @@
   let { data } = $props();
   let scale = $state(1);
 
+  const skin = $derived(activeWorldId());
+
   $effect(() => {
     session.version = data.version;
     session.commit = data.commit;
+    session.applyNameDefault(!!data.originalNames);
   });
 
   onMount(() => {
@@ -46,7 +50,7 @@
     <div
       class="screen"
       data-screen={session.screen}
-      style="transform:scale({scale});{screenStyle(session.state?.worldId ?? 'classic')}"
+      style="transform:scale({scale});{screenStyle(skin)}"
     >
       {#if session.screen === 'name'}
         <NameEntry />

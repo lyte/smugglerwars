@@ -61,6 +61,8 @@ export interface GameState {
   packTier: number;
   inv: number[];
   gear: boolean[];
+  /** Sure escapes left, from gear that grants them. */
+  escapes: number;
   area: string;
   viewed: string;
   /** Buy prices, [areaIndex][itemIndex]. Null means not stocked. */

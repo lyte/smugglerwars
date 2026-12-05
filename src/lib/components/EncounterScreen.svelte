@@ -5,15 +5,16 @@
   import { session } from '#lib/game/session.svelte.ts';
   import { bestWeapon, runChance } from '#lib/game/engine';
   import { asset } from '#lib/worlds';
-  import { classic } from '#lib/worlds/classic';
+  import { liveWorld } from '#lib/worlds/live.svelte.ts';
 
   const state = $derived(session.state!);
+  const world = $derived(liveWorld());
   const enc = $derived(state.encounter!);
   const weapon = $derived(bestWeapon(state));
   const extras = $derived(Math.max(0, Math.min(2, enc.enemiesStart - 1)));
   const hurt = $derived(state.hp < 100 || enc.log.some((l) => l.tone === 'red'));
   const lead = $derived(
-    enc.kind === 'shark' ? classic.art.enemyExtra : hurt ? classic.art.enemyAttack : classic.art.enemyIdle
+    enc.kind === 'shark' ? world.art.enemyExtra : hurt ? world.art.enemyAttack : world.art.enemyIdle
   );
 </script>
 
@@ -21,38 +22,41 @@
 <div class="fight">
   <div class="cops">
     {#each Array(extras) as _}
-      <img src={asset(classic.id, classic.art.enemyExtra)} alt="" width="64" height="64" />
+      <img src={asset(world.id, world.art.enemyExtra)} alt="" width="64" height="64" />
     {/each}
   </div>
-  <img class="lead" src={asset(classic.id, lead)} alt="" width="128" height="128" />
-  <img src={asset(classic.id, hurt ? classic.art.heroHurt : classic.art.heroIdle)} alt="" width="96" height="96" />
+  <img class="lead" src={asset(world.id, lead)} alt="" width="128" height="128" />
+  <img src={asset(world.id, hurt ? world.art.heroHurt : world.art.heroIdle)} alt="" width="96" height="96" />
 </div>
 <div class="chase bad">
-  <img src={asset(classic.id, classic.art.danger)} alt="" width="32" height="32" />
+  <img src={asset(world.id, world.art.danger)} alt="" width="32" height="32" />
   <div>{enc.chase}</div>
 </div>
 <div class="pad">
-  <Panel label="DEZ">
+  <Panel label={world.lines.heroTag}>
     <div class="kv"><span>YOUR HP</span><span class="bad">{state.hp}/100</span></div>
     <div class="hp" aria-hidden="true"><i style="width:{state.hp}%"></i></div>
     {#if state.hp <= 40}
       <div class="warn hint">
-        <img src={asset(classic.id, classic.art.warning)} alt="" width="16" height="16" />
-        LOW HEALTH: A CLINIC HEALS ~15/HP
+        <img src={asset(world.id, world.art.warning)} alt="" width="16" height="16" />
+        {world.lines.lowHealth}
       </div>
     {/if}
     <div class="kv weapon">
       {#if weapon}
-        <span><img src={asset(classic.id, weapon.icon)} alt="" width="32" height="32" /> {weapon.name}</span>
+        <span><img src={asset(world.id, weapon.icon)} alt="" width="32" height="32" /> {weapon.name}</span>
         <span class="hi">{Math.round(weapon.hitChance * 100)}% HIT</span>
       {:else}
         <span class="dim">UNARMED</span><span class="dim">NO FIGHT</span>
       {/if}
     </div>
     <div class="kv"><span>RUN CHANCE</span><span class="hi">{Math.round(runChance(state) * 100)}%</span></div>
+    {#if state.escapes > 0}
+      <div class="kv"><span>SURE ESCAPES</span><span class="hi">{state.escapes}</span></div>
+    {/if}
   </Panel>
   <div class="acts">
-    <PxButton label="RUN" kind="on" onclick={() => session.act({ t: 'run' })} />
+    <PxButton label={state.escapes > 0 ? `ESCAPE ${state.escapes}` : 'RUN'} kind="on" onclick={() => session.act({ t: 'run' })} />
     <PxButton label="FIGHT" disabled={!weapon} onclick={() => session.act({ t: 'fight' })} />
     <PxButton label="PAY 15%" onclick={() => session.act({ t: 'pay' })} />
   </div>

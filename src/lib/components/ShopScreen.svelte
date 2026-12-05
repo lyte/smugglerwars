@@ -6,9 +6,11 @@
   import { carried, capacityOf } from '#lib/game/engine';
   import { money } from '#lib/game/rules';
   import { asset } from '#lib/worlds';
-  import { classic } from '#lib/worlds/classic';
+  import { liveWorld } from '#lib/worlds/live.svelte.ts';
 
   const state = $derived(session.state!);
+  const world = $derived(liveWorld());
+  const cash = (n: number) => money(n, world.currency);
   let pick = $state<'pack' | 'gear'>('pack');
   let index = $state(1);
 
@@ -27,46 +29,46 @@
 
   const label = $derived.by(() => {
     if (pick === 'pack') {
-      const pack = classic.packs[index];
+      const pack = world.packs[index];
       if (!pack || index !== nextPack) return 'OWNED';
       return `BUY ${pack.name.split(' ')[0]}`;
     }
     if (state.gear[index]) return 'OWNED';
-    return `BUY ${classic.gear[index].name.split(' ')[0]}`;
+    return `BUY ${world.gear[index].name.split(' ')[0]}`;
   });
   const can = $derived(label !== 'OWNED');
 </script>
 
-<Header title="QUEENS GEAR SHOP" right="$" />
+<Header title={world.lines.shopTitle} right={world.headerMark} />
 <div class="top">
-  <span class="hi">CASH {money(state.cash)}</span>
+  <span class="hi">CASH {cash(state.cash)}</span>
   <span>BAG {carried(state)}/{capacityOf(state)}</span>
 </div>
 <div class="pad">
   <Panel label="CARRY">
-    {#each classic.packs as pack, i}
+    {#each world.packs as pack, i}
       {@const owned = i <= state.packTier}
       {@const on = pick === 'pack' && index === i}
       <button class="line" class:on onclick={() => { pick = 'pack'; index = i; }}>
-        <img src={asset(classic.id, pack.icon)} alt="" width="32" height="32" />
+        <img src={asset(world.id, pack.icon)} alt="" width="32" height="32" />
         <span class="name">{pack.name}</span>
         <span class="cap">{pack.capacity}</span>
-        <span class="pr">{owned ? 'OWNED' : money(pack.cost)}</span>
+        <span class="pr">{owned ? 'OWNED' : cash(pack.cost)}</span>
       </button>
     {/each}
   </Panel>
   <Panel label="GEAR">
-    {#each classic.gear as gear, i}
+    {#each world.gear as gear, i}
       {@const on = pick === 'gear' && index === i}
       <button class="line gear" class:on onclick={() => { pick = 'gear'; index = i; }}>
-        <img src={asset(classic.id, gear.icon)} alt="" width="32" height="32" />
+        <img src={asset(world.id, gear.icon)} alt="" width="32" height="32" />
         <span>
           <span class="name">{gear.name}</span>
           <span class="mid blurb">{gear.blurb}</span>
         </span>
-        <span class="pr">{state.gear[i] ? 'OWNED' : money(gear.price)}</span>
+        <span class="pr">{state.gear[i] ? 'OWNED' : cash(gear.price)}</span>
       </button>
-      {#if i < classic.gear.length - 1}<div class="rule"></div>{/if}
+      {#if i < world.gear.length - 1}<div class="rule"></div>{/if}
     {/each}
   </Panel>
   <div class="go">

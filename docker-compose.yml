@@ -9,5 +9,8 @@ services:
       - TZ=America/Edmonton
       # ORIGIN is optional. Leave it unset so any address you open works.
       # Set it only to lock one public URL, for example ORIGIN=https://games.example.com
+      # ORIGINAL_NAMES=1
+      # Uncomment on a private install to start Galaxy, Frontier Fleet and Sunrise City
+      # on their original theme names. Leave it unset for the public names.
     volumes:
       - ./data:/data       # SQLite leaderboard + settings live here

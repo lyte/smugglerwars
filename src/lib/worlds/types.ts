@@ -16,6 +16,8 @@ export interface AreaDef {
   name: string;
   /** Short label used in news copy. */
   label: string;
+  /** Live map caption. Used when the painted map has no labels. */
+  mapLabel: string;
   home?: boolean;
   shop?: boolean;
   /** Added to the base encounter chance. Negative means quieter. */
@@ -45,6 +47,13 @@ export interface GearDef {
   damageFactor?: number;
   hitChance: number;
   shots: number;
+  /** Extra shot during a fight, rolled after the main weapon. */
+  coverHit?: number;
+  coverShots?: number;
+  /** Winning with this weapon skips loot. Omit to loot as usual. */
+  loots?: boolean;
+  /** Sure escapes granted on purchase. A run spends one and always gets away. */
+  escapes?: number;
 }
 
 export interface PackDef {
@@ -86,6 +95,52 @@ export interface WorldArt {
   musicOff: string;
   sfxOn: string;
   sfxOff: string;
+  /** art: the painted map already has area names. live: draw the active names. */
+  labelMode: 'art' | 'live';
+  /** Optional second panel frame, used for the lender. */
+  panelAlt?: string;
+}
+
+/** Event and screen sentences. `{area}` `{item}` `{n}` `{got}` `{amt}` `{name}` `{heal}` get filled in. */
+export interface WorldLines {
+  spikeLead: string;
+  crashLead: string;
+  spikeBang: string;
+  crashBang: string;
+  findFull: string;
+  findFit: string;
+  mugged: string;
+  muggedEmpty: string;
+  gearOffer: string;
+  packOffer: string;
+  foundCash: string;
+  clinic: string;
+  clinicTip: string;
+  quiet: string;
+  monthOver: string;
+  runMade: string;
+  runFail: string;
+  escape: string;
+  miss: string;
+  dropOne: string;
+  dropMany: string;
+  stillUp: string;
+  loot: string;
+  noLoot: string;
+  shotsWide: string;
+  tookDamage: string;
+  paid: string;
+  needWeapon: string;
+  borrowCap: string;
+  travelKind: string;
+  debtTo: string;
+  payoffsTo: string;
+  sharkWarn: string;
+  shopTitle: string;
+  lowHealth: string;
+  emptyBag: string;
+  sellHint: string;
+  heroTag: string;
 }
 
 export interface WorldDef {
@@ -100,6 +155,8 @@ export interface WorldDef {
   short: string;
   playable: boolean;
   currency: string;
+  /** Short mark for the header bar, where the body font's symbol may not exist. */
+  headerMark: string;
   palette: Palette;
   heroName: string;
   bio: string[];
@@ -115,6 +172,7 @@ export interface WorldDef {
   /** Chase line. `n` is the size of the group. */
   chase: (n: number) => string;
   sharkChase: (n: number) => string;
+  lines: WorldLines;
 }
 
 export interface WorldMeta {

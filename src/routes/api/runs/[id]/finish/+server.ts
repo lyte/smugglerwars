@@ -89,6 +89,7 @@ function payload(
     high,
     died: row.died === 1,
     name: row.name,
+    worldId: row.worldId,
     world: row.worldShort,
     over
   };

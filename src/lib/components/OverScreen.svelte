@@ -5,27 +5,29 @@
   import { session } from '#lib/game/session.svelte.ts';
   import { money } from '#lib/game/rules';
   import { asset } from '#lib/worlds';
-  import { classic } from '#lib/worlds/classic';
+  import { liveWorld } from '#lib/worlds/live.svelte.ts';
 
   const state = $derived(session.state!);
+  const world = $derived(liveWorld());
+  const cash = (n: number) => money(n, world.currency);
   const over = $derived(session.score?.over ?? state.over!);
 </script>
 
 <Header title="DAY 30 · GAME OVER" right="END" />
-<img class="face" src={asset(classic.id, classic.art.portrait)} alt="" width="144" height="144" />
+<img class="face" src={asset(world.id, world.art.portrait)} alt="" width="144" height="144" />
 <p class="ps hi name">{session.name}</p>
-<p class="made">{classic.heroName} {over.died ? "DIDN'T MAKE IT" : 'MADE IT OUT'}</p>
+<p class="made">{world.heroName} {over.died ? "DIDN'T MAKE IT" : 'MADE IT OUT'}</p>
 <div class="pad">
   <Panel label="FINAL TALLY">
-    <div class="kv"><span>CASH</span><span class="hi">{money(over.cash)}</span></div>
-    <div class="kv"><span>STOCK AUTO-SOLD</span><span class="hi">{money(over.sold)}</span></div>
-    <div class="kv"><span>BANK</span><span class="hi">{money(over.bank)}</span></div>
-    <div class="kv"><span>DEBT TO BIG SAL</span><span class="hi">{money(over.debt)}</span></div>
+    <div class="kv"><span>CASH</span><span class="hi">{cash(over.cash)}</span></div>
+    <div class="kv"><span>STOCK AUTO-SOLD</span><span class="hi">{cash(over.sold)}</span></div>
+    <div class="kv"><span>BANK</span><span class="hi">{cash(over.bank)}</span></div>
+    <div class="kv"><span>{world.lines.debtTo}</span><span class="hi">{cash(over.debt)}</span></div>
     <div class="solid"></div>
-    <div class="kv net"><span class="hi">NET WORTH</span><span class="hi">{money(over.net)}</span></div>
+    <div class="kv net"><span class="hi">NET WORTH</span><span class="hi">{cash(over.net)}</span></div>
     <div class="ps mid">LOST ALONG THE WAY</div>
-    <div class="kv bad"><span>MUGGINGS</span><span>-{money(over.muggings)}</span></div>
-    <div class="kv bad"><span>PAY-OFFS TO COPS</span><span>-{money(over.payoffs)}</span></div>
+    <div class="kv bad"><span>MUGGINGS</span><span>-{cash(over.muggings)}</span></div>
+    <div class="kv bad"><span>{world.lines.payoffsTo}</span><span>-{cash(over.payoffs)}</span></div>
   </Panel>
   <p class="rank hi">
     {#if session.busy}CHECKING THE BOOK...
@@ -41,7 +43,7 @@
     {:else}
       <PxButton label="LEADERBOARD" kind="on" onclick={() => session.go('board')} />
     {/if}
-    <PxButton label="NEW GAME" onclick={() => session.start()} />
+    <PxButton label="NEW GAME" onclick={() => session.start(state.worldId)} />
   </div>
 </div>
 
