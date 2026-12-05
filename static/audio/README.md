@@ -1,0 +1,23 @@
+# Background music
+
+A world plays `static/audio/<world-id>/music.mp3` when that file exists in the lookup in `src/lib/music.ts`. The game serves it at `/audio/<world-id>/music.mp3`, decodes it to an AudioBuffer, and loops that buffer so the join has no gap. Worlds that are not listed keep the synthesized bass loop.
+
+To add a track, drop `music.mp3` in that world's folder and add its id in `src/lib/music.ts`.
+
+## Classic
+
+`classic/music.mp3` is an instrumental chiptune of about 87 seconds. The fade-out was removed and the tail was crossfaded into the head, then the file was loudness-normalized to about -20 LUFS so it sits behind the sound effects. Do not re-encode it.
+
+- Credit: futuristicvlad
+- Generated with ElevenLabs
+- License: CC BY 4.0, the same license as the art
+
+## Sunrise City
+
+`gta6/music.mp3` is the Sunrise City loop (the world id in the repo is `gta6`). About 89 seconds, seamless, mastered at about -20 LUFS to match Classic. Do not re-encode it.
+
+- Credit: futuristicvlad
+- Generated with ElevenLabs
+- License: CC BY 4.0, the same license as the art
+
+https://creativecommons.org/licenses/by/4.0/
