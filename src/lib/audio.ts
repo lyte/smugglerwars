@@ -1,8 +1,12 @@
 import { musicFor } from './music';
 import { loadPrefs } from './prefs';
+import { SFX_NAMES, sfxFor, type SfxName } from './sfx';
+
+export type { SfxName };
 
 let ctx: AudioContext | null = null;
 let musicGain: GainNode | null = null;
+let sfxGain: GainNode | null = null;
 let timer: ReturnType<typeof setInterval> | null = null;
 let fileSource: AudioBufferSourceNode | null = null;
 let step = 0;
@@ -27,6 +31,16 @@ const BASS = [110, 110, 146.83, 110, 164.81, 110, 130.81, 98];
  */
 const MUSIC_GAIN = 0.08;
 
+/**
+ * Clips peak around -4 dBFS. This bus gain lands that peak near 0.06, the
+ * same range as the synth oscillators, so a file effect sits over the music
+ * bus the way the synth already does. The file itself is not attenuated.
+ */
+const SFX_GAIN = 0.09;
+
+/** Listed clips that failed to fetch or decode. Later plays use the synth. */
+const failedClips = new Set<string>();
+
 function prefs() {
   const p = loadPrefs();
   music = p.music;
@@ -46,6 +60,11 @@ function ensure(): AudioContext | null {
     musicGain = ctx.createGain();
     musicGain.gain.value = MUSIC_GAIN;
     musicGain.connect(ctx.destination);
+  }
+  if (!sfxGain) {
+    sfxGain = ctx.createGain();
+    sfxGain.gain.value = SFX_GAIN;
+    sfxGain.connect(ctx.destination);
   }
   return ctx;
 }
@@ -95,16 +114,18 @@ export function unlock(): void {
     kick.connect(audio.destination);
     kick.start();
   }
+  warmSfx(worldId);
   if (music) startMusic();
 }
 
-/** Follow the world on screen. Before the first tap this only remembers the id. */
+/** Follow the world on screen. Before the first tap this remembers the id and prefetches that world's audio. */
 export function playForWorld(id: string): void {
   worldId = id || 'classic';
   if (typeof window === 'undefined') return;
   prefs();
   const url = musicFor(worldId);
   if (music && url) void prefetch(url);
+  warmSfx(worldId);
   if (!ctx || !music || busyWith(worldId)) return;
   startMusic();
 }
@@ -224,11 +245,71 @@ function tone(freq: number, dur: number, type: OscillatorType, gain: number): vo
   o.stop(ctx.currentTime + dur + 0.02);
 }
 
-export type SfxName = 'blip' | 'cash' | 'siren' | 'gun' | 'step' | 'no';
-
 export function sfx(name: SfxName): void {
   prefs();
   if (!sfxOn || !ctx) return;
+  const url = sfxFor(worldId, name);
+  if (!url) {
+    synthSfx(name);
+    return;
+  }
+  startClip(name, url);
+}
+
+function warmSfx(id: string): void {
+  for (const name of SFX_NAMES) {
+    const url = sfxFor(id, name);
+    if (!url || failedClips.has(url)) continue;
+    if (!ctx) {
+      prefetch(url);
+      continue;
+    }
+    const audio = ctx;
+    void loadBuffer(url, audio).catch(() => {
+      failedClips.add(url);
+    });
+  }
+}
+
+function startClip(name: SfxName, url: string): void {
+  if (failedClips.has(url)) {
+    synthSfx(name);
+    return;
+  }
+  const audio = ctx;
+  if (!audio) return;
+  const hit = buffers.get(url);
+  if (hit) {
+    playClip(hit, name);
+    return;
+  }
+  void loadBuffer(url, audio)
+    .then((buffer) => {
+      if (!sfxOn || ctx !== audio) return;
+      playClip(buffer, name);
+    })
+    .catch(() => {
+      failedClips.add(url);
+      if (!sfxOn || ctx !== audio) return;
+      synthSfx(name);
+    });
+}
+
+function playClip(buffer: AudioBuffer, name: SfxName): void {
+  const audio = ctx;
+  if (!audio || !sfxGain || !sfxOn) return;
+  try {
+    const src = audio.createBufferSource();
+    src.buffer = buffer;
+    src.connect(sfxGain);
+    src.start();
+  } catch {
+    synthSfx(name);
+  }
+}
+
+function synthSfx(name: SfxName): void {
+  if (!ctx) return;
   if (name === 'blip') tone(880, 0.05, 'square', 0.04);
   else if (name === 'cash') {
     tone(1320, 0.06, 'square', 0.05);
