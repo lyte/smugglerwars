@@ -21,3 +21,23 @@ To add a track, drop `music.mp3` in that world's folder and add its id in `src/l
 - License: CC BY 4.0, the same license as the art
 
 https://creativecommons.org/licenses/by/4.0/
+
+# Sound effects
+
+A world plays `static/audio/<world-id>/<name>.mp3` when that name is listed for the world in `src/lib/sfx.ts`. The game serves it at `/audio/<world-id>/<name>.mp3`, decodes it to an AudioBuffer, and plays that buffer once. The names are `blip`, `cash`, `step`, `siren`, `gun`, and `no`.
+
+A world that is not listed, or a name that world does not list, keeps the synthesized effect. If a listed file fails to load or decode, playback uses the synth as well, so a missing file does not silence the effect.
+
+To add a clip, drop `<name>.mp3` in that world's folder and add its name in `src/lib/sfx.ts`.
+
+## Classic
+
+`classic/blip.mp3`, `cash.mp3`, `step.mp3`, `siren.mp3`, `gun.mp3`, and `no.mp3` are the Classic effects. Each is mono, 44.1 kHz, 128 kbps, encoded with libmp3lame from the supplied 16-bit WAV. Do not re-encode them.
+
+## Frontier Fleet
+
+`startrek/blip.mp3`, `step.mp3`, `siren.mp3`, and `gun.mp3` are the Frontier Fleet effects. The world id in the repo is `startrek`. Same encoding as Classic. Do not re-encode them. Frontier Fleet has no `cash` or `no` clip; those two stay synthesized.
+
+Galaxy (`starwars`) and Sunrise City (`gta6`) have no clips and use the synth for all six.
+
+Credit: futuristicvlad. License: CC BY 4.0, the same license as the art and the music.

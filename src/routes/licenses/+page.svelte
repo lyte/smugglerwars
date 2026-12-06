@@ -17,7 +17,10 @@
       Classic and Sunrise City background music: CC BY 4.0, credit {config.author}. Generated with ElevenLabs.
       Galaxy and Frontier Fleet use the built-in synth loop.
     </li>
-    <li>Sound effects: original, generated in the browser. No franchise melodies.</li>
+    <li>
+      Sound effects: CC BY 4.0, credit {config.author}. Classic plays all six clips. Frontier Fleet plays blip, step,
+      siren, and gun. Galaxy, Sunrise City, and any missing clip use the built-in synth. No franchise melodies.
+    </li>
     <li>Press Start 2P and VT323: SIL Open Font License 1.1. Copies are in /fonts.</li>
   </ul>
   <p class="mb-6 text-xl text-[#1a8c1a]">{config.disclaimer}</p>

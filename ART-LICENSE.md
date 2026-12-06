@@ -15,7 +15,18 @@ These background loops are original, generated with ElevenLabs, and licensed und
 
 Credit: futuristicvlad.
 
-Galaxy and Frontier Fleet have no file yet and use the built-in synthesized loop. Sound effects are synthesized in the browser.
+Galaxy and Frontier Fleet have no music file yet and use the built-in synthesized loop.
+
+## Sound effects
+
+Classic and Frontier Fleet ship original clips under `static/audio/`. They are licensed under Creative Commons Attribution 4.0 International (CC BY 4.0), the same license as the art and the music.
+
+- `static/audio/classic/` — `blip.mp3`, `cash.mp3`, `step.mp3`, `siren.mp3`, `gun.mp3`, `no.mp3`.
+- `static/audio/startrek/` — Frontier Fleet: `blip.mp3`, `step.mp3`, `siren.mp3`, `gun.mp3`. `cash` and `no` stay synthesized.
+
+Galaxy and Sunrise City have no clips and use the synthesized effects. A listed clip that fails to load falls back to the synth.
+
+Credit: futuristicvlad.
 
 The game code is MIT. See `LICENSE`.
 
