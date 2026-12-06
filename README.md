@@ -116,7 +116,7 @@ The Settings screen links to Buy me a Coffee and Buy me Lunch. Both open in a ne
 - Code: MIT, © 2026 futuristicvlad. See `LICENSE`.
 - Art: CC BY 4.0, credit futuristicvlad. See `ART-LICENSE.md`.
 - Music: CC BY 4.0, credit futuristicvlad. Generated with ElevenLabs. Classic is `static/audio/classic/music.mp3`. Sunrise City is `static/audio/gta6/music.mp3`. Galaxy and Frontier Fleet use the built-in synth loop until a file is added. See `ART-LICENSE.md`.
-- Sound effects: CC BY 4.0, credit futuristicvlad. Classic plays all six clips in `static/audio/classic/`. Frontier Fleet plays blip, step, siren, and gun from `static/audio/startrek/`. Galaxy, Sunrise City, and any missing clip use the built-in synth. See `ART-LICENSE.md`.
+- Sound effects: CC BY 4.0, credit futuristicvlad. Classic plays all six clips in `static/audio/classic/`. Frontier Fleet plays blip, step, siren, and gun from `static/audio/startrek/`. Sunrise City plays all six clips in `static/audio/gta6/` (WAV). Galaxy and any missing clip use the built-in synth. See `ART-LICENSE.md`.
 - Fonts: Press Start 2P and VT323, SIL OFL 1.1.
 - Settings icon: Settings by Idwar from the Noun Project, CC BY. https://thenounproject.com/icon/settings-6383213/
 
