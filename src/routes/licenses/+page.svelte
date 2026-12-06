@@ -18,8 +18,8 @@
       Galaxy and Frontier Fleet use the built-in synth loop.
     </li>
     <li>
-      Sound effects: CC BY 4.0, credit {config.author}. Classic plays all six clips. Frontier Fleet plays blip, step,
-      siren, and gun. Galaxy, Sunrise City, and any missing clip use the built-in synth. No franchise melodies.
+      Sound effects: CC BY 4.0, credit {config.author}. Classic and Sunrise City play all six clips. Frontier Fleet
+      plays blip, step, siren, and gun. Galaxy and any missing clip use the built-in synth. No franchise melodies.
     </li>
     <li>Press Start 2P and VT323: SIL Open Font License 1.1. Copies are in /fonts.</li>
   </ul>

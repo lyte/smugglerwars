@@ -24,11 +24,11 @@ https://creativecommons.org/licenses/by/4.0/
 
 # Sound effects
 
-A world plays `static/audio/<world-id>/<name>.mp3` when that name is listed for the world in `src/lib/sfx.ts`. The game serves it at `/audio/<world-id>/<name>.mp3`, decodes it to an AudioBuffer, and plays that buffer once. The names are `blip`, `cash`, `step`, `siren`, `gun`, and `no`.
+A world plays `static/audio/<world-id>/<name>.mp3` when that name is listed for the world in `src/lib/sfx.ts`. The game serves it at `/audio/<world-id>/<name>.mp3`, decodes it to an AudioBuffer, and plays that buffer once. Sunrise City is the exception: it ships `<name>.wav` and the lookup serves `/audio/gta6/<name>.wav`. The names are `blip`, `cash`, `step`, `siren`, `gun`, and `no`.
 
 A world that is not listed, or a name that world does not list, keeps the synthesized effect. If a listed file fails to load or decode, playback uses the synth as well, so a missing file does not silence the effect.
 
-To add a clip, drop `<name>.mp3` in that world's folder and add its name in `src/lib/sfx.ts`.
+To add a clip, drop `<name>.mp3` (or `<name>.wav` for a world that ships wav) in that world's folder and add its name in `src/lib/sfx.ts`.
 
 ## Classic
 
@@ -38,6 +38,17 @@ To add a clip, drop `<name>.mp3` in that world's folder and add its name in `src
 
 `startrek/blip.mp3`, `step.mp3`, `siren.mp3`, and `gun.mp3` are the Frontier Fleet effects. The world id in the repo is `startrek`. Same encoding as Classic. Do not re-encode them. Frontier Fleet has no `cash` or `no` clip; those two stay synthesized.
 
-Galaxy (`starwars`) and Sunrise City (`gta6`) have no clips and use the synth for all six.
+## Sunrise City
+
+`gta6/blip.wav`, `cash.wav`, `step.wav`, `siren.wav`, `gun.wav`, and `no.wav` are the Sunrise City effects. The world id in the repo is `gta6`. Each file is the supplied 16-bit, 44.1 kHz, mono WAV. Do not re-encode them.
+
+- `blip.wav` — short synthwave UI click
+- `cash.wav` — retro coin chime
+- `step.wav` — car engine start (travel)
+- `siren.wav` — police megaphone: "Pull over!"
+- `gun.wav` — three rapid shots
+- `no.wav` — double car horn
+
+Galaxy (`starwars`) has no clips and uses the synth for all six.
 
 Credit: futuristicvlad. License: CC BY 4.0, the same license as the art and the music.

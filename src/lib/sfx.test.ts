@@ -19,6 +19,15 @@ const FRONTIER: Partial<Record<SfxName, number>> = {
   step: 17666
 };
 
+const SUNRISE: Record<SfxName, number> = {
+  blip: 16016,
+  cash: 34538,
+  siren: 83400,
+  gun: 58350,
+  step: 132440,
+  no: 37622
+};
+
 describe('world sound effects', () => {
   it('plays a shipped file and falls back when a world has none', () => {
     for (const name of SFX_NAMES) {
@@ -42,7 +51,17 @@ describe('world sound effects', () => {
       expect(readFileSync(file).subarray(0, 3).toString('ascii'), name).toBe('ID3');
     }
 
-    for (const id of ['starwars', 'gta6', 'missing']) {
+    for (const name of SFX_NAMES) {
+      const file = path.join('static', 'audio', 'gta6', `${name}.wav`);
+      expect(sfxFor('gta6', name), name).toBe(`/audio/gta6/${name}.wav`);
+      expect(existsSync(file), name).toBe(true);
+      expect(statSync(file).size, name).toBe(SUNRISE[name]);
+      const head = readFileSync(file).subarray(0, 12);
+      expect(head.subarray(0, 4).toString('ascii'), name).toBe('RIFF');
+      expect(head.subarray(8, 12).toString('ascii'), name).toBe('WAVE');
+    }
+
+    for (const id of ['starwars', 'missing']) {
       for (const name of SFX_NAMES) {
         expect(sfxFor(id, name), `${id}/${name}`).toBeNull();
       }
@@ -268,20 +287,25 @@ describe('sound effect playback', () => {
     expect(rejections).toEqual([]);
   });
 
-  it('keeps Galaxy and Sunrise City on the synth for every effect', async () => {
+  it('plays Sunrise City clips from the buffer and does not synth them', async () => {
     process.on('unhandledRejection', onRejection);
-    for (const id of ['starwars', 'gta6'] as const) {
-      const mod = await ready(id);
-      const before = fetched.length;
-      for (const name of SFX_NAMES) mod.sfx(name);
-      await new Promise((r) => setTimeout(r, 150));
-      expect(bufferStarts, id).toEqual([]);
-      expect(oscStarts, id).toHaveLength(8);
-      expect(fetched.slice(before), id).toEqual([]);
-      bufferStarts.length = 0;
-      oscStarts.length = 0;
-      mod.stopMusic();
-    }
+    const mod = await ready('gta6');
+    for (const name of SFX_NAMES) mod.sfx(name);
+    expect(bufferStarts).toEqual(SFX_NAMES.map(() => 'clip'));
+    expect(oscStarts).toEqual([]);
+    expect(fetched.filter((url) => url.includes('/gta6/') && url.endsWith('.wav'))).toHaveLength(SFX_NAMES.length);
+    expect(rejections).toEqual([]);
+  });
+
+  it('keeps Galaxy on the synth for every effect', async () => {
+    process.on('unhandledRejection', onRejection);
+    const mod = await ready('starwars');
+    const before = fetched.length;
+    for (const name of SFX_NAMES) mod.sfx(name);
+    await new Promise((r) => setTimeout(r, 150));
+    expect(bufferStarts).toEqual([]);
+    expect(oscStarts).toHaveLength(8);
+    expect(fetched.slice(before)).toEqual([]);
     expect(rejections).toEqual([]);
   });
 });
