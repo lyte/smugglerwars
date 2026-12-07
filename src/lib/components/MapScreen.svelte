@@ -7,13 +7,16 @@
   import { session } from '#lib/game/session.svelte.ts';
   import { carried, capacityOf } from '#lib/game/engine';
   import { DAYS, isHighPrice, money, sellOf } from '#lib/game/rules';
+  import { areaHeading } from '#lib/areaHeader';
   import { asset } from '#lib/worlds';
   import { liveWorld } from '#lib/worlds/live.svelte.ts';
 
   const state = $derived(session.state!);
   const world = $derived(liveWorld());
   const cash = (n: number) => money(n, world.currency);
+  const current = $derived(world.areas.find((a) => a.id === state.area) ?? world.areas[0]);
   const area = $derived(world.areas.find((a) => a.id === state.viewed) ?? world.areas[0]);
+  const heading = $derived(areaHeading(current, area));
   const here = $derived(state.area === state.viewed);
   const ai = $derived(world.areas.findIndex((a) => a.id === state.viewed));
   const day = $derived(String(state.day).padStart(2, '0'));
@@ -45,14 +48,18 @@
     </div>
   </Panel>
   <CityMap />
-  <div class="where">
+  <div class="where" role="group" aria-label={heading.ariaLabel}>
     <svg width="14" height="14" viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true">
       <rect x="1" y="0" width="1" height="1" fill="var(--hi)" /><rect x="1" y="1" width="2" height="1" fill="var(--hi)" />
       <rect x="1" y="2" width="3" height="1" fill="var(--hi)" /><rect x="1" y="3" width="4" height="1" fill="var(--hi)" />
       <rect x="1" y="4" width="3" height="1" fill="var(--hi)" /><rect x="1" y="5" width="2" height="1" fill="var(--hi)" />
       <rect x="1" y="6" width="1" height="1" fill="var(--hi)" />
     </svg>
-    <span class="hi">{area.label}</span>
+    <span class="hi">{heading.currentLabel}</span>
+    {#if heading.destinationLabel}
+      <span class="sep mid" aria-hidden="true">&gt;</span>
+      <span class="dest mid">{heading.destinationLabel}</span>
+    {/if}
   </div>
   <div class="actions">
     {#if here && state.day >= DAYS}
@@ -132,7 +139,24 @@
   .map-page { height: 100%; position: relative; }
   .scroller { height: 100%; overflow-y: auto; }
   .fill { min-height: calc(100% - 24px); display: flex; flex-direction: column; }
-  .where { display: flex; align-items: center; gap: 6px; margin: 2px 4px; }
+  .where {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 2px 4px;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .where > svg,
+  .where .hi,
+  .sep { flex: none; }
+  /* VT323 has no →. '>' is in the pixel font. Destination stays one line. */
+  .dest {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
   .actions { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 4px; }
   .actions :global(.px) { flex: 1; min-width: 72px; }
   .market { display: flex; flex-direction: column; flex: 1; }
