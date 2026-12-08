@@ -124,7 +124,9 @@ img { image-rendering: pixelated; }
   padding: 0 8px;
   border: 0;
   background: transparent;
-  color: var(--ink);
+  /* Themes that set --btn-fg (Frontier Fleet) paint black on orange and lavender pills.
+     Others leave it unset, so labels stay ink, and on when selected or pressed. */
+  color: var(--btn-fg, var(--ink));
   cursor: pointer;
   image-rendering: pixelated;
   white-space: nowrap;
@@ -148,9 +150,38 @@ img { image-rendering: pixelated; }
 .px:disabled::before, .px.dis::before { border-image-source: var(--btn-dis); }
 .px:active:not(:disabled):not(.danger)::before { border-image-source: var(--btn-down); }
 .px > span, .px > img, .slot > span { position: relative; z-index: 1; }
-.px.on, .px:active:not(:disabled):not(.danger) { color: var(--on); }
-.px.danger { color: var(--red); }
-.px:disabled, .px.dis { color: var(--dim); cursor: default; }
+.px:hover:not(.on):not(.danger):not(:disabled):not(.dis),
+.px:focus:not(.on):not(.danger):not(:disabled):not(.dis),
+.px:focus-visible:not(.on):not(.danger):not(:disabled):not(.dis),
+.slot:hover:not(.on),
+.slot:focus:not(.on),
+.slot:focus-visible:not(.on) {
+  color: var(--btn-fg, var(--ink));
+}
+.px.on,
+.px.on:hover:not(:disabled):not(.dis),
+.px.on:focus:not(:disabled):not(.dis),
+.px.on:focus-visible:not(:disabled):not(.dis),
+.px:active:not(:disabled):not(.danger) {
+  color: var(--btn-fg, var(--on));
+}
+.px.danger,
+.px.danger:hover,
+.px.danger:focus,
+.px.danger:focus-visible,
+.px.danger:active { color: var(--red); }
+.px:disabled,
+.px.dis,
+.px:disabled:hover,
+.px.dis:hover,
+.px:disabled:focus,
+.px.dis:focus,
+.px:disabled:focus-visible,
+.px.dis:focus-visible { color: var(--dim); cursor: default; }
+/* Selected shop rows use the lavender/mid fill. Their secondary line follows the button label. */
+.line.on .mid { color: var(--btn-fg, var(--mid)); }
+/* Orange utility text inside a pill (for example SOON) follows the button label too. */
+.px:not(.danger):not(:disabled):not(.dis) .warn { color: var(--btn-fg, var(--orange)); }
 .px:focus-visible { outline: 1px solid var(--hi); outline-offset: 2px; }
 .px.h40 { height: 40px; }
 .px.h36 { height: 36px; }

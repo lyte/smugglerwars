@@ -15,7 +15,9 @@ export const startrekBase: WorldBase = {
     red: '#FF3322',
     orange: '#FF6611',
     dkred: '#5C1410',
-    on: '#000000'
+    on: '#000000',
+    /** Black on the orange, peach, and lavender pills. Header bars already use `on`. */
+    btnFg: '#000000'
   },
   areas: [
     { id: 'jade-bazaar', shop: true, encounterMod: 0, stockMin: 4, stockMax: 6, priceBias: 0 },

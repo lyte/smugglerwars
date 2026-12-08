@@ -16,6 +16,7 @@ export function screenStyle(worldId = 'classic'): string {
     `--orange:${p.orange}`,
     `--dkred:${p.dkred}`,
     `--on:${p.on}`,
+    ...(p.btnFg ? [`--btn-fg:${p.btnFg}`] : []),
     `--btn:${u(w.art.btn)}`,
     `--btn-on:${u(w.art.btnOn)}`,
     `--btn-down:${u(w.art.btnPressed)}`,

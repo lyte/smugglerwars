@@ -9,6 +9,11 @@ export interface Palette {
   dkred: string;
   /** Text drawn on a primary button or header bar. */
   on: string;
+  /**
+   * Label on a filled button (default, hover, focus, selected, pressed).
+   * Omit to use `ink`, and `on` when the button is selected or pressed.
+   */
+  btnFg?: string;
 }
 
 export interface AreaDef {

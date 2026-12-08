@@ -92,7 +92,7 @@
     padding: 3px 2px;
     cursor: pointer;
   }
-  .line.on { background: var(--mid); color: var(--on); }
+  .line.on { background: var(--mid); color: var(--btn-fg, var(--on)); }
   .line img { width: 32px; height: 32px; }
   .gear { grid-template-columns: 36px 1fr auto; }
   .name, .blurb { display: block; }
