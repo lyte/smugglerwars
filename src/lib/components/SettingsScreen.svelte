@@ -46,15 +46,6 @@
       <span>BUY ME LUNCH</span>
     </a>
   </Panel>
-  <Panel label="LICENSES">
-    <div class="kv"><span class="mid">CODE</span><span>MIT (C) 2026 {config.author.toUpperCase()}</span></div>
-    <div class="kv"><span class="mid">ART/MAPS</span><span>CC BY 4.0 {config.author.toUpperCase()}</span></div>
-    <div class="kv"><span class="mid">MUSIC</span><span>CC BY 4.0 {config.author.toUpperCase()}</span></div>
-    <div class="kv"><span class="mid">SFX</span><span>ORIGINAL</span></div>
-    <div class="kv"><span class="mid">FONTS</span><span>PRESS START 2P, VT323: OFL</span></div>
-    <p class="mid fine">CLASSIC LOOP BY {config.author.toUpperCase()}, GENERATED WITH ELEVENLABS.</p>
-    <p class="mid fine">NOT AFFILIATED WITH DOPE WARS OR ANY FRANCHISE. FICTIONAL, MATURE THEMES.</p>
-  </Panel>
   <p class="hi credit">GAME, ART & MUSIC BY {config.author.toUpperCase()}</p>
   <div class="go">
     <PxButton label="BACK" kind="on" width={160} onclick={close} />
@@ -74,8 +65,7 @@
     text-decoration: none;
     box-sizing: border-box;
   }
-  .fine { margin: 6px 0 0; }
-  .credit { text-align: center; margin: 6px 0; }
+  .credit { text-align: center; margin: 10px 0 6px; }
   .go { display: flex; align-items: center; justify-content: center; gap: 12px; }
   .more { color: var(--mid); }
 </style>
