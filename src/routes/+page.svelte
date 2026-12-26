@@ -18,6 +18,8 @@
 
   let { data } = $props();
   let scale = $state(1);
+  let screenH = $state(640);
+  let pinTop = $state(false);
 
   $effect(() => {
     session.version = data.version;
@@ -28,29 +30,66 @@
     playForWorld('classic');
   });
 
+  function safeArea() {
+    const probe = document.createElement('div');
+    probe.style.cssText =
+      'position:absolute;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';
+    document.body.appendChild(probe);
+    const cs = getComputedStyle(probe);
+    const box = {
+      top: parseFloat(cs.paddingTop) || 0,
+      right: parseFloat(cs.paddingRight) || 0,
+      bottom: parseFloat(cs.paddingBottom) || 0,
+      left: parseFloat(cs.paddingLeft) || 0
+    };
+    probe.remove();
+    return box;
+  }
+
   onMount(() => {
     const fit = () => {
-      scale = Math.min(window.innerWidth / 360, window.innerHeight / 640);
+      const view = window.visualViewport;
+      const width = view?.width ?? window.innerWidth;
+      const height = view?.height ?? window.innerHeight;
+      const safe = safeArea();
+      const availW = Math.max(1, width - safe.left - safe.right);
+      const availH = Math.max(1, height - safe.top - safe.bottom);
+      const widthScale = availW / 360;
+      const heightScale = availH / 640;
+      const portrait = availH > availW;
+      // Tall phones are width-limited. Scale to width, grow the 360-wide
+      // stage to the leftover height, and pin it under the top safe area.
+      if (portrait && widthScale <= heightScale) {
+        scale = widthScale;
+        screenH = availH / widthScale;
+        pinTop = true;
+      } else {
+        scale = Math.min(widthScale, heightScale);
+        screenH = 640;
+        pinTop = false;
+      }
     };
     fit();
     window.addEventListener('resize', fit);
+    window.visualViewport?.addEventListener('resize', fit);
     window.addEventListener('pointerdown', unlock);
     if (import.meta.env.PROD && 'serviceWorker' in navigator) {
       navigator.serviceWorker.register('/sw.js').catch(() => {});
     }
     return () => {
       window.removeEventListener('resize', fit);
+      window.visualViewport?.removeEventListener('resize', fit);
       window.removeEventListener('pointerdown', unlock);
     };
   });
 </script>
 
-<div class="fit">
-  <div class="holder" style="width:{360 * scale}px;height:{640 * scale}px">
+<div class="fit" class:pin-top={pinTop}>
+  <div class="holder" style="width:{360 * scale}px;height:{screenH * scale}px">
     <div
       class="screen"
       data-screen={session.screen}
-      style="transform:scale({scale});{screenStyle('classic')}"
+      style="transform:scale({scale});--screen-h:{screenH}px;{screenStyle('classic')}"
     >
       {#if session.screen === 'splash'}
         <SplashScreen />

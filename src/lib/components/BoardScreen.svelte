@@ -19,9 +19,10 @@
   const world = $derived(liveWorld());
 </script>
 
+<div class="board-page">
 <Header title="GLOBAL HIGH SCORES" right="TOP" />
 <p class="subhead">NEW YORK · ONE BOARD</p>
-<div class="pad">
+<div class="pad fill">
   <div class="board ps mid"><span>#</span><span>NAME</span><span></span><span class="r">SCORE</span></div>
   <div class="solid"></div>
   {#if rows.length === 0}
@@ -41,13 +42,16 @@
     <PxButton label="SETTINGS" onclick={() => session.go('settings')} />
   </div>
 </div>
+</div>
 
 <style>
+  .board-page { min-height: 100%; display: flex; flex-direction: column; }
+  .fill { flex: 1; display: flex; flex-direction: column; }
   .subhead { text-align: center; margin: 8px 0; }
   .r { text-align: right; }
   .empty { text-align: center; }
-  .foot { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
+  .foot { display: flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 8px; }
   .foot img, .board img { width: 16px; height: 16px; }
-  .go { display: flex; gap: 8px; margin-top: 8px; }
+  .go { display: flex; gap: 8px; margin-top: 8px; padding-bottom: 8px; }
   .go :global(.px) { flex: 1; }
 </style>
