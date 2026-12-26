@@ -14,11 +14,11 @@ const LIMIT = 30;
 export const POST: RequestHandler = async ({ request, getClientAddress }) => {
   const body = await request.json().catch(() => null);
   const name = typeof body?.name === 'string' ? body.name.toUpperCase() : '';
-  const worldId = typeof body?.worldId === 'string' ? body.worldId : '';
+  const worldId = typeof body?.worldId === 'string' && body.worldId ? body.worldId : 'classic';
   const nameError = validateName(name);
   if (nameError) return json({ error: nameError }, { status: 400 });
   const world = getWorld(worldId);
-  if (!world?.playable) return json({ error: 'that world is not open yet' }, { status: 400 });
+  if (!world?.playable) return json({ error: 'only Classic is playable' }, { status: 400 });
 
   let ip = 'local';
   try {

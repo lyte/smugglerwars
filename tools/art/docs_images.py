@@ -28,12 +28,9 @@ BANNER_SCALE = 5
 BANNER_W, BANNER_H = 256, 64
 TITLE_SCALE = 3
 
-# Background each title card is flattened onto, from that world's palette.
+# Background the Classic title card is flattened onto, from the Classic palette.
 WORLDS = (
     ('classic', 'title/title-card-classic-128x32.png', (0x00, 0x00, 0x00, 255)),
-    ('starwars', 'title/title-card-starwars-128x32.png', (0x0D, 0x1B, 0x6E, 255)),
-    ('startrek', 'title/title-card-startrek-128x32.png', (0x00, 0x00, 0x00, 255)),
-    ('gta6', 'title/title-card-gta6-128x32.png', (0x1B, 0x0B, 0x2E, 255)),
 )
 
 

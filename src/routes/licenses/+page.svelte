@@ -14,12 +14,11 @@
     <li>Game code: MIT © 2026 {config.author}.</li>
     <li>Pixel art, maps and writing: CC BY 4.0, credit {config.author}.</li>
     <li>
-      Classic and Sunrise City background music: CC BY 4.0, credit {config.author}. Generated with ElevenLabs.
-      Galaxy and Frontier Fleet use the built-in synth loop.
+      Classic background music: CC BY 4.0, credit {config.author}. Generated with ElevenLabs.
     </li>
     <li>
-      Sound effects: CC BY 4.0, credit {config.author}. Classic and Sunrise City play all six clips. Frontier Fleet
-      plays blip, step, siren, and gun. Galaxy and any missing clip use the built-in synth. No franchise melodies.
+      Sound effects: CC BY 4.0, credit {config.author}. Classic plays all six clips. Any missing clip uses the
+      built-in synth.
     </li>
     <li>Press Start 2P and VT323: SIL Open Font License 1.1. Copies are in /fonts.</li>
   </ul>

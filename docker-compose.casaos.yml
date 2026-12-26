@@ -11,8 +11,6 @@ services:
         protocol: tcp
     environment:
       TZ: America/Edmonton
-      # Set to 1 on a private install. Leave empty for the public world names.
-      ORIGINAL_NAMES: ""
     volumes:
       - type: bind
         source: /DATA/AppData/smugglerwars
@@ -22,9 +20,6 @@ services:
         - container: TZ
           description:
             en_us: Time zone
-        - container: ORIGINAL_NAMES
-          description:
-            en_us: Set to 1 to default Galaxy, Frontier Fleet and Sunrise City to their original theme names. Leave empty for the public names.
       ports:
         - container: "7757"
           description:
@@ -46,7 +41,7 @@ x-casaos:
   tagline:
     en_us: 8-bit buy low, sell high trading game
   description:
-    en_us: Self-hosted, multi-world pixel-art trading game. 30 days, 4-character names, one global leaderboard.
+    en_us: Self-hosted Classic pixel-art trading game. 30 days in New York, 4-character names, one global leaderboard.
   # Public file in this repo. Paste this compose file as it is.
   icon: https://raw.githubusercontent.com/lyte/smugglerwars/main/static/icons/icon-512.png
   index: /

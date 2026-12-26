@@ -6,34 +6,18 @@
   import { session } from '#lib/game/session.svelte.ts';
   import { loadPrefs, savePrefs } from '#lib/prefs';
   import { syncAudio } from '#lib/audio';
-  import { listWorlds, asset } from '#lib/worlds';
+  import { asset } from '#lib/worlds';
   import { liveWorld } from '#lib/worlds/live.svelte.ts';
 
   let prefs = $state(loadPrefs());
   let confirm = $state(false);
   let word = $state('');
   let note = $state('');
-  const worlds = $derived.by(() => {
-    void session.originalNames;
-    return listWorlds();
-  });
   const world = $derived(liveWorld());
 
   function toggle(key: 'music' | 'sfx') {
     prefs = savePrefs({ [key]: !prefs[key] });
     syncAudio();
-  }
-
-  function toggleNames() {
-    const on = !session.originalNames;
-    session.setOriginalNames(on);
-    prefs = savePrefs({ originalNames: on });
-  }
-
-  function cycleWorld() {
-    const i = worlds.findIndex((w) => w.id === prefs.defaultWorld);
-    const next = worlds[(i + 1) % worlds.length];
-    prefs = savePrefs({ defaultWorld: next.id });
   }
 
   async function wipe() {
@@ -57,10 +41,8 @@
   }
 
   function close() {
-    session.screen = session.back === 'settings' ? 'world' : session.back;
+    session.screen = session.back === 'settings' ? (session.name ? 'name' : 'splash') : session.back;
   }
-
-  const worldLabel = $derived(worlds.find((w) => w.id === prefs.defaultWorld)?.label ?? 'CLASSIC');
 </script>
 
 <Header title="SETTINGS / ABOUT" right="v0.1" />
@@ -75,20 +57,6 @@
     <img src={asset(world.id, prefs.sfx ? world.art.sfxOn : world.art.sfxOff)} alt="" width="32" height="32" />
     <span>SFX</span>
     <PxButton label={prefs.sfx ? 'ON' : 'OFF'} kind={prefs.sfx ? 'on' : 'n'} width={112} onclick={() => toggle('sfx')} />
-  </div>
-  <div class="row">
-    <span class="sp"></span><span>ORIGINAL NAMES</span>
-    <PxButton
-      label={session.originalNames ? 'ON' : 'OFF'}
-      kind={session.originalNames ? 'on' : 'n'}
-      width={112}
-      onclick={toggleNames}
-    />
-  </div>
-  <p class="mid wipe">OFF: PUBLIC NAMES. ON: THE ORIGINAL THEME NAMES.</p>
-  <div class="row">
-    <span class="sp"></span><span>DEFAULT WORLD</span>
-    <PxButton label={worldLabel} width={148} onclick={cycleWorld} />
   </div>
   <div class="row">
     <span class="sp"></span><span>LOGIN</span>
@@ -124,7 +92,7 @@
     <div class="kv"><span class="mid">MUSIC</span><span>CC BY 4.0 {config.author.toUpperCase()}</span></div>
     <div class="kv"><span class="mid">SFX</span><span>ORIGINAL</span></div>
     <div class="kv"><span class="mid">FONTS</span><span>PRESS START 2P, VT323: OFL</span></div>
-    <p class="mid fine">CLASSIC AND SUNRISE CITY LOOPS BY {config.author.toUpperCase()}, GENERATED WITH ELEVENLABS. GALAXY AND FRONTIER FLEET USE THE SYNTH.</p>
+    <p class="mid fine">CLASSIC LOOP BY {config.author.toUpperCase()}, GENERATED WITH ELEVENLABS.</p>
     <p class="mid fine">NOT AFFILIATED WITH DOPE WARS OR ANY FRANCHISE. FICTIONAL, MATURE THEMES.</p>
   </Panel>
   <p class="hi credit">GAME, ART & MUSIC BY {config.author.toUpperCase()}</p>

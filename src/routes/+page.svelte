@@ -3,9 +3,8 @@
   import { screenStyle } from '#lib/chrome';
   import { playForWorld, unlock } from '#lib/audio';
   import { session } from '#lib/game/session.svelte.ts';
-  import { activeWorldId } from '#lib/worlds/live.svelte.ts';
+  import SplashScreen from '#lib/components/SplashScreen.svelte';
   import NameEntry from '#lib/components/NameEntry.svelte';
-  import WorldSelect from '#lib/components/WorldSelect.svelte';
   import MapScreen from '#lib/components/MapScreen.svelte';
   import TradeDialog from '#lib/components/TradeDialog.svelte';
   import TravelScreen from '#lib/components/TravelScreen.svelte';
@@ -20,16 +19,13 @@
   let { data } = $props();
   let scale = $state(1);
 
-  const skin = $derived(activeWorldId());
-
   $effect(() => {
     session.version = data.version;
     session.commit = data.commit;
-    session.applyNameDefault(!!data.originalNames);
   });
 
   $effect(() => {
-    playForWorld(activeWorldId());
+    playForWorld('classic');
   });
 
   onMount(() => {
@@ -54,12 +50,12 @@
     <div
       class="screen"
       data-screen={session.screen}
-      style="transform:scale({scale});{screenStyle(skin)}"
+      style="transform:scale({scale});{screenStyle('classic')}"
     >
-      {#if session.screen === 'name'}
+      {#if session.screen === 'splash'}
+        <SplashScreen />
+      {:else if session.screen === 'name'}
         <NameEntry />
-      {:else if session.screen === 'world'}
-        <WorldSelect />
       {:else if session.state && (session.screen === 'map' || session.screen === 'trade')}
         <MapScreen />
         {#if session.screen === 'trade'}<TradeDialog />{/if}

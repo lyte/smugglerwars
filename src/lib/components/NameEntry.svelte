@@ -46,13 +46,14 @@
     chars = next;
   }
 
-  function ok() {
+  async function ok() {
     const err = validateName(name);
     if (err) {
       error = err;
       return;
     }
     session.setName(name);
+    await session.start();
   }
 
   function onKey(e: KeyboardEvent) {
@@ -60,7 +61,7 @@
     if (e.key === 'Backspace') {
       e.preventDefault();
       del();
-    } else if (e.key === 'Enter') ok();
+    } else if (e.key === 'Enter') void ok();
     else if (/^[a-z0-9]$/i.test(e.key)) press(e.key.toUpperCase());
   }
 
@@ -88,7 +89,7 @@
 </div>
 <div class="pair">
   <PxButton label="DEL" width={165} onclick={del} />
-  <PxButton label="OK >" kind="on" width={165} onclick={ok} />
+  <PxButton label={session.busy ? '...' : 'OK >'} kind="on" width={165} disabled={session.busy} onclick={() => void ok()} />
 </div>
 <p class="foot {error ? 'bad' : 'mid'}">{error || 'LAST NAME REMEMBERED ON THIS DEVICE'}</p>
 <div class="corner"><GearButton /></div>

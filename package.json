@@ -7,7 +7,7 @@
     "#lib": "./src/lib/index.ts",
     "#lib/*": "./src/lib/*"
   },
-  "description": "Self-hosted pixel-art trading game. 30 days, buy low, sell high.",
+  "description": "Self-hosted Classic pixel-art trading game. 30 days in New York, buy low, sell high.",
   "engines": {
     "node": ">=22"
   },

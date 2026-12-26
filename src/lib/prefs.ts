@@ -1,10 +1,7 @@
 export interface Prefs {
   music: boolean;
   sfx: boolean;
-  defaultWorld: string;
   lastName: string;
-  /** Null until the player sets it. Then it wins over the server default. */
-  originalNames: boolean | null;
 }
 
 const KEY = 'smugglerwars-prefs';
@@ -12,9 +9,7 @@ const KEY = 'smugglerwars-prefs';
 const defaults: Prefs = {
   music: true,
   sfx: true,
-  defaultWorld: 'classic',
-  lastName: '',
-  originalNames: null
+  lastName: ''
 };
 
 export function loadPrefs(): Prefs {
@@ -23,8 +18,9 @@ export function loadPrefs(): Prefs {
     const raw = JSON.parse(localStorage.getItem(KEY) || '{}') as Partial<Prefs>;
     return {
       ...defaults,
-      ...raw,
-      originalNames: typeof raw.originalNames === 'boolean' ? raw.originalNames : null
+      music: typeof raw.music === 'boolean' ? raw.music : defaults.music,
+      sfx: typeof raw.sfx === 'boolean' ? raw.sfx : defaults.sfx,
+      lastName: typeof raw.lastName === 'string' ? raw.lastName : defaults.lastName
     };
   } catch {
     return { ...defaults };

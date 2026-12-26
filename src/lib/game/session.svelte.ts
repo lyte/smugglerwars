@@ -1,12 +1,11 @@
 import { sfx } from '../audio';
 import { loadPrefs, savePrefs } from '../prefs';
-import { setNameMode } from '../worlds/mode';
 import { applyAction, createGame } from './engine';
 import type { Action, GameState, OverInfo } from './types';
 
 export type Screen =
+  | 'splash'
   | 'name'
-  | 'world'
   | 'map'
   | 'shop'
   | 'bank'
@@ -37,6 +36,7 @@ interface Save {
 }
 
 const SAVE = 'smugglerwars-run-v1';
+const CLASSIC = 'classic';
 
 function screenFor(state: GameState): Screen {
   if (state.phase === 'travel') return 'travel';
@@ -46,7 +46,7 @@ function screenFor(state: GameState): Screen {
 }
 
 class Session {
-  screen = $state<Screen>('name');
+  screen = $state<Screen>('splash');
   name = $state('');
   state = $state<GameState | null>(null);
   actions = $state<Action[]>([]);
@@ -59,31 +59,14 @@ class Session {
   tradeMode = $state<'buy' | 'sell'>('buy');
   version = $state('0.1.0');
   commit = $state('dev');
-  back = $state<Screen>('world');
+  back = $state<Screen>('splash');
   hasSave = $state(false);
-  /** World highlighted on the choose screen, and the skin used there. */
-  previewId = $state('classic');
-  /** Franchise names for Galaxy, Frontier Fleet and Sunrise City. Off by default. */
-  originalNames = $state(false);
   private toastTimer = 0;
 
   constructor() {
     const prefs = loadPrefs();
     this.name = prefs.lastName;
-    this.previewId = prefs.defaultWorld || 'classic';
-    if (prefs.originalNames !== null) this.setOriginalNames(prefs.originalNames);
     this.restore();
-  }
-
-  /** Use the server default only when this device has not chosen yet. */
-  applyNameDefault(envOn: boolean) {
-    const stored = loadPrefs().originalNames;
-    this.setOriginalNames(stored === null ? envOn : stored);
-  }
-
-  setOriginalNames(on: boolean) {
-    this.originalNames = on;
-    setNameMode(on ? 'original' : 'public');
   }
 
   flash(msg: string) {
@@ -98,7 +81,6 @@ class Session {
   setName(name: string) {
     this.name = name.toUpperCase();
     savePrefs({ lastName: this.name });
-    this.screen = 'world';
     sfx('blip');
   }
 
@@ -109,8 +91,8 @@ class Session {
   }
 
   backOut() {
-    this.screen = this.state ? screenFor(this.state) : 'world';
-    if (this.back === 'board' || this.back === 'world' || this.back === 'over' || this.back === 'bag') {
+    this.screen = this.state ? screenFor(this.state) : this.name ? 'name' : 'splash';
+    if (this.back === 'board' || this.back === 'name' || this.back === 'splash' || this.back === 'over' || this.back === 'bag') {
       this.screen = this.back === 'bag' ? 'map' : this.back;
     }
   }
@@ -150,9 +132,8 @@ class Session {
     this.persist();
   }
 
-  async start(worldId?: string) {
+  async start() {
     if (this.busy || !this.name) return;
-    const id = worldId || this.previewId || 'classic';
     this.busy = true;
     this.submitError = '';
     this.score = null;
@@ -160,7 +141,7 @@ class Session {
       const res = await fetch('/api/runs', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ name: this.name, worldId: id })
+        body: JSON.stringify({ name: this.name, worldId: CLASSIC })
       });
       const body = await res.json().catch(() => ({}));
       if (!res.ok) {
@@ -169,7 +150,7 @@ class Session {
       }
       this.runId = body.runId;
       this.actions = [];
-      this.state = createGame({ name: this.name, worldId: id, seed: body.seed });
+      this.state = createGame({ name: this.name, worldId: CLASSIC, seed: body.seed });
       this.screen = 'map';
       this.persist();
       sfx('blip');
@@ -205,7 +186,7 @@ class Session {
       this.submitError = '';
       this.hasSave = false;
       if (typeof localStorage !== 'undefined') localStorage.removeItem(SAVE);
-      this.screen = this.name ? 'world' : 'name';
+      this.screen = this.name ? 'name' : 'splash';
       sfx('blip');
     } catch {
       this.flash('could not reach the server');
@@ -258,6 +239,11 @@ class Session {
       if (!raw) return;
       const save = JSON.parse(raw) as Save;
       if (!save?.state || !save.runId) return;
+      if (save.state.worldId && save.state.worldId !== CLASSIC) {
+        localStorage.removeItem(SAVE);
+        this.hasSave = false;
+        return;
+      }
       this.runId = save.runId;
       this.name = save.name || this.name;
       if (save.state.escapes == null) save.state.escapes = 0;

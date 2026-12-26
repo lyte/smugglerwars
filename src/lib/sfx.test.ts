@@ -12,24 +12,8 @@ const CLASSIC: Record<SfxName, number> = {
   no: 5118
 };
 
-const FRONTIER: Partial<Record<SfxName, number>> = {
-  blip: 3455,
-  siren: 15577,
-  gun: 8470,
-  step: 17666
-};
-
-const SUNRISE: Record<SfxName, number> = {
-  blip: 16016,
-  cash: 34538,
-  siren: 83400,
-  gun: 58350,
-  step: 132440,
-  no: 37622
-};
-
-describe('world sound effects', () => {
-  it('plays a shipped file and falls back when a world has none', () => {
+describe('classic sound effects', () => {
+  it('plays a shipped Classic file and falls back for any other id', () => {
     for (const name of SFX_NAMES) {
       const file = path.join('static', 'audio', 'classic', `${name}.mp3`);
       expect(sfxFor('classic', name), name).toBe(`/audio/classic/${name}.mp3`);
@@ -38,30 +22,7 @@ describe('world sound effects', () => {
       expect(readFileSync(file).subarray(0, 3).toString('ascii'), name).toBe('ID3');
     }
 
-    for (const name of SFX_NAMES) {
-      const file = path.join('static', 'audio', 'startrek', `${name}.mp3`);
-      if (name === 'cash' || name === 'no') {
-        expect(sfxFor('startrek', name), name).toBeNull();
-        expect(existsSync(file), name).toBe(false);
-        continue;
-      }
-      expect(sfxFor('startrek', name), name).toBe(`/audio/startrek/${name}.mp3`);
-      expect(existsSync(file), name).toBe(true);
-      expect(statSync(file).size, name).toBe(FRONTIER[name]);
-      expect(readFileSync(file).subarray(0, 3).toString('ascii'), name).toBe('ID3');
-    }
-
-    for (const name of SFX_NAMES) {
-      const file = path.join('static', 'audio', 'gta6', `${name}.wav`);
-      expect(sfxFor('gta6', name), name).toBe(`/audio/gta6/${name}.wav`);
-      expect(existsSync(file), name).toBe(true);
-      expect(statSync(file).size, name).toBe(SUNRISE[name]);
-      const head = readFileSync(file).subarray(0, 12);
-      expect(head.subarray(0, 4).toString('ascii'), name).toBe('RIFF');
-      expect(head.subarray(8, 12).toString('ascii'), name).toBe('WAVE');
-    }
-
-    for (const id of ['starwars', 'missing']) {
+    for (const id of ['starwars', 'startrek', 'gta6', 'missing']) {
       for (const name of SFX_NAMES) {
         expect(sfxFor(id, name), `${id}/${name}`).toBeNull();
       }
@@ -272,32 +233,7 @@ describe('sound effect playback', () => {
     expect(rejections).toEqual([]);
   });
 
-  it('keeps Frontier Fleet cash and no on the synth', async () => {
-    process.on('unhandledRejection', onRejection);
-    const mod = await ready('startrek');
-    const before = fetched.length;
-    for (const name of SFX_NAMES) mod.sfx(name);
-    await new Promise((r) => setTimeout(r, 80));
-    expect(bufferStarts).toEqual(['clip', 'clip', 'clip', 'clip']);
-    // cash is two tones. no is one.
-    expect(oscStarts).toEqual(['osc', 'osc', 'osc']);
-    const urls = fetched.slice(before).join(' ');
-    expect(urls).not.toContain('cash');
-    expect(urls).not.toContain('/no.mp3');
-    expect(rejections).toEqual([]);
-  });
-
-  it('plays Sunrise City clips from the buffer and does not synth them', async () => {
-    process.on('unhandledRejection', onRejection);
-    const mod = await ready('gta6');
-    for (const name of SFX_NAMES) mod.sfx(name);
-    expect(bufferStarts).toEqual(SFX_NAMES.map(() => 'clip'));
-    expect(oscStarts).toEqual([]);
-    expect(fetched.filter((url) => url.includes('/gta6/') && url.endsWith('.wav'))).toHaveLength(SFX_NAMES.length);
-    expect(rejections).toEqual([]);
-  });
-
-  it('keeps Galaxy on the synth for every effect', async () => {
+  it('keeps a removed world on the synth for every effect', async () => {
     process.on('unhandledRejection', onRejection);
     const mod = await ready('starwars');
     const before = fetched.length;

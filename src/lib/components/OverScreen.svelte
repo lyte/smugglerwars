@@ -43,7 +43,7 @@
     {:else}
       <PxButton label="LEADERBOARD" kind="on" onclick={() => session.go('board')} />
     {/if}
-    <PxButton label="NEW GAME" onclick={() => session.start(state.worldId)} />
+    <PxButton label="NEW GAME" onclick={() => session.start()} />
   </div>
 </div>
 
