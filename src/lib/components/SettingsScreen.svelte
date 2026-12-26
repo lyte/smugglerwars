@@ -10,34 +10,11 @@
   import { liveWorld } from '#lib/worlds/live.svelte.ts';
 
   let prefs = $state(loadPrefs());
-  let confirm = $state(false);
-  let word = $state('');
-  let note = $state('');
   const world = $derived(liveWorld());
 
   function toggle(key: 'music' | 'sfx') {
     prefs = savePrefs({ [key]: !prefs[key] });
     syncAudio();
-  }
-
-  async function wipe() {
-    if (word.trim().toUpperCase() !== 'RESET') {
-      note = 'TYPE RESET';
-      return;
-    }
-    const res = await fetch('/api/leaderboard/reset', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ confirm: 'RESET' })
-    });
-    const body = await res.json().catch(() => ({}));
-    if (!res.ok) {
-      note = body.error || 'reset failed';
-      return;
-    }
-    note = 'LEADERBOARD CLEARED';
-    confirm = false;
-    word = '';
   }
 
   function close() {
@@ -53,28 +30,11 @@
     <span>MUSIC</span>
     <PxButton label={prefs.music ? 'ON' : 'OFF'} kind={prefs.music ? 'on' : 'n'} width={112} onclick={() => toggle('music')} />
   </div>
-  <div class="row">
+  <div class="row last">
     <img src={asset(world.id, prefs.sfx ? world.art.sfxOn : world.art.sfxOff)} alt="" width="32" height="32" />
     <span>SFX</span>
     <PxButton label={prefs.sfx ? 'ON' : 'OFF'} kind={prefs.sfx ? 'on' : 'n'} width={112} onclick={() => toggle('sfx')} />
   </div>
-  <div class="row">
-    <span class="sp"></span><span>LOGIN</span>
-    <PxButton label="OFF" kind="dis" width={112} />
-  </div>
-  <div class="row">
-    <span class="sp"></span><span class="bad">LEADERBOARD</span>
-    <PxButton label="RESET..." kind="danger" width={112} onclick={() => (confirm = !confirm)} />
-  </div>
-  <p class="mid wipe">WIPES ALL SCORES. CAN'T BE UNDONE.</p>
-  {#if confirm}
-    <div class="confirm">
-      <span>TYPE RESET</span>
-      <input class="field" bind:value={word} maxlength="8" aria-label="Type RESET to confirm" />
-      <PxButton label="WIPE" kind="danger" onclick={wipe} />
-    </div>
-    {#if note}<p class="warn">{note}</p>{/if}
-  {/if}
   <Panel label="DONATE">
     <p>LIKE THE GAME? IT'S FREE FOR ALL; DONATING UNLOCKS NOTHING BUT MY <span class="hi">OVERWHELMING APPRECIATION.</span></p>
     <a class="px link" href={config.coffeeUrl} target="_blank" rel="noopener noreferrer">
@@ -104,11 +64,9 @@
 
 <style>
   .row { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+  .row.last { margin-bottom: 10px; }
   .row img { width: 32px; height: 32px; }
   .row span { flex: 1; }
-  .sp { width: 32px; flex: none !important; }
-  .wipe { margin: 4px 0 8px 40px; }
-  .confirm { display: flex; gap: 6px; align-items: center; }
   a.link {
     display: inline-flex;
     width: 100%;

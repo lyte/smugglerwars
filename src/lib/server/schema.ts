@@ -23,8 +23,3 @@ export const scores = sqliteTable('scores', {
   createdAt: integer('created_at').notNull(),
   detail: text('detail').notNull()
 });
-
-export const settings = sqliteTable('settings', {
-  key: text('key').primaryKey(),
-  value: text('value').notNull()
-});

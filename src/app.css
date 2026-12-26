@@ -398,14 +398,3 @@ img { image-rendering: pixelated; }
   margin: 0 -4px;
   padding: 0 4px;
 }
-
-.field {
-  width: 140px;
-  background: var(--bg);
-  border: 2px solid var(--mid);
-  color: var(--hi);
-  text-align: center;
-  text-transform: uppercase;
-  padding: 2px 4px;
-}
-.field:focus { outline: 1px solid var(--hi); }
