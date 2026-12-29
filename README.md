@@ -26,6 +26,8 @@ Monochrome green on black. You work the Bronx, Harlem, Manhattan, Queens, Brookl
 
 ## Run
 
+Source: https://github.com/lyte/smugglerwars-classic
+
 Node.js 22 or newer.
 
 ```bash

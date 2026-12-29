@@ -8,6 +8,11 @@
     "#lib/*": "./src/lib/*"
   },
   "description": "Self-hosted Classic pixel-art trading game. 30 days in New York, buy low, sell high.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lyte/smugglerwars-classic.git"
+  },
+  "homepage": "https://github.com/lyte/smugglerwars-classic",
   "engines": {
     "node": ">=22"
   },
