@@ -1,9 +1,12 @@
 import os, glob
 from PIL import Image, ImageDraw, ImageFont
 from common import *
-FD='/usr/share/fonts/truetype/sand-box/google/'
-P8=ImageFont.truetype(FD+'Press Start 2P/PressStart2P-Regular.ttf',8)
-P16=ImageFont.truetype(FD+'Press Start 2P/PressStart2P-Regular.ttf',16)
+HERE=os.path.dirname(os.path.abspath(__file__))
+REPO=os.path.abspath(os.path.join(HERE, '..', '..'))
+ROOT=os.path.join(REPO, 'static', 'art', 'classic')
+FD=os.path.join(REPO, 'static', 'fonts')
+P8=ImageFont.truetype(os.path.join(FD, 'PressStart2P-Regular.ttf'), 8)
+P16=ImageFont.truetype(os.path.join(FD, 'PressStart2P-Regular.ttf'), 16)
 A=lambda rel: Image.open(os.path.join(ROOT,rel)).convert('RGBA')
 GAP=24
 mocks=sorted(glob.glob(os.path.join(ROOT,'mockups/*-360x640.png')))

@@ -86,8 +86,6 @@ All button 9-slices (normal, primary, pressed, disabled, danger) now have a ~4px
 | `markers/marker-you-are-here.png` | 8x8 | Marker: current location (pin). Place at areas.json marker_xy. |
 | `mockups/01-name-entry-1080x1920.png` | 1080x1920 | Screen mockup (1x = 360x640 logical; 3x = 1080x1920 nearest-neighbour). |
 | `mockups/01-name-entry-360x640.png` | 360x640 | Screen mockup (1x = 360x640 logical; 3x = 1080x1920 nearest-neighbour). |
-| `mockups/02-choose-world-1080x1920.png` | 1080x1920 | Screen mockup (1x = 360x640 logical; 3x = 1080x1920 nearest-neighbour). |
-| `mockups/02-choose-world-360x640.png` | 360x640 | Screen mockup (1x = 360x640 logical; 3x = 1080x1920 nearest-neighbour). |
 | `mockups/03-map-1080x1920.png` | 1080x1920 | Screen mockup (1x = 360x640 logical; 3x = 1080x1920 nearest-neighbour). |
 | `mockups/03-map-360x640.png` | 360x640 | Screen mockup (1x = 360x640 logical; 3x = 1080x1920 nearest-neighbour). |
 | `mockups/04-buy-sell-1080x1920.png` | 1080x1920 | Screen mockup (1x = 360x640 logical; 3x = 1080x1920 nearest-neighbour). |
@@ -106,14 +104,14 @@ All button 9-slices (normal, primary, pressed, disabled, danger) now have a ~4px
 | `mockups/10-game-over-360x640.png` | 360x640 | Screen mockup (1x = 360x640 logical; 3x = 1080x1920 nearest-neighbour). |
 | `mockups/11-settings-about-1080x1920.png` | 1080x1920 | Screen mockup (1x = 360x640 logical; 3x = 1080x1920 nearest-neighbour). |
 | `mockups/11-settings-about-360x640.png` | 360x640 | Screen mockup (1x = 360x640 logical; 3x = 1080x1920 nearest-neighbour). |
-| `preview-classic.png` | 2328x3344 | Overview: all 11 mockups at 1x plus enlarged asset sheet. |
+| `preview-classic.png` | 2328x3344 | Overview: all mockups at 1x plus enlarged asset sheet. |
 | `sprites/dez/dez-hurt-32.png` | 32x32 | Dez Mercer, hurt pose (when hit): doubled over, clutching his gut. Same lighting as idle, clearly different silhouette. |
 | `sprites/dez/dez-idle-32.png` | 32x32 | Dez Mercer, idle pose (encounter panel, day screen). Shaded with all five world greens (top-left key light). |
-| `sprites/dez/dez-portrait-48.png` | 48x48 | Dez Mercer noir portrait (choose-world bio, game over). Opaque black background. Uses all five world greens for shading (luminance bands + hand-tuned eyes and mouth). |
+| `sprites/dez/dez-portrait-48.png` | 48x48 | Dez Mercer noir portrait (game over). Opaque black background. Uses all five world greens for shading (luminance bands + hand-tuned eyes and mouth). |
 | `sprites/enemy/deputy-idle-32.png` | 32x32 | Extra: darker deputy (Kowalski recolour, one shade down) for the 1-4 enemy groups. |
 | `sprites/enemy/kowalski-attack-32.png` | 32x32 | Detective Kowalski, attack: gun drawn and aimed RIGHT, muzzle flash at the right edge. Same lighting as idle. |
 | `sprites/enemy/kowalski-idle-32.png` | 32x32 | Detective Kowalski (NYPD/DEA), idle. Coat, hat and trousers shaded with a top-left key light. |
-| `title/title-card-classic-128x32.png` | 128x32 | Choose-world title typography: CLASSIC / NEW YORK CITY. No frame, no // or number marks. |
+| `title/title-card-classic-128x32.png` | 128x32 | Classic title typography: CLASSIC / NEW YORK CITY. No frame, no // or number marks. |
 | `title/wordmark-smugglerwars-stacked.png` | 116x38 | Wordmark, stacked SMUGGLER / WARS variant. |
 | `title/wordmark-smugglerwars.png` | 174x18 | SMUGGLERWARS wordmark, single line (title/name-entry screen). Original lettering. |
 | `ui/button-9slice-24.png` | 24x24 | 9-slice button, normal (2px mid border, black fill, ink text). |

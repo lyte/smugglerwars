@@ -165,25 +165,6 @@ def scr_name():
     s.t(180,y,'LAST NAME REMEMBERED ON THIS DEVICE','m',VT,'ma')
     return s.save('01-name-entry')
 
-def scr_world():
-    s=S(); s.header('CHOOSE YOUR WORLD')
-    s.t(20,32,'PLAYER: DEZ9','h'); s.t(340,32,'BEST '+money(412900),'g',VT,'ra')
-    tc=A('title/title-card-classic-128x32.png'); s.paste(tc,(W-256)//2,58,2)
-    y=58+64+8
-    s.panel(8,y,344,124,'DEZ MERCER')
-    s.paste(A('sprites/dez/dez-portrait-48.png'),20,y+14,2)
-    bio=['24. FOUR YEARS UPSTATE.','EVERY APPLICATION DIES','AT THE RECORD BOX.','OWES BIG SAL $5,500.','30 DAYS TO MAKE IT RIGHT.']
-    for i,l in enumerate(bio): s.t(126,y+12+i*20,l,'g' if i else 'h')
-    y+=134
-    rows=[('CLASSIC','NEW YORK',True),('STAR WARS','CORUSCANT',False),('STAR TREK','ORION',False),('GTA6','VICE CITY',False)]
-    for t,sub,on in rows:
-        s.nine(BTN_ON if on else BTN,8,y,344,40)
-        if on: s.glyph('arrow',20,y+13,'k')
-        s.t(38,y+9,t,'k' if on else 'g'); s.t(340,y+9,sub,'k' if on else 'm',VT,'ra')
-        y+=46
-    s.button(80,y+16,200,'START >','on')
-    return s.save('02-choose-world')
-
 def scr_trade():
     base=Image.open(os.path.join(ROOT,'mockups/03-map-360x640.png')).convert('RGBA')
     s=S(); s.im.alpha_composite(base); s.dim()
@@ -356,6 +337,6 @@ def scr_settings():
     s.t(180,y+142,'GAME & ART BY FUTURISTICVLAD','h',VT,'ma')
     return s.save('11-settings-about')
 
-ALL=[scr_name,scr_world,scr_map,scr_trade,scr_travel,scr_encounter,scr_shop,scr_bank,scr_board,scr_over,scr_settings]
+ALL=[scr_name,scr_map,scr_trade,scr_travel,scr_encounter,scr_shop,scr_bank,scr_board,scr_over,scr_settings]
 if __name__=='__main__':
     for f in ALL: f(); print(f.__name__)

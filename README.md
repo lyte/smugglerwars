@@ -2,7 +2,9 @@
 
 # SmugglerWars Classic
 
-A self-hosted, mobile-first trading game in the spirit of the old 30-day buy-low sell-high (DopeWars) classics. This alternate build is locked to Classic New York. Open the splash screen, press Start, enter your name, and hustle.
+A standalone, mobile-first trading game in the spirit of the old 30-day buy-low sell-high (DopeWars) classics. This build is locked to Classic New York. Open the splash screen, press Start, enter your name, and hustle.
+
+Credit: futuristicvlad.
 
 ### Classic — New York City
 
@@ -22,55 +24,23 @@ Monochrome green on black. You work the Bronx, Harlem, Manhattan, Queens, Brookl
 8. On day 30, FINISH cashes you out where you stand. Traveling on the last day still plays out the night, then sells whatever is left. A score of 0 health still posts, marked as a death.
 9. The server replays your whole game from the secret seed. A score that does not match the replay is rejected.
 
-## Docker
-
-You need Docker 24 or newer (Docker Compose v2 is included).
-
-```bash
-mkdir smugglerwars && cd smugglerwars
-curl -O https://raw.githubusercontent.com/lyte/smugglerwars/main/docker-compose.yml
-docker compose up -d
-```
-
-Open `http://<this-computer>:7747` on this computer or any other device on the network.
-
-If the GitHub image is private, log in once on the server:
-
-```bash
-docker login ghcr.io
-```
-
-Use a GitHub token that can read packages. Then `docker compose up -d` again.
-
-Update later:
-
-```bash
-docker compose pull && docker compose up -d
-```
-
-The leaderboard lives in `./data` and survives updates. A root-owned data folder is fine. The container gives that folder to the app on startup.
-
-Leave `ORIGIN` unset. The game uses the address you opened, so other devices on the network work. Set `ORIGIN` only to lock one public URL, for example `https://games.example.com`. For HTTPS, the proxy should send `X-Forwarded-Proto: https` and the original `Host`.
-
-### Synology and Raspberry Pi
-
-The image is built for both `linux/amd64` and `linux/arm64`, so a Raspberry Pi 4/5 and most Synology models can pull the same tag.
-
-On a Synology NAS, install Container Manager, create a folder such as `docker/smugglerwars`, put `docker-compose.yml` in it, and start the project from the Container Manager project screen. Map port 7747 if the UI asks. The `./data` folder next to the compose file holds `game.db`.
-
-On a Pi, the same commands as the Docker section work. A 64-bit Raspberry Pi OS is the one that matches `arm64`.
-
-### CasaOS
-
-1. Open the App Store.
-2. Choose Custom Install, then Import.
-3. Paste the contents of `docker-compose.casaos.yml` and install.
-
-Data is stored at `/DATA/AppData/smugglerwars`. The Web UI is port 7747. Paste the file as it is. The icon is loaded from the public repo.
-
-## Develop
+## Run
 
 Node.js 22 or newer.
+
+```bash
+npm install
+npm run build
+PORT=3000 DATA_DIR=./data npm start
+```
+
+Open `http://localhost:3000`.
+
+The leaderboard lives in `./data/game.db`. `DATA_DIR` defaults to `./data` if you leave it unset. `HOST` defaults to `0.0.0.0`.
+
+Leave `ORIGIN` unset for local play. Set `ORIGIN` only to lock one public URL, for example `https://games.example.com`. For HTTPS, the proxy should send `X-Forwarded-Proto: https` and the original `Host`.
+
+## Develop
 
 ```bash
 npm install
@@ -78,14 +48,7 @@ npm test
 npm run dev
 ```
 
-`npm test` checks prices, interest, encounters and the server-style score replay. `npm run dev` is the Vite dev server (not port 7747). The compose file is what binds 7747.
-
-A production build:
-
-```bash
-npm run build
-PORT=7757 DATA_DIR=./data node build/index.js
-```
+`npm test` checks prices, interest, encounters and the server-style score replay. `npm run dev` starts the Vite dev server.
 
 ## Donate
 

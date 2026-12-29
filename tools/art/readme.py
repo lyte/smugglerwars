@@ -21,7 +21,7 @@ D={
  'icons/settings/icon-sfx':'SFX toggle icon (on/off state).',
  'sprites/dez/dez-idle':'Dez Mercer, idle pose (encounter panel, day screen). Shaded with all five world greens (top-left key light).',
  'sprites/dez/dez-hurt':'Dez Mercer, hurt pose (when hit): doubled over, clutching his gut. Same lighting as idle, clearly different silhouette.',
- 'sprites/dez/dez-portrait':'Dez Mercer noir portrait (choose-world bio, game over). Opaque black background. Uses all five world greens for shading (luminance bands + hand-tuned eyes and mouth).',
+ 'sprites/dez/dez-portrait':'Dez Mercer noir portrait (game over). Opaque black background. Uses all five world greens for shading (luminance bands + hand-tuned eyes and mouth).',
  'sprites/enemy/kowalski-idle':'Detective Kowalski (NYPD/DEA), idle. Coat, hat and trousers shaded with a top-left key light.',
  'sprites/enemy/kowalski-attack':'Detective Kowalski, attack: gun drawn and aimed RIGHT, muzzle flash at the right edge. Same lighting as idle.',
  'sprites/enemy/deputy-idle':'Extra: darker deputy (Kowalski recolour, one shade down) for the 1-4 enemy groups.',
@@ -39,7 +39,7 @@ D={
  'title/wordmark-smugglerwars.png':'SMUGGLERWARS wordmark, single line (title/name-entry screen). Original lettering.',
  'title/wordmark-smugglerwars-stacked':'Wordmark, stacked SMUGGLER / WARS variant.',
  'mockups/':'Screen mockup (1x = 360x640 logical; 3x = 1080x1920 nearest-neighbour).',
- 'preview-classic.png':'Overview: all 11 mockups at 1x plus enlarged asset sheet.',
+ 'preview-classic.png':'Overview: all mockups at 1x plus enlarged asset sheet.',
 }
 
 ITEMS=[('ludes','Ludes'),('speed','Speed'),('weed','Weed'),('acid','Acid'),('heroin','Heroin'),('cocaine','Cocaine')]

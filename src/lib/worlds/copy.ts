@@ -20,7 +20,7 @@ export interface AreaCopy {
   mapLabel: string;
 }
 
-/** One naming of a world: public-safe, or the original theme names. */
+/** Display names for Classic New York. */
 export interface WorldCopy {
   label: string;
   cityLine: string;

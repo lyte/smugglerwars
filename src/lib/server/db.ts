@@ -28,29 +28,18 @@ CREATE TABLE IF NOT EXISTS scores (
   detail TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS scores_rank ON scores (score DESC, created_at ASC);
-CREATE TABLE IF NOT EXISTS settings (
-  key TEXT PRIMARY KEY,
-  value TEXT NOT NULL
-);
 `;
 
 function dataDir(): string {
   const fromEnv = process.env.DATA_DIR;
-  const preferred = fromEnv || '/data';
+  const preferred = fromEnv || path.resolve('data');
   try {
     mkdirSync(preferred, { recursive: true });
     accessSync(preferred, constants.W_OK);
     return preferred;
   } catch (err) {
-    // Docker sets DATA_DIR. A root-owned mount must fail here, not silently
-    // write the leaderboard somewhere that disappears with the container.
-    if (fromEnv) {
-      const detail = err instanceof Error ? err.message : String(err);
-      throw new Error(`Cannot write to DATA_DIR (${preferred}). ${detail}`);
-    }
-    const fallback = path.resolve('data');
-    mkdirSync(fallback, { recursive: true });
-    return fallback;
+    const detail = err instanceof Error ? err.message : String(err);
+    throw new Error(`Cannot write to DATA_DIR (${preferred}). ${detail}`);
   }
 }
 
